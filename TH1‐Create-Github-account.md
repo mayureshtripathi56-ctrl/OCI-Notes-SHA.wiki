@@ -11,4 +11,4 @@ https\\ github.com
 
 ## Login using Google signup or register to create the account
 
-<img width="2702" height="1629" alt="image" src="https://github.com/user-attachments/assets/9f4cd53a-49bd-4c1c-a90f-918948b9affa" />
+<img width="2725" height="1561" alt="image" src="https://github.com/user-attachments/assets/38e1d7b3-5c23-42c8-96b2-d4f528652ce7" />
