@@ -1,34 +1,3 @@
-
-# **How to Create a Policy in OCI**
-
-a) Click on Burger Menu
-
-<img width="2720" height="1075" alt="image" src="https://github.com/user-attachments/assets/df553028-052c-4e91-8cfc-fcdd96eb29d6" />
-
-b) Click on **Identity & Security**
-
-<img width="2632" height="1271" alt="image" src="https://github.com/user-attachments/assets/8b25a7ba-864f-431d-8cae-2c64b078029b" />
-
-c) Click on **Policies**
-
-<img width="2638" height="1265" alt="image" src="https://github.com/user-attachments/assets/37fc94cb-3b84-4b3a-8cf7-65397798ec32" />
-
-d) Click on **Create Policy**
-
-<img width="2724" height="1167" alt="image" src="https://github.com/user-attachments/assets/8b78ad62-27c8-40e3-962a-9d338ebf73e5" />
-
-e) Fill the details and assign the compartment you want to attach the policy
-
-<img width="1679" height="601" alt="image" src="https://github.com/user-attachments/assets/28ca693b-c9c0-49c9-bbf3-ab329d3288ab" />
-
-f) Click on Show manual editor
-
-<img width="1758" height="566" alt="image" src="https://github.com/user-attachments/assets/f73a7ac0-7ca2-45fa-8682-05d69e3944c8" />
-
-d) Write the policy statement in manual editor and finally click on Create
-
-<img width="2705" height="1397" alt="image" src="https://github.com/user-attachments/assets/2c5dbca3-b0eb-467a-a290-51026ca2715b" />
-
 # Creating an IAM Policy in OCI
 
 ## Overview
@@ -67,7 +36,7 @@ Before creating the policy, ensure that:
 
 ### Step 1: Open the Navigation Menu
 
-Sign in to the OCI Console and select the **Navigation menu (☰)** in the upper-left corner.
+Sign in to the OCI Console and select the **Navigation menu (☰)** (Burger menu) in the upper-left corner.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/df553028-052c-4e91-8cfc-fcdd96eb29d6" alt="Opening the OCI navigation menu" width="900">
