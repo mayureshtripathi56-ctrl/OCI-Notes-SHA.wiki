@@ -45,13 +45,13 @@ in tenancy
 </code></pre><h3>Auditors</h3><pre><code class="language-text">Allow group Auditors to inspect all-resources
 in tenancy
 </code></pre><p>This provides <strong>role-based and centralized access management</strong>.</p><hr><h2>5. User vs Group</h2>
-User | Group
--- | --
-Represents an individual identity | Represents a collection of users
-Used for authentication | Used primarily for assigning common access
-Can belong to one or more groups | Can contain multiple users
-Receives permissions through assigned groups/policies | Policies grant permissions to the group
-Example: rahul.dev | Example: Developers
+| User | Group |
+| --- | --- |
+| Represents an individual identity | Represents a collection of users |
+| Used for authentication | Used primarily for assigning common access |
+| Can belong to one or more groups | Can contain multiple users |
+| Receives permissions through assigned groups/policies | Policies grant permissions to the group |
+| Example: `rahul.dev` | Example: `Developers` |
 
 <hr><h2>6. Why Groups Are Important</h2><p>Using groups helps organizations:</p><ul><li><p>Centralize permission management</p></li><li><p>Avoid assigning access individually</p></li><li><p>Apply consistent security controls</p></li><li><p>Implement <strong>least-privilege access</strong></p></li><li><p>Simplify onboarding and offboarding</p></li><li><p>Separate responsibilities between teams</p></li><li><p>Scale IAM administration efficiently</p></li></ul><hr><h2>7. Modern OCI IAM Structure</h2><p>In OCI tenancies using <strong>Identity Domains</strong>, users and groups are managed inside an identity domain.</p><pre><code class="language-text">OCI TENANCY
      │
