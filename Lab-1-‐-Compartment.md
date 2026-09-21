@@ -68,31 +68,6 @@ IAM Policy    → Access Rule
 
 <img width="1448" height="1086" alt="ChatGPT Image Sep 21, 2026, 10_21_24 AM" src="https://github.com/user-attachments/assets/33cbc96b-6668-43c1-8fa6-d82cbe17a7ed" />
 
-# How to create a Compartment
-
-## a) Click on Burger Menu.
-
-<img width="2720" height="1347" alt="image" src="https://github.com/user-attachments/assets/18baef53-32af-4940-8fba-95189ad0ecba" />
-
-## b) Click on **Identity & Security**
-
-<img width="2723" height="1285" alt="image" src="https://github.com/user-attachments/assets/75e64265-4fbb-46c5-b0fb-01b51feaffaa" />
-
-## c) Click on **Compartments**
-
-<img width="2701" height="1162" alt="image" src="https://github.com/user-attachments/assets/bbad8d5c-1559-456b-8821-c704066ec85e" />
-
-## d) Click on **Create compartment**
-
-<img width="2723" height="1405" alt="image" src="https://github.com/user-attachments/assets/2f8c8473-f677-4f84-9e2f-cd7cd5f3e047" />
-
-## e) Fill the details accordingly
-
-<img width="1750" height="927" alt="image" src="https://github.com/user-attachments/assets/e52b23b5-f20b-4a75-abe2-cd3a2b8edec4" />
-
-## f) Finally Click on ******Create compartment****** to create a new compartment
-
-<img width="2646" height="1479" alt="image" src="https://github.com/user-attachments/assets/c6530280-9eea-41d8-bd36-35958220c19d" />
 
 # How to Create a Compartment in OCI
 
