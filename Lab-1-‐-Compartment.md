@@ -94,5 +94,174 @@ IAM Policy    → Access Rule
 
 <img width="2646" height="1479" alt="image" src="https://github.com/user-attachments/assets/c6530280-9eea-41d8-bd36-35958220c19d" />
 
+# How to Create a Compartment in OCI
+
+This section demonstrates the step-by-step process for creating a **Compartment in Oracle Cloud Infrastructure (OCI)**.
+
+Compartments are used to logically organize cloud resources and help implement structured **access control, governance, and resource management** within an OCI tenancy.
+
+---
+
+## Step 1: Open the OCI Navigation Menu
+
+From the OCI Console, click the **Navigation Menu (☰)** located in the upper-left corner.
+
+<img width="2720" height="1347" alt="OCI Navigation Menu" src="https://github.com/user-attachments/assets/18baef53-32af-4940-8fba-95189ad0ecba" />
+
+---
+
+## Step 2: Navigate to Identity & Security
+
+From the navigation menu, select **Identity & Security**.
+
+This section contains OCI services related to:
+
+* Identity and Access Management
+* Compartments
+* Users and Groups
+* Policies
+* Security-related configuration
+
+<img width="2723" height="1285" alt="OCI Identity and Security Menu" src="https://github.com/user-attachments/assets/75e64265-4fbb-46c5-b0fb-01b51feaffaa" />
+
+---
+
+## Step 3: Open Compartments
+
+Under **Identity & Security**, click **Compartments**.
+
+The Compartments page displays the existing compartment hierarchy within the tenancy.
+
+<img width="2701" height="1162" alt="OCI Compartments Page" src="https://github.com/user-attachments/assets/bbad8d5c-1559-456b-8821-c704066ec85e" />
+
+---
+
+## Step 4: Start Creating a New Compartment
+
+Click **Create Compartment**.
+
+This opens the compartment creation form.
+
+<img width="2723" height="1405" alt="Create Compartment Option in OCI" src="https://github.com/user-attachments/assets/2f8c8473-f677-4f84-9e2f-cd7cd5f3e047" />
+
+---
+
+## Step 5: Enter the Compartment Details
+
+Provide the required information for the new compartment.
+
+### Name
+
+Enter a meaningful and descriptive name for the compartment.
+
+Example:
+
+```text
+Development
+```
+
+### Description
+
+Add a short description explaining the purpose of the compartment.
+
+Example:
+
+```text
+Compartment for development and testing resources.
+```
+
+### Parent Compartment
+
+Select the appropriate **parent compartment**.
+
+If the compartment is created directly under the tenancy, select the **Root Compartment**.
+
+For a nested structure, select an existing compartment as the parent.
+
+Example hierarchy:
+
+```text
+ABC Company Tenancy
+        │
+        └── Development
+               │
+               └── Application-Team
+```
+
+<img width="1750" height="927" alt="OCI Compartment Creation Form" src="https://github.com/user-attachments/assets/e52b23b5-f20b-4a75-abe2-cd3a2b8edec4" />
+
+---
+
+## Step 6: Create the Compartment
+
+After reviewing the entered information, click **Create Compartment**.
+
+OCI will create the new compartment under the selected parent compartment.
+
+<img width="2646" height="1479" alt="Create Compartment Confirmation in OCI" src="https://github.com/user-attachments/assets/c6530280-9eea-41d8-bd36-35958220c19d" />
+
+---
+
+## Verification
+
+After creation, confirm that the new compartment appears in the compartment hierarchy.
+
+For example:
+
+```text
+Tenancy / Root Compartment
+        │
+        ├── Development
+        ├── Testing
+        └── Production
+```
+
+The compartment can now be used to organize OCI resources such as:
+
+* Compute Instances
+* VCNs
+* Block Volumes
+* Databases
+* Object Storage
+* Load Balancers
+
+IAM policies can also be written to control which users or groups can access resources inside the compartment.
+
+---
+
+## Example IAM Policy
+
+```text
+Allow group Developers to manage instance-family
+in compartment Development
+```
+
+### Meaning
+
+The **Developers group** is allowed to manage compute-related resources within the **Development compartment**.
+
+---
+
+## Key Takeaway
+
+> A well-designed OCI compartment structure helps improve resource organization, access control, governance, and operational management within a tenancy.
+
+### Process Summary
+
+```text
+OCI Console
+     ↓
+Navigation Menu
+     ↓
+Identity & Security
+     ↓
+Compartments
+     ↓
+Create Compartment
+     ↓
+Enter Name, Description & Parent
+     ↓
+Create Compartment
+```
 
 
