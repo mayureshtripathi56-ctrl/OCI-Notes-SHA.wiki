@@ -95,54 +95,6 @@ RESOURCE
 
 <img width="1536" height="1024" alt="ChatGPT Image Sep 21, 2026, 11_53_39 AM (1)" src="https://github.com/user-attachments/assets/35ed4331-5c61-4783-9430-db5ef4168db4" />
 
-# How to create Users and Groups in OCI
-
-a) Click on Burger menu
-
-<img width="2718" height="1174" alt="image" src="https://github.com/user-attachments/assets/65d639a8-e89a-44fa-9901-f39f8b07be38" />
-
-b) Click on **Identity & Security**
-
-<img width="2620" height="1270" alt="image" src="https://github.com/user-attachments/assets/e52014ad-69b1-4e65-bc3a-6cb9ea8111d5" />
-
-c) Click on **Domains** 
-
-<img width="2620" height="1270" alt="image" src="https://github.com/user-attachments/assets/97e9e762-5ffd-4973-b00a-6bc634409bc4" />
-
-d) Click on **Default**
-
-<img width="2726" height="913" alt="image" src="https://github.com/user-attachments/assets/8bcaafce-62f1-4d6a-9223-d2828eda43de" />
-
-e) Click on **User management**
-
-<img width="2716" height="542" alt="image" src="https://github.com/user-attachments/assets/e95ff9bd-af98-449f-90cc-9697a8cdeaf4" />
-
-f) Click on **create** 
-
-<img width="2714" height="1418" alt="image" src="https://github.com/user-attachments/assets/165b1f4e-572a-4e2d-addc-0952c7e367ea" />
-
-g) Fill the **details**
-
-<img width="1787" height="988" alt="image" src="https://github.com/user-attachments/assets/3248bdb5-b6b1-45ad-ae3e-735af2f21b4f" />
-
-h) Assign the group and click on **create**
-
-<img width="2637" height="1174" alt="image" src="https://github.com/user-attachments/assets/02c55ee5-43d8-49a2-b890-0111c67631d9" />
-
-## For creating **Groups**
-
-i) Scroll down to **groups** in user management and click on **create**
-
-<img width="2711" height="1504" alt="image" src="https://github.com/user-attachments/assets/45acdd0e-7471-43f0-a079-e45c22d51f27" />
-
-j) Fill the details
-
-<img width="1842" height="888" alt="image" src="https://github.com/user-attachments/assets/9cc902a6-7785-46b3-88af-2cad5f244750" />
-
-k) Assign the user and click on **create**
-
-<img width="2668" height="1362" alt="image" src="https://github.com/user-attachments/assets/ea242caf-0e1e-4305-a4fc-e4fde8fe3572" />
-
 # Creating Users and Groups in OCI
 
 ## Overview
@@ -175,7 +127,7 @@ Before starting, ensure that:
 
 ### Step 1: Open the Navigation Menu
 
-Sign in to the OCI Console and select the **Navigation menu (☰)** in the upper-left corner.
+Sign in to the OCI Console and select the **Navigation menu (☰)**(Burger Menu) in the upper-left corner.
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/65d639a8-e89a-44fa-9901-f39f8b07be38" alt="Opening the OCI navigation menu" width="900">
@@ -376,9 +328,6 @@ User Management
 > OCI users represent individual identities, while groups organize users with similar responsibilities. IAM policies assigned to groups determine what OCI resources those users can access and which actions they can perform.
 
 ---
-
-*Note: OCI Console labels and page layouts may change over time. The IAM concepts and workflow remain the same, although the exact placement of controls may vary.*
-
 
 
 
