@@ -1,131 +1,202 @@
-# OCI IAM Policy Levels: `inspect`, `read`, `use`, and `manage`
+# OCI IAM Policy Levels
 
 ## Overview
 
-Oracle Cloud Infrastructure (OCI) Identity and Access Management policies use **verbs** to define how much access a principal receives. The four standard access levels are cumulative:
+Oracle Cloud Infrastructure (OCI) Identity and Access Management policies control **who can access which resources, at what level, and in which location**.
 
-> **inspect → read → use → manage**
-
-Each level includes the capabilities of the level before it. The exact permissions and API operations still depend on the selected **resource type**.
-
-![OCI IAM Policy Levels](OCI_IAM_Policy_Levels_Infographic.png)
-
-## Policy statement format
+OCI uses four standard policy verbs, arranged from the lowest to the highest level of access:
 
 ```text
-Allow <subject> to <verb> <resource-type> in <location> where <conditions>
+inspect  ->  read  ->  use  ->  manage
 ```
 
-The `where` clause is optional. A basic example is:
+Each higher level generally includes the capabilities of the levels before it. However, the exact permissions depend on the combination of the **verb** and **resource type**.
+
+<!-- Insert the OCI IAM Policy Levels infographic here after uploading it to GitHub. -->
+
+## Standard policy syntax
 
 ```text
-Allow group Developers to use instance-family in compartment Development
+Allow group <group-name> to <verb> <resource-type> in compartment <compartment-name>
 ```
 
-| Element | Purpose | Example |
-|---|---|---|
-| Subject | Who receives access | `group Developers` |
-| Verb | Level of access | `use` |
-| Resource type | OCI resources covered | `instance-family` |
-| Location | Tenancy or compartment scope | `compartment Development` |
-| Condition | Optional restriction | `where request.region = 'uk-london-1'` |
-
-## The four access levels
-
-### 1. `inspect` — discover resources
-
-Provides the lowest access level. It generally allows users to list resources and view limited information without accessing resource contents or user-defined metadata.
+For tenancy-wide access, use:
 
 ```text
-Allow group Auditors to inspect instance-family in compartment Production
+Allow group <group-name> to <verb> <resource-type> in tenancy
 ```
 
-**Typical use:** asset discovery, inventory checks, and basic audit visibility.
-
-### 2. `read` — view resource details
-
-Includes `inspect` and generally adds permission to retrieve resource details, metadata, and—where applicable—the resource itself.
-
-```text
-Allow group Operations-Readers to read instance-family in compartment Production
-```
-
-**Typical use:** monitoring, troubleshooting, reporting, and read-only operational access.
-
-### 3. `use` — operate existing resources
-
-Includes `read` and allows users to work with existing resources. The permitted actions vary by service, but `use` generally does not include creating or deleting the primary resource.
+### Example
 
 ```text
 Allow group Compute-Operators to use instance-family in compartment Production
 ```
 
-**Typical use:** day-to-day operations, such as starting or stopping existing resources when supported by the service.
+This statement contains four main components:
 
-### 4. `manage` — full resource administration
+| Component | Meaning | Example |
+|---|---|---|
+| Subject | The group receiving access | `group Compute-Operators` |
+| Verb | The level of access | `use` |
+| Resource type | The resources covered | `instance-family` |
+| Location | Where the access applies | `compartment Production` |
 
-Includes `use` and grants all permissions defined for the resource type. This is the broadest verb and can include creating, updating, moving, and deleting resources.
+## 1. `inspect` - Discover resources
+
+`inspect` is the lowest access level. It generally allows a group to list resources and view limited information.
+
+```text
+Allow group Auditors to inspect instance-family in compartment Production
+```
+
+**Typical use cases:**
+
+- Resource inventory
+- Basic auditing
+- Viewing resource names and identifiers
+- Discovering whether resources exist
+
+> Some OCI services provide more information through `inspect` than others. For example, listing policies includes their contents, and networking list operations can return configuration details.
+
+## 2. `read` - View resource details
+
+`read` includes `inspect` and generally adds permission to retrieve resource details, user-defined metadata, and the resource itself where applicable.
+
+```text
+Allow group Operations-Readers to read instance-family in compartment Production
+```
+
+**Typical use cases:**
+
+- Monitoring resources
+- Troubleshooting
+- Reviewing configurations
+- Read-only reporting
+
+## 3. `use` - Operate existing resources
+
+`use` includes `read` and allows a group to work with existing resources. The permitted actions vary by service.
+
+```text
+Allow group Compute-Operators to use instance-family in compartment Production
+```
+
+**Typical use cases:**
+
+- Starting or stopping existing resources when supported
+- Performing routine operational tasks
+- Updating resources when the update is not equivalent to creating a new resource
+
+> In general, `use` does not include permission to create or delete the primary resource.
+
+## 4. `manage` - Full resource administration
+
+`manage` includes all permissions defined for the selected resource type. It is the broadest OCI policy verb.
 
 ```text
 Allow group Compute-Admins to manage instance-family in compartment Production
 ```
 
-**Typical use:** administrators responsible for the complete resource lifecycle.
+**Typical use cases:**
+
+- Creating resources
+- Updating resources
+- Moving resources
+- Deleting resources
+- Managing the complete resource lifecycle
 
 ## Quick comparison
 
-| Level | Includes | General capability | Example persona |
+| Policy level | Includes | General capability | Typical user |
 |---|---|---|---|
-| `inspect` | — | List resources; view limited information | Auditor |
-| `read` | `inspect` | View resource details and metadata | Read-only analyst |
+| `inspect` | - | List resources and view limited information | Third-party auditor |
+| `read` | `inspect` | View metadata and resource details | Internal auditor or analyst |
 | `use` | `read` | Operate existing resources | Cloud operator |
-| `manage` | `use` | Full lifecycle administration | Cloud administrator |
+| `manage` | `use` | Perform all operations defined for the resource type | Cloud administrator |
 
-> **Important:** A verb does not represent the same API operations for every service. OCI evaluates the combination of the verb and resource type. Always confirm the service-specific permissions before granting production access.
+## Access level and policy scope
 
-## Access level versus policy scope
+The policy verb defines **what** a group can do. The location defines **where** it can do it.
 
-The **verb** controls what a principal can do, while the **location** controls where the access applies.
-
-| Scope | Example | Effect |
-|---|---|---|
-| Tenancy | `in tenancy` | Applies across the tenancy, subject to the selected resource type and conditions |
-| Compartment | `in compartment Production` | Applies to the named compartment and, by default, its child compartments |
-| Compartment path | `in compartment Parent:Child` | Targets a nested compartment |
-
-For example, these statements use the same access level but different scopes:
+### Compartment-level policy
 
 ```text
-Allow group Network-Admins to manage virtual-network-family in tenancy
 Allow group Network-Admins to manage virtual-network-family in compartment Production
 ```
 
-## Least-privilege design
+The statement applies to the named compartment. Through policy inheritance, it also applies to its child compartments.
 
-- Start with the lowest verb that supports the job requirement.
-- Prefer a specific resource type over `all-resources`.
-- Limit access to the required compartment whenever tenancy-wide access is unnecessary.
-- Add conditions for attributes such as region, tags, or request context when appropriate.
-- Separate read-only, operator, and administrator groups.
-- Review service documentation because an operation may require permissions for more than one resource type.
-- Periodically remove unused statements and group memberships.
+### Tenancy-level policy
+
+```text
+Allow group Network-Admins to manage virtual-network-family in tenancy
+```
+
+This statement applies across the tenancy and should therefore be granted carefully.
+
+## Practical policy examples
+
+### Allow auditors to list compute resources
+
+```text
+Allow group Auditors to inspect instance-family in compartment Production
+```
+
+### Provide read-only access to Object Storage buckets
+
+```text
+Allow group Storage-Readers to read buckets in compartment Production
+```
+
+### Allow operators to work with existing compute resources
+
+```text
+Allow group Compute-Operators to use instance-family in compartment Production
+```
+
+### Allow administrators to manage compute resources
+
+```text
+Allow group Compute-Admins to manage instance-family in compartment Production
+```
+
+### Allow compute administrators to use an existing network
+
+```text
+Allow group Compute-Admins to use virtual-network-family in compartment Network
+```
+
+This supporting statement may be required when compute instances use network resources located in another compartment.
+
+## Least-privilege best practices
+
+- Begin with the lowest verb that supports the required task.
+- Use specific resource types instead of `all-resources` whenever possible.
+- Restrict access to the required compartment instead of the whole tenancy.
+- Separate auditor, reader, operator, and administrator responsibilities.
+- Review the service-specific policy reference before granting production access.
+- Remember that some operations require access to multiple resource types.
+- Review group membership and policy statements regularly.
 
 ## Common mistakes
 
-- Assuming `use` includes resource creation or deletion.
-- Granting `manage all-resources in tenancy` for routine administration.
-- Treating the verb as a universal list of API operations across every OCI service.
-- Forgetting that family resource types can include several individual resource types.
-- Ignoring supporting permissions required by related services, such as networking or storage.
-- Assuming `inspect` always hides all details; some services have documented exceptions.
+- Assuming `use` allows users to create or delete resources.
+- Granting `manage all-resources in tenancy` for routine operational work.
+- Assuming a verb maps to identical API operations across all OCI services.
+- Forgetting supporting permissions for networking, volumes, or other dependent resources.
+- Using a family resource type without understanding the individual resource types included in it.
+- Confusing the policy's access level with the compartment where the policy is attached.
 
-## Interview-ready summary
+## Key takeaway
 
-> OCI IAM policies use four cumulative verbs: `inspect`, `read`, `use`, and `manage`. I select the lowest verb that meets the operational need, combine it with a precise resource type, and restrict the statement to the required compartment or tenancy scope. Because each service maps verbs to specific permissions and API operations, I validate the service-specific policy reference before applying access in production.
+> OCI IAM access increases from `inspect` to `read`, `use`, and finally `manage`. A secure policy combines the lowest suitable verb with a precise resource type and the smallest necessary scope.
 
-## Reference
+## Interview-ready explanation
 
-- [Oracle Cloud Infrastructure documentation — How Policies Work](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+> OCI IAM policies use four cumulative access levels: `inspect`, `read`, `use`, and `manage`. I apply least privilege by selecting the lowest verb that meets the business requirement, restricting it to the appropriate resource type and compartment, and validating the service-specific permissions before using the policy in production.
 
+## Official reference
 
-<img width="1600" height="1100" alt="OCI_IAM_Policy_Levels_Infographic" src="https://github.com/user-attachments/assets/46a6b4d6-9e2d-484b-ac3e-700a2fde80cd" />
+- [Oracle Cloud Infrastructure - How Policies Work](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
+
+<img width="1600" height="1100" alt="OCI_IAM_Policy_Levels_Infographic" src="https://github.com/user-attachments/assets/1a3341e2-9512-463b-b934-c78b73116f62" />
