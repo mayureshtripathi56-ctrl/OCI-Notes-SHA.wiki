@@ -538,7 +538,7 @@ Apply OCI-specific reservation rules
 
 ### MXToolbox walkthrough with actual screenshots
 
-> **GitHub Wiki note:** Keep the three screenshot files in the same directory as this Markdown page, or update the relative image paths to match your Wiki repository structure.
+> **GitHub Wiki note:** Upload all five screenshot files to the `main` branch of the `OCI-Notes-SHA` repository. The raw GitHub image URLs below will then render them in the Wiki.
 
 #### Screen 1: Open the calculator
 
@@ -546,7 +546,7 @@ Open `https://mxtoolbox.com/subnetcalculator.aspx`.
 
 The page displays an IP/CIDR field, an optional mask selector and a **Calculate** button.
 
-![MXToolbox Step 1 - Open Calculator](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_1_Open_Calculator.jpg)
+![MXToolbox Step 1 - Open the Subnet Calculator](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_1_Open_Calculator.jpg)
 
 #### Screen 2: Enter the first subnet
 
@@ -558,13 +558,13 @@ Enter:
 
 You may type the CIDR directly or enter `10.0.1.0` and select `/26` from the mask menu.
 
-![MXToolbox Step 2 - Enter CIDR](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_2_Enter_CIDR.jpg)
+![MXToolbox Step 2 - Enter 10.0.1.0/26](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_2_Enter_CIDR.jpg)
 
 #### Screen 3: Calculate
 
 Select **Calculate**. The expected result is:
 
-![MXToolbox Step 3 - Calculated Result](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_3_Calculated_Result.jpg)
+![MXToolbox Step 3 - Calculated result for 10.0.1.0/26](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_3_Calculated_Result.jpg)
 
 | MXToolbox Field | Result | Meaning |
 | --- | --- | --- |
@@ -581,6 +581,8 @@ Select **Calculate**. The expected result is:
 
 MXToolbox shows the complete range `10.0.1.0–10.0.1.63`.
 
+![MXToolbox Step 4 - Interpret traditional IPv4 and OCI ranges](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/MXToolbox_Step_4_Interpret_Result.jpg)
+
 ```text
 Traditional network address: 10.0.1.0
 Traditional host range:      10.0.1.1 – 10.0.1.62
@@ -593,6 +595,8 @@ OCI-assignable count:        61
 #### Screen 5: Validate the remaining subnets
 
 Repeat the process for:
+
+![MXToolbox Step 5 - Validate 10.0.1.192/26](https://github.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/blob/main/MXToolbox_Step_5_Validate_Remaining_Subnets%20(1).jpg)
 
 ```text
 10.0.1.64/26
@@ -861,4 +865,3 @@ MXToolbox          = Verification tool, not the design decision-maker
 - [Oracle Cloud Infrastructure: Overview of VCNs and Subnets](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm)
 - [Oracle Cloud Foundation: Segregation and Segmentation](https://docs.oracle.com/en/cloud/foundation/cloud_architecture/network/segregationandsegmentation.html)
 - [MXToolbox Subnet Calculator](https://mxtoolbox.com/subnetcalculator.aspx)
-
