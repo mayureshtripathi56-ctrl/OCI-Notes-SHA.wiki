@@ -435,3 +435,6 @@ Compute / Database / Other Resources
 ## One-Line Summary
 
 > **An IP address identifies a device on a network, while RFC 1918 defines private IPv4 address ranges commonly used to build internal networks such as OCI VCNs and subnets.**
+
+<img width="1024" height="1536" alt="ChatGPT Image Sep 23, 2026, 12_10_22 PM" src="https://github.com/user-attachments/assets/5243f1f9-9869-4f48-b74b-ccac38bf41c8" />
+
