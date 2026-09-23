@@ -865,3 +865,6 @@ MXToolbox          = Verification tool, not the design decision-maker
 - [Oracle Cloud Infrastructure: Overview of VCNs and Subnets](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/Overview_of_VCNs_and_Subnets.htm)
 - [Oracle Cloud Foundation: Segregation and Segmentation](https://docs.oracle.com/en/cloud/foundation/cloud_architecture/network/segregationandsegmentation.html)
 - [MXToolbox Subnet Calculator](https://mxtoolbox.com/subnetcalculator.aspx)
+
+<img width="1800" height="3000" alt="OCI_CIDR_Subnetting_MXToolbox_Professional_Infographic" src="https://github.com/user-attachments/assets/59c648b6-6d86-4410-bc15-192439c30938" />
+
