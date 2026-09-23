@@ -1,11 +1,13 @@
 # Create a Virtual Cloud Network (VCN) Using the OCI Wizard
 
-> **Objective:** Build and validate an internet-enabled OCI Virtual Cloud Network in a dedicated compartment, then apply compartment-scoped IAM access.  
-> **Skills demonstrated:** OCI Networking, CIDR planning, compartment design, routing, gateways, validation and IAM policy configuration.
+> **Objective:** Create a private network inside Oracle Cloud, connect it safely to the internet and control who can manage it.  
+> **Skills demonstrated:** OCI networking, IP-address planning, public/private subnet design, routing, gateways, verification and access control.
 
 ---
 
 ## Lab Outcome
+
+Think of a **Virtual Cloud Network (VCN)** as your organisation's private network inside Oracle Cloud. In this lab, the OCI Wizard builds the main networking components for you.
 
 This lab creates:
 
@@ -16,6 +18,21 @@ This lab creates:
 - Internet, NAT and service gateways
 - Route tables, security lists and DHCP options
 - An IAM policy for delegated network administration
+
+### Important terms in simple language
+
+| Term | Simple meaning |
+| --- | --- |
+| Compartment | A folder used to organise OCI resources and control access. |
+| VCN | Your private network inside Oracle Cloud. |
+| CIDR block | The range of IP addresses available to a network or subnet. |
+| Subnet | A smaller section of the VCN used to group similar resources. |
+| Public subnet | A subnet for resources that may need direct internet access. |
+| Private subnet | A subnet for internal resources that should not receive public IP addresses. |
+| Route table | A set of directions that tells network traffic where to go. |
+| Security list | Firewall-like rules that allow or block network traffic. |
+| Gateway | A controlled doorway between the VCN and another network or OCI service. |
+| IAM policy | A permission rule that defines who can do what and where. |
 
 ```mermaid
 flowchart TD
@@ -33,17 +50,17 @@ flowchart TD
     PRI --> SGW
 ```
 
-### Connectivity summary
+### What each network component does
 
 | Component | Purpose |
 | --- | --- |
-| Public subnet | Supports resources that may require public IP addresses and direct internet access. |
-| Private subnet | Prevents resources from receiving public IP addresses. |
-| Internet gateway | Provides internet connectivity for appropriately configured public resources. |
-| NAT gateway | Allows private resources to initiate outbound internet connections. |
-| Service gateway | Provides private access to supported services in the Oracle Services Network. |
+| Public subnet | A section for resources, such as a public web server, that may need a public IP address. |
+| Private subnet | A protected section for internal resources, such as an application or database server. |
+| Internet gateway | The doorway used by public resources to communicate with the internet. |
+| NAT gateway | Lets private resources download updates without making them directly reachable from the internet. |
+| Service gateway | Lets private resources reach supported OCI services without using the public internet. |
 
-> A public subnet alone does not make an instance publicly accessible. The instance also requires a public IP address, an internet-gateway route and appropriate security rules.
+> **Remember:** Placing a server in a public subnet does not automatically expose it to the internet. It also needs a public IP address, the correct route and a security rule that allows the required traffic.
 
 ---
 
@@ -51,8 +68,8 @@ flowchart TD
 
 - Access to the OCI Console and the intended region
 - Permission to create compartments, VCNs and IAM policies
-- An existing OCI group for network administrators
-- A non-overlapping private IPv4 CIDR plan
+- An existing OCI group containing the people who will manage the network
+- A private IPv4 address range that is not already used by another connected network
 - Sufficient tenancy service limits
 
 ---
@@ -73,7 +90,7 @@ flowchart TD
 
 *Figure 2 — Confirm the Network child compartment.*
 
-**Result:** Networking resources can now be isolated and governed within a dedicated compartment.
+**Result:** The network has its own organised location, making it easier to manage permissions and find related resources.
 
 ---
 
@@ -120,16 +137,16 @@ flowchart TD
 
 ## 4. Configure the VCN and Subnets
 
-Complete the **Basic Information** section using the approved naming and addressing plan.
+Complete the **Basic Information** section. The VCN receives one large IP-address range, and the public and private subnets each receive a smaller part of that range.
 
-| Field | Professional guidance |
+| Field | What to enter and why |
 | --- | --- |
-| VCN name | Use a consistent name such as `<environment>-vcn`. |
+| VCN name | Use a clear name such as `training-vcn`, `dev-vcn` or `production-vcn`. |
 | Compartment | Select **Network**. |
-| VCN IPv4 CIDR | Use an RFC 1918 private range that does not overlap existing networks. |
-| Public subnet CIDR | Use a unique range contained within the VCN CIDR. |
-| Private subnet CIDR | Use a different, non-overlapping range within the VCN CIDR. |
-| DNS/IPv6 | Enable only when required by the design. |
+| VCN IPv4 CIDR | Enter the full private IP-address range available to this VCN. It must not clash with another connected network. |
+| Public subnet CIDR | Assign a smaller range from inside the VCN range for public-facing resources. |
+| Private subnet CIDR | Assign a different range from inside the VCN range for internal resources. |
+| DNS/IPv6 | Keep the lab defaults unless your design specifically requires different settings. |
 
 ![Entering the VCN name and compartment](https://github.com/user-attachments/assets/0f71868e-2cd9-478c-98d8-9931dc58209b)
 
@@ -147,7 +164,7 @@ Complete the **Basic Information** section using the approved naming and address
 
 *Figure 12 — Configure the regional private subnet.*
 
-> **CIDR rule:** Both subnet ranges must be contained within the VCN range and must not overlap each other.
+> **Simple CIDR rule:** The public and private subnet ranges must fit inside the VCN range and must never contain the same IP addresses.
 
 Select **Next** after validating the values.
 
@@ -155,11 +172,11 @@ Select **Next** after validating the values.
 
 ## 5. Review and Create
 
-Confirm the following before deployment:
+Before OCI creates anything, check the summary carefully:
 
 - Correct region and Network compartment
 - Correct VCN and subnet names
-- Valid, non-overlapping CIDR blocks
+- Valid IP ranges with no overlap
 - Public and private subnet configuration
 - Expected gateways, route tables and security resources
 
@@ -169,7 +186,7 @@ Select **Create** when the configuration is correct.
 
 *Figure 13 — Review the design before provisioning.*
 
-Wait until every workflow item reports successful completion.
+OCI now creates the VCN and its supporting components. Wait until every item shows **Succeeded** before leaving the page.
 
 ---
 
@@ -177,7 +194,7 @@ Wait until every workflow item reports successful completion.
 
 ### 6.1 Open and inspect the VCN
 
-Select **View VCN**, then verify the name, compartment, lifecycle state, DNS information and CIDR block.
+Select **View VCN**. Confirm that the name, compartment and IP range are correct and that the lifecycle state is **Available**, which means the network is ready to use.
 
 ![Selecting View VCN](https://github.com/user-attachments/assets/11a51e54-ee6b-4b82-8ec6-65d83a5e1dda)
 
@@ -199,8 +216,8 @@ Return to the Virtual Cloud Networks list, select the **Network** compartment an
 
 | Resource | Expected state or configuration |
 | --- | --- |
-| Public subnet | Regional; routed to the internet gateway |
-| Private subnet | Regional; routed to the NAT and service gateways |
+| Public subnet | Created across the region and connected to the internet gateway |
+| Private subnet | Created across the region and connected to the NAT and service gateways |
 | Internet gateway | Enabled |
 | NAT gateway | Available |
 | Service gateway | Available |
@@ -211,7 +228,7 @@ Return to the Virtual Cloud Networks list, select the **Network** compartment an
 
 ## 7. Create the Network IAM Policy
 
-Create or verify this policy before a delegated administrator manages the VCN.
+An **IAM policy** is a permission statement. It tells OCI which group can perform an action and where that action is allowed. Create or verify the following policy before a delegated administrator manages the VCN.
 
 ### Standard policy statement
 
@@ -235,10 +252,10 @@ Allow group '<identity-domain>'/'<group-name>' to manage virtual-network-family 
 
 | Element | Meaning |
 | --- | --- |
-| `group` | Identifies who receives access. |
-| `manage` | Permits lifecycle management of the covered resources. |
-| `virtual-network-family` | Covers the VCN and associated networking components. |
-| `compartment Network` | Limits the permission to the Network compartment. |
+| `group` | The team that receives the permission. |
+| `manage` | Allows the group to create, update and delete the covered network resources. |
+| `virtual-network-family` | Includes the VCN, subnets, gateways, route tables and other related network resources. |
+| `compartment Network` | Keeps the permission limited to the Network compartment. |
 
 ### Procedure
 
@@ -256,7 +273,7 @@ Allow group '<identity-domain>'/'<group-name>' to manage virtual-network-family 
 
 *Figure 18 — Confirm the group, verb, resource family and compartment.*
 
-> **Least privilege:** Grant `manage virtual-network-family` only to trusted network administrators. Use narrower permissions for users who only need to consume the network.
+> **Security note:** This is a powerful permission. Give it only to trusted network administrators. Other users should receive only the minimum access needed for their work.
 
 ---
 
@@ -277,32 +294,17 @@ Allow group '<identity-domain>'/'<group-name>' to manage virtual-network-family 
 
 | Issue | Resolution |
 | --- | --- |
-| Authorization error | Verify group membership, policy syntax, attachment level and selected compartment. |
-| CIDR validation error | Ensure both subnets are inside the VCN CIDR and do not overlap. |
-| Wizard resource failure | Review service limits, quotas and existing unused resources. |
+| Authorization error | Check that the user belongs to the correct group and that the policy points to the correct compartment. |
+| CIDR validation error | Check that both subnet ranges fit inside the VCN range and do not share addresses. |
+| Wizard resource failure | Check whether the tenancy has reached a service limit or quota. |
 | VCN not visible | Select the region and compartment used during creation. |
-| Public instance has no internet | Check its public IP, internet-gateway route and security rules. |
-| Private instance has no outbound internet | Check the NAT gateway, private route table and egress rules. |
+| Public server has no internet | Check its public IP address, internet-gateway route and security rules. |
+| Private server cannot download updates | Check the NAT gateway, private route table and outgoing security rules. |
 
 > Restrict SSH access to trusted source addresses or use OCI Bastion; avoid exposing TCP port 22 to `0.0.0.0/0` in production.
 
 ---
 
-## Employer-Ready Project Summary
-
-### Portfolio description
-
-Provisioned and validated an OCI Virtual Cloud Network with regional public and private subnets, internet/NAT/service gateway routing, compartment-based resource isolation and IAM authorization.
-
-### Résumé bullet
-
-> Built an OCI VCN using the Internet Connectivity wizard, implementing public/private subnet segmentation, gateway routing, CIDR validation, compartment governance and `virtual-network-family` IAM access.
-
-### Interview explanation
-
-> I created a dedicated Network compartment and deployed an OCI VCN with public and private regional subnets. I verified the automatically generated gateways, route tables and security controls, then applied a compartment-scoped IAM policy so only the designated administrator group could manage networking resources.
-
----
 
 ## References
 
@@ -315,4 +317,3 @@ Provisioned and validated an OCI Virtual Cloud Network with regional public and 
 ---
 
 **Result:** The VCN, its connectivity components and compartment-scoped IAM access were created and validated successfully.
-
