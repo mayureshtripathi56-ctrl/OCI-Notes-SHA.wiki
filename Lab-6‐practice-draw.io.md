@@ -27,7 +27,7 @@ The following example values are used:
 
 The blank editor opens with the shape panel on the left, drawing canvas in the centre, and formatting panel on the right.
 
-![Step 1 - Open a blank draw.io diagram](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-01-open-blank-editor.jpg)
+![Step 1 - Open a blank draw.io diagram](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-01-open-blank-editor.jpg)
 
 ## Step 2: Create the OCI Region Boundary
 
@@ -45,7 +45,7 @@ The blank editor opens with the shape panel on the left, drawing canvas in the c
 
    `Simple OCI VCN Structure — Public and Private Subnets`
 
-![Step 2 - Create the OCI Region boundary](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-02-create-region-boundary.jpg)
+![Step 2 - Create the OCI Region boundary](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-02-create-region-boundary.jpg)
 
 ## Step 3: Create the VCN Boundary
 
@@ -64,7 +64,7 @@ The hierarchy should now be:
 
 `OCI Region → VCN`
 
-![Step 3 - Add the VCN boundary](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-03-add-vcn-boundary.jpg)
+![Step 3 - Add the VCN boundary](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-03-add-vcn-boundary.jpg)
 
 ## Step 4: Add the Public Subnet
 
@@ -79,7 +79,7 @@ The hierarchy should now be:
    - Keep the main subnet area white or very light green.
 4. Resize the container so there is enough empty space for future public resources.
 
-![Step 4 - Add the public subnet](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-04-add-public-subnet.jpg)
+![Step 4 - Add the public subnet](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-04-add-public-subnet.jpg)
 
 ## Step 5: Add the Private Subnet
 
@@ -100,7 +100,7 @@ The completed structure should now be:
 
 `OCI Region → VCN → Public Subnet + Private Subnet`
 
-![Step 5 - Add the private subnet and complete the structure](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-05-add-private-subnet-final.jpg)
+![Step 5 - Add the private subnet and complete the structure](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-05-add-private-subnet-final.jpg)
 
 ## Step 6: Save the Editable draw.io File
 
@@ -115,7 +115,7 @@ The completed structure should now be:
 
 The `.drawio` file can be reopened later to edit individual containers, labels, colours, and CIDR blocks.
 
-![Step 6 - Save the editable draw.io file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-06-save-drawio-file.jpg)
+![Step 6 - Save the editable draw.io file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-06-save-drawio-file.jpg)
 
 ## Step 7: Open the PNG Export Option
 
@@ -123,7 +123,7 @@ The `.drawio` file can be reopened later to edit individual containers, labels, 
 2. Point to **Export as**.
 3. Select **PNG**.
 
-![Step 7 - Select File, Export as, PNG](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-07-export-png-menu.jpg)
+![Step 7 - Select File, Export as, PNG](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-07-export-png-menu.jpg)
 
 ## Step 8: Export a High-Resolution PNG
 
@@ -138,11 +138,11 @@ The `.drawio` file can be reopened later to edit individual containers, labels, 
 
 7. Select **Download** and click **OK**.
 
-![Step 8 - Configure the PNG export](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/oci-vcn-simple-08-export-settings.jpg)
+![Step 8 - Configure the PNG export](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-08-export-settings.jpg)
 
 ## Final Diagram
 
-![Simple OCI VCN structure with public and private subnets](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/wiki-assets/lab-6/OCI_VCN_Reference_Structure_Wiki_Final.png)
+![Simple OCI VCN structure with public and private subnets](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/OCI_VCN_Reference_Structure_Wiki_Final.png)
 
 ## CIDR Check
 
