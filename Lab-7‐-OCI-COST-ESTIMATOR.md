@@ -1,6 +1,10 @@
-# OCI Cloud Cost Estimator - Step-by-Step Tutorial
+# OCI Cloud Cost Estimator (Oracle India) - Step-by-Step Lab
 
-The **OCI Cloud Cost Estimator** helps calculate an expected monthly cost for selected Oracle Cloud Infrastructure services before they are deployed.
+This lab starts from Oracle India's official **OCI Cloud Cost Estimator** page:
+
+[https://www.oracle.com/in/cloud/costestimator.html](https://www.oracle.com/in/cloud/costestimator.html)
+
+The estimator helps calculate an expected monthly cost for selected Oracle Cloud Infrastructure services before they are deployed.
 
 > **Important:** The estimator is a planning and evaluation tool. It does not provide an official Oracle quotation. Prices can change according to the current price list, selected currency, service configuration, pricing model, and usage.
 
@@ -21,19 +25,17 @@ The estimator's **country and currency** settings control how prices are display
 
 ## Step 1: Open the OCI Cost Estimator
 
-Open:
+Open the following official Oracle India page:
 
 [https://www.oracle.com/in/cloud/costestimator.html](https://www.oracle.com/in/cloud/costestimator.html)
-
-If the India page is unavailable, open the global estimator:
-
-[https://www.oracle.com/cloud/costestimator.html](https://www.oracle.com/cloud/costestimator.html)
 
 1. Open the country selector.
 2. Select **United States** by default.
 3. Confirm **USD - US Dollar**.
 4. If **India** is available and an Indian-currency estimate is required, select **India** and confirm **INR - Indian Rupee**.
 5. Do not use another country or currency for this lab.
+
+If the interactive estimator displays **Site Unavailable**, refresh it later in a normal browser session and confirm that JavaScript and cookies are enabled. Continue the lab only after the estimator interface has loaded.
 
 ---
 
@@ -296,7 +298,6 @@ Before saving the estimate, confirm:
 ## References
 
 - [Oracle Cloud Cost Estimator - India](https://www.oracle.com/in/cloud/costestimator.html)
-- [Oracle Cloud Cost Estimator - Global](https://www.oracle.com/cloud/costestimator.html)
 - [Oracle Documentation - Estimating Monthly Costs](https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm)
 - [Oracle Cloud Pricing](https://www.oracle.com/cloud/pricing/)
 - [USD Compute cost-breakdown screenshot reference](https://thekoguryo.github.io/oci/chapter-appendix/1/)
