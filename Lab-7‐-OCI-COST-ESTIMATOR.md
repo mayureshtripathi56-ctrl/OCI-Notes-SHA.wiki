@@ -1,41 +1,26 @@
-# OCI Cloud Cost Estimator (Oracle India) - Step-by-Step Lab
+# OCI Cloud Cost Estimator - Step-by-Step Tutorial
 
-This lab starts from Oracle India's official **OCI Cloud Cost Estimator** page:
-
-[https://www.oracle.com/in/cloud/costestimator.html](https://www.oracle.com/in/cloud/costestimator.html)
-
-The estimator helps calculate an expected monthly cost for selected Oracle Cloud Infrastructure services before they are deployed.
+The **OCI Cloud Cost Estimator** helps calculate an expected monthly cost for selected Oracle Cloud Infrastructure services before they are deployed.
 
 > **Important:** The estimator is a planning and evaluation tool. It does not provide an official Oracle quotation. Prices can change according to the current price list, selected currency, service configuration, pricing model, and usage.
-
-## Lab Setting: United States or India
-
-Use the following order when selecting the display country and currency:
-
-| Priority | Country | Currency | When to use |
-|---|---|---|---|
-| 1 | United States | `USD - US Dollar` | Default option for this lab |
-| 2 | India | `INR - Indian Rupee` | Use only when India and INR are available in the live estimator |
-
-The estimator's **country and currency** settings control how prices are displayed. They do not deploy resources into an OCI region. The OCI deployment region, such as **US East (Ashburn)** or **India West (Mumbai)**, is selected separately when the resource is created in OCI Console.
-
-![Step 1 - Use United States USD or India INR](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-01-country-currency-us-india.png)
 
 ---
 
 ## Step 1: Open the OCI Cost Estimator
 
-Open the following official Oracle India page:
+Open:
 
 [https://www.oracle.com/in/cloud/costestimator.html](https://www.oracle.com/in/cloud/costestimator.html)
+
+If the India page is unavailable, open the global estimator:
+
+[https://www.oracle.com/cloud/costestimator.html](https://www.oracle.com/cloud/costestimator.html)
 
 1. Open the country selector.
 2. Select **United States** by default.
 3. Confirm **USD - US Dollar**.
 4. If **India** is available and an Indian-currency estimate is required, select **India** and confirm **INR - Indian Rupee**.
 5. Do not use another country or currency for this lab.
-
-If the interactive estimator displays **Site Unavailable**, refresh it later in a normal browser session and confirm that JavaScript and cookies are enabled. Continue the lab only after the estimator interface has loaded.
 
 ---
 
@@ -298,6 +283,7 @@ Before saving the estimate, confirm:
 ## References
 
 - [Oracle Cloud Cost Estimator - India](https://www.oracle.com/in/cloud/costestimator.html)
+- [Oracle Cloud Cost Estimator - Global](https://www.oracle.com/cloud/costestimator.html)
 - [Oracle Documentation - Estimating Monthly Costs](https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm)
 - [Oracle Cloud Pricing](https://www.oracle.com/cloud/pricing/)
 - [USD Compute cost-breakdown screenshot reference](https://thekoguryo.github.io/oci/chapter-appendix/1/)
