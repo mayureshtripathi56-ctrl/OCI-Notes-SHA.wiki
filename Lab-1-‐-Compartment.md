@@ -1,6 +1,34 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>OCI Compartments</h1><h2>Overview</h2><p>An <strong>OCI Compartment</strong> is a <strong>logical container used to organize, manage, and control access to Oracle Cloud Infrastructure resources</strong>.</p><p>Compartments help structure cloud environments according to <strong>teams, applications, business units, environments, or projects</strong>.</p><blockquote><p><strong>Simple concept:</strong><br><strong>Tenancy = Organization's building</strong><br><strong>Compartment = Room/department inside the building</strong><br><strong>Resources = Assets kept inside the room</strong></p></blockquote><hr><h2>Why Compartments Are Used</h2><p>Compartments provide a structured way to:</p><ul><li><p>Organize OCI resources</p></li><li><p>Separate <strong>Development, Testing and Production</strong> environments</p></li><li><p>Apply <strong>IAM access-control policies</strong></p></li><li><p>Separate resources by application, team or business unit</p></li><li><p>Improve governance and resource management</p></li><li><p>Track usage, budgets and costs more effectively</p></li></ul><p>Compartments are <strong>logical rather than physical boundaries</strong>.</p><hr><h2>Compartment Hierarchy</h2><p>OCI supports <strong>parent and child compartments</strong>, allowing organizations to create a structured hierarchy.</p><p>Oracle supports <strong>six nested compartment levels below the tenancy/root compartment</strong>.</p><p>Therefore:</p><pre><code class="language-text">Level 1 → Root Compartment / Tenancy
+# **OCI Compartments**
+
+## Overview
+
+An **OCI Compartment** is a **logical container used to organize, manage, and control access to Oracle Cloud Infrastructure resources**.
+
+In layman terms, it can be understood as a **logical separation of services**.
+
+Compartments help structure cloud environments according to **teams, applications, business units, environments, or projects**.
+
+> **Important:** In an OCI tenancy, one of the first administrative tasks is to create compartments so that resources can be logically organized before deploying and managing services.
+
+## Example
+
+<img width="1491" height="1055" alt="OCI Compartments Pictorial Example" src="https://github.com/user-attachments/assets/e0153c2a-835c-4954-891d-2727995a24ba" />
+
+## Why Compartments Are Used
+
+Compartments provide a structured way to:
+
+- Organize OCI resources
+- **Segregate OCI services and resources according to organizational preferences, helping avoid mixing and confusion while allowing administrators to restrict access and provide appropriate permissions to users and groups**
+- Help **protect the OCI tenancy** by limiting unnecessary access to resources and ensuring users receive only the permissions required for their roles
+- Apply **IAM access-control policies**
+- Separate resources by **application, team, project, or business unit**
+- Improve governance and resource management
+- Track usage, budgets, and costs more effectively
+
+> **Key Point:** Compartments help maintain **logical separation of services and resources**, enforce **controlled access**, and strengthen the overall security and governance of the OCI tenancy.
+
+Compartments are **logical rather than physical boundaries**.</p><hr><h2>Compartment Hierarchy</h2><p>OCI supports <strong>parent and child compartments</strong>, allowing organizations to create a structured hierarchy.</p><p>Oracle supports <strong>six nested compartment levels below the tenancy/root compartment</strong>.</p><p>Therefore:</p><pre><code class="language-text">Level 1 → Root Compartment / Tenancy
    │
 Level 2 → Compartment
    │
