@@ -41,28 +41,7 @@ Level 5 → Child Compartment
 Level 6 → Child Compartment
    │
 Level 7 → Child Compartment
-</code></pre><h3>Maximum Hierarchy</h3><p><strong>6 nested levels below Root + Root Compartment = 7 hierarchy levels in total</strong></p><hr><h2>Practical Enterprise Example</h2><pre><code class="language-text">ABC COMPANY TENANCY
-│
-├── Network
-│   ├── VCN
-│   └── Load Balancer
-│
-├── Development
-│   ├── Compute Instance
-│   ├── Block Volume
-│   └── Database
-│
-├── Testing
-│   ├── Test VM
-│   └── Test Database
-│
-└── Production
-    ├── Web
-    │   └── Application Servers
-    │
-    └── Database
-        └── Production Database
-</code></pre><p>This structure allows an organization to separate resources according to their <strong>purpose and environment</strong>.</p><hr><h2>Compartments and IAM</h2><p>One of the most important uses of compartments is <strong>access control</strong>.</p><p>OCI IAM policies define:</p><blockquote><p><strong>Who can perform what action on which resources and in which compartment.</strong></p></blockquote><p>Example:</p><pre><code class="language-text">Allow group Developers to manage instance-family
+</code></pre><h3>Maximum Hierarchy</h3><p><strong>6 nested levels below Root + Root Compartment = 7 hierarchy levels in total</strong>.</p><hr><h2>Compartments and IAM</h2><p>One of the most important uses of compartments is <strong>access control</strong>.</p><p>OCI IAM policies define:</p><blockquote><p><strong>Who can perform what action on which resources and in which compartment.</strong></p></blockquote><p>Example:</p><pre><code class="language-text">Allow group Developers to manage instance-family
 in compartment Development
 </code></pre><h3>Meaning</h3><p>The <strong>Developers group</strong> is allowed to manage compute-related resources within the <strong>Development compartment</strong>.</p><pre><code class="language-text">User
   ↓
@@ -84,20 +63,13 @@ IAM Integration | Policies can control access to resources by compartment
 Regional Scope | Compartments are tenancy-wide and available across subscribed OCI regions
 Organization | Can separate Dev, Test, Prod, teams, applications or business units
 
-<hr><h2>Easy Memory Model</h2><pre><code class="language-text">Oracle Cloud  → City
-Tenancy       → Building
-Compartment   → Room / Department
-Resource      → Asset inside the room
-Group         → Team
-IAM Policy    → Access Rule
-</code></pre><hr><h2>Key Takeaway</h2><blockquote><p><strong>OCI Compartments provide a logical hierarchy for organizing cloud resources and applying access control, governance and cost-management policies within a tenancy.</strong></p></blockquote><h3>Interview Definition</h3><p><strong>An OCI Compartment is a logical container within a tenancy used to organize cloud resources and control access to those resources through IAM policies.</strong></p></body></html><!--EndFragment-->
+</code></pre><hr><h2>Key Takeaway</h2><blockquote><p><strong>OCI Compartments provide a logical hierarchy for organizing cloud resources and applying access control, governance and cost-management policies within a tenancy.
 </body>
 </html>
 
-<img width="1448" height="1086" alt="ChatGPT Image Sep 21, 2026, 10_21_24 AM" src="https://github.com/user-attachments/assets/33cbc96b-6668-43c1-8fa6-d82cbe17a7ed" />
+<img width="1448" height="1086" alt="OCI Compartments Overview" src="https://github.com/user-attachments/assets/33cbc96b-6668-43c1-8fa6-d82cbe17a7ed" />
 
-
-# How to Create a Compartment in OCI
+# **How to Create a Compartment in OCI**
 
 This section demonstrates the step-by-step process for creating a **Compartment in Oracle Cloud Infrastructure (OCI)**.
 
@@ -105,7 +77,7 @@ Compartments are used to logically organize cloud resources and help implement s
 
 ---
 
-## Step 1: Open the OCI Navigation Menu
+## **Step 1: Open the OCI Navigation Menu**
 
 From the OCI Console, click the **Navigation Menu (☰)** located in the upper-left corner.
 
@@ -113,33 +85,33 @@ From the OCI Console, click the **Navigation Menu (☰)** located in the upper-l
 
 ---
 
-## Step 2: Navigate to Identity & Security
+## **Step 2: Navigate to Identity & Security**
 
 From the navigation menu, select **Identity & Security**.
 
 This section contains OCI services related to:
 
-* Identity and Access Management
-* Compartments
-* Users and Groups
-* Policies
-* Security-related configuration
+- Identity and Access Management
+- Compartments
+- Users and Groups
+- Policies
+- Security-related configuration
 
 <img width="2723" height="1285" alt="OCI Identity and Security Menu" src="https://github.com/user-attachments/assets/75e64265-4fbb-46c5-b0fb-01b51feaffaa" />
 
 ---
 
-## Step 3: Open Compartments
+## **Step 3: Open Compartments**
 
 Under **Identity & Security**, click **Compartments**.
 
-The Compartments page displays the existing compartment hierarchy within the tenancy.
+The **Compartments** page displays the existing compartment hierarchy within the tenancy.
 
 <img width="2701" height="1162" alt="OCI Compartments Page" src="https://github.com/user-attachments/assets/bbad8d5c-1559-456b-8821-c704066ec85e" />
 
 ---
 
-## Step 4: Start Creating a New Compartment
+## **Step 4: Start Creating a New Compartment**
 
 Click **Create Compartment**.
 
@@ -149,11 +121,11 @@ This opens the compartment creation form.
 
 ---
 
-## Step 5: Enter the Compartment Details
+## **Step 5: Enter the Compartment Details**
 
 Provide the required information for the new compartment.
 
-### Name
+### **Name**
 
 Enter a meaningful and descriptive name for the compartment.
 
@@ -163,7 +135,7 @@ Example:
 Development
 ```
 
-### Description
+### **Description**
 
 Add a short description explaining the purpose of the compartment.
 
@@ -173,15 +145,15 @@ Example:
 Compartment for development and testing resources.
 ```
 
-### Parent Compartment
+### **Parent Compartment**
 
 Select the appropriate **parent compartment**.
 
 If the compartment is created directly under the tenancy, select the **Root Compartment**.
 
-For a nested structure, select an existing compartment as the parent.
+For a nested compartment structure, select an existing compartment as the parent.
 
-Example hierarchy:
+### **Example Hierarchy**
 
 ```text
 ABC Company Tenancy
@@ -195,7 +167,7 @@ ABC Company Tenancy
 
 ---
 
-## Step 6: Create the Compartment
+## **Step 6: Create the Compartment**
 
 After reviewing the entered information, click **Create Compartment**.
 
@@ -205,7 +177,7 @@ OCI will create the new compartment under the selected parent compartment.
 
 ---
 
-## Verification
+## **Verification**
 
 After creation, confirm that the new compartment appears in the compartment hierarchy.
 
@@ -221,35 +193,36 @@ Tenancy / Root Compartment
 
 The compartment can now be used to organize OCI resources such as:
 
-* Compute Instances
-* VCNs
-* Block Volumes
-* Databases
-* Object Storage
-* Load Balancers
+- Compute Instances
+- VCNs
+- Block Volumes
+- Databases
+- Object Storage
+- Load Balancers
 
-IAM policies can also be written to control which users or groups can access resources inside the compartment.
+IAM policies can also be written to control which users or groups can access resources inside a compartment.
 
 ---
 
-## Example IAM Policy
+## **Example IAM Policy**
 
 ```text
-Allow group Developers to manage instance-family
-in compartment Development
+Allow group Developers to manage instance-family in compartment Development
 ```
 
-### Meaning
+### **Meaning**
 
 The **Developers group** is allowed to manage compute-related resources within the **Development compartment**.
 
 ---
 
-## Key Takeaway
+## **Key Takeaway**
 
-> A well-designed OCI compartment structure helps improve resource organization, access control, governance, and operational management within a tenancy.
+> A well-designed OCI compartment structure helps improve **resource organization, access control, governance, security, and operational management** within a tenancy.
 
-### Process Summary
+---
+
+## **Process Summary**
 
 ```text
 OCI Console
@@ -262,9 +235,9 @@ Compartments
      ↓
 Create Compartment
      ↓
-Enter Name, Description & Parent
+Enter Name, Description & Parent Compartment
      ↓
 Create Compartment
+     ↓
+Verify the Compartment
 ```
-
-
