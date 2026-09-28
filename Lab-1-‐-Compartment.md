@@ -64,10 +64,6 @@ Regional Scope | Compartments are tenancy-wide and available across subscribed O
 Organization | Can separate Dev, Test, Prod, teams, applications or business units
 
 </code></pre><hr><h2>Key Takeaway</h2><blockquote><p><strong>OCI Compartments provide a logical hierarchy for organizing cloud resources and applying access control, governance and cost-management policies within a tenancy.
-</body>
-</html>
-
-<img width="1448" height="1086" alt="OCI Compartments Overview" src="https://github.com/user-attachments/assets/33cbc96b-6668-43c1-8fa6-d82cbe17a7ed" />
 
 # **How to Create a Compartment in OCI**
 
@@ -177,51 +173,6 @@ OCI will create the new compartment under the selected parent compartment.
 
 ---
 
-## **Verification**
-
-After creation, confirm that the new compartment appears in the compartment hierarchy.
-
-For example:
-
-```text
-Tenancy / Root Compartment
-        │
-        ├── Development
-        ├── Testing
-        └── Production
-```
-
-The compartment can now be used to organize OCI resources such as:
-
-- Compute Instances
-- VCNs
-- Block Volumes
-- Databases
-- Object Storage
-- Load Balancers
-
-IAM policies can also be written to control which users or groups can access resources inside a compartment.
-
----
-
-## **Example IAM Policy**
-
-```text
-Allow group Developers to manage instance-family in compartment Development
-```
-
-### **Meaning**
-
-The **Developers group** is allowed to manage compute-related resources within the **Development compartment**.
-
----
-
-## **Key Takeaway**
-
-> A well-designed OCI compartment structure helps improve **resource organization, access control, governance, security, and operational management** within a tenancy.
-
----
-
 ## **Process Summary**
 
 ```text
@@ -238,6 +189,11 @@ Create Compartment
 Enter Name, Description & Parent Compartment
      ↓
 Create Compartment
-     ↓
-Verify the Compartment
+     
 ```
+<img width="1737" height="906" alt="ChatGPT Image Sep 28, 2026, 07_33_49 PM" src="https://github.com/user-attachments/assets/5aea3964-0959-4577-ba29-eaaca991f09a" />
+
+
+
+</body>
+</html>
