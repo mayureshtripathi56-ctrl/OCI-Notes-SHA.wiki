@@ -127,7 +127,9 @@ Groups make IAM management easier by helping to:
 
 # **Creating Users and Groups in OCI**
 
-This lab shows how to create **Users and Groups in OCI** through the **Default Identity Domain**.
+This lab shows how to create **Users and Groups in OCI** through an **Identity Domain**.
+
+> **Note:** OCI may show either a **User management** tab or separate **Users** and **Groups** options inside the Identity Domain. The steps are the same.
 
 ---
 
@@ -135,7 +137,7 @@ This lab shows how to create **Users and Groups in OCI** through the **Default I
 
 Sign in to the OCI Console and click the **Burger Menu (☰)** in the upper-left corner.
 
-![Step 1 - Open the Burger Menu](images/step-01-burger-menu.png)
+![Step 1 - Open the Burger Menu](https://github.com/user-attachments/assets/65d639a8-e89a-44fa-9901-f39f8b07be38)
 
 ---
 
@@ -143,7 +145,7 @@ Sign in to the OCI Console and click the **Burger Menu (☰)** in the upper-left
 
 From the Burger Menu, click **Identity & Security**.
 
-![Step 2 - Open Identity and Security](images/step-02-identity-security.png)
+![Step 2 - Open Identity and Security](https://github.com/user-attachments/assets/e52014ad-69b1-4e65-bc3a-6cb9ea8111d5)
 
 ---
 
@@ -151,23 +153,27 @@ From the Burger Menu, click **Identity & Security**.
 
 Under **Identity**, click **Domains**.
 
-![Step 3 - Open Domains](images/step-03-domains.png)
+![Step 3 - Open Domains](https://github.com/user-attachments/assets/97e9e762-5ffd-4973-b00a-6bc634409bc4)
 
 ---
 
-## **Step 4: Select the Default Identity Domain**
+## **Step 4: Select the Identity Domain**
 
-On the Domains page, click **Default**.
+On the Domains page, click the required domain.
 
-![Step 4 - Select the Default Identity Domain](images/step-04-default-domain.png)
+For this lab, select **Default**.
+
+![Step 4 - Select the Default Identity Domain](https://github.com/user-attachments/assets/8bcaafce-62f1-4d6a-9223-d2828eda43de)
 
 ---
 
 ## **Step 5: Open User Management**
 
-Inside the Default Identity Domain, click **User management**.
+On the Identity Domain details page, open **User management**.
 
-![Step 5 - Open User Management](images/step-05-user-management.png)
+If your OCI Console shows **Users** and **Groups** directly in the left menu, you can use those options instead.
+
+![Step 5 - Open User Management](https://github.com/user-attachments/assets/e95ff9bd-af98-449f-90cc-9697a8cdeaf4)
 
 ---
 
@@ -175,15 +181,15 @@ Inside the Default Identity Domain, click **User management**.
 
 ## **Step 6: Click Create User**
 
-Under **Users**, click **Create user**.
+In the **Users** section, click **Create** or **Create user**, depending on the Console layout.
 
-![Step 6 - Click Create User](images/step-06-create-user.png)
+![Step 6 - Create User](https://github.com/user-attachments/assets/165b1f4e-572a-4e2d-addc-0952c7e367ea)
 
 ---
 
 ## **Step 7: Enter User Details**
 
-Enter the required user details:
+Enter the required user details such as:
 
 - First Name
 - Last Name
@@ -197,13 +203,13 @@ Username: mayuresh.tripathi
 Email: mayuresh.tripathi@example.com
 ```
 
-![Step 7 - Enter User Details](images/step-07-user-details.png)
+![Step 7 - Enter User Details](https://github.com/user-attachments/assets/3248bdb5-b6b1-45ad-ae3e-735af2f21b4f)
 
 ---
 
 ## **Step 8: Assign the User to a Group**
 
-Select the required group for the user and click **Create**.
+Select the appropriate **Group** for the user and click **Create**.
 
 Example at SHA:
 
@@ -214,7 +220,7 @@ Neha   → Linux Group
 Priya  → SQL Group
 ```
 
-![Step 8 - Assign the User to a Group](images/step-08-assign-user-group.png)
+![Step 8 - Assign User to Group](https://github.com/user-attachments/assets/02c55ee5-43d8-49a2-b890-0111c67631d9)
 
 ---
 
@@ -222,15 +228,15 @@ Priya  → SQL Group
 
 ## **Step 9: Click Create Group**
 
-Go to **User management → Groups** and click **Create group**.
+Open the **Groups** section and click **Create group**.
 
-![Step 9 - Click Create Group](images/step-09-create-group.png)
+![Step 9 - Create Group](https://github.com/user-attachments/assets/45acdd0e-7471-43f0-a079-e45c22d51f27)
 
 ---
 
 ## **Step 10: Enter Group Details**
 
-Enter the **Group Name** and **Description**.
+Enter a suitable **Group Name** and **Description**.
 
 Example:
 
@@ -247,23 +253,23 @@ Linux-Students
 SQL-Students
 ```
 
-![Step 10 - Enter Group Details](images/step-10-group-details.png)
+![Step 10 - Enter Group Details](https://github.com/user-attachments/assets/9cc902a6-7785-46b3-88af-2cad5f244750)
 
 ---
 
 ## **Step 11: Assign Users to the Group**
 
-Select the required users and click **Create**.
+Select the users who should belong to the group and click **Create**.
 
-![Step 11 - Assign Users to the Group](images/step-11-assign-users.png)
+![Step 11 - Assign Users to Group](https://github.com/user-attachments/assets/ea242caf-0e1e-4305-a4fc-e4fde8fe3572)
 
 ---
 
 ## **Important**
 
-Adding a user to a group does **not automatically give access to OCI resources**.
+Creating a user and adding the user to a group does **not by itself give access to OCI resources**.
 
-Access is provided through an appropriate **IAM Policy**.
+The group needs an appropriate **IAM Policy**.
 
 Example:
 
@@ -284,11 +290,9 @@ Identity & Security
      ↓
 Domains
      ↓
-Default Identity Domain
+Identity Domain
      ↓
-User Management
-     ↓
-Users / Groups
+User Management / Users / Groups
      ↓
 Create and Assign
      ↓
@@ -299,4 +303,4 @@ OCI Resources
 
 ## **Key Takeaway**
 
-> **Users represent individual identities, Groups organize users with similar requirements, and IAM Policies define what those groups are allowed to access in OCI.**
+> **Users are individual identities, Groups organize users with similar requirements, and IAM Policies control what those groups can access in OCI.**
