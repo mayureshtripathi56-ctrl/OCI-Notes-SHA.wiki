@@ -136,31 +136,31 @@ This statement applies across the tenancy and should therefore be granted carefu
 
 ## Practical policy examples
 
-### Allow auditors to list compute resources
+#### Allow auditors to list compute resources
 
 ```text
 Allow group Auditors to inspect instance-family in compartment Production
 ```
 
-### Provide read-only access to Object Storage buckets
+#### Provide read-only access to Object Storage buckets
 
 ```text
 Allow group Storage-Readers to read buckets in compartment Production
 ```
 
-### Allow operators to work with existing compute resources
+#### Allow operators to work with existing compute resources
 
 ```text
 Allow group Compute-Operators to use instance-family in compartment Production
 ```
 
-### Allow administrators to manage compute resources
+#### Allow administrators to manage compute resources
 
 ```text
 Allow group Compute-Admins to manage instance-family in compartment Production
 ```
 
-### Allow compute administrators to use an existing network
+#### Allow compute administrators to use an existing network
 
 ```text
 Allow group Compute-Admins to use virtual-network-family in compartment Network
@@ -191,12 +191,5 @@ This supporting statement may be required when compute instances use network res
 
 > OCI IAM access increases from `inspect` to `read`, `use`, and finally `manage`. A secure policy combines the lowest suitable verb with a precise resource type and the smallest necessary scope.
 
-## Interview-ready explanation
-
-> OCI IAM policies use four cumulative access levels: `inspect`, `read`, `use`, and `manage`. I apply least privilege by selecting the lowest verb that meets the business requirement, restricting it to the appropriate resource type and compartment, and validating the service-specific permissions before using the policy in production.
-
-## Official reference
-
-- [Oracle Cloud Infrastructure - How Policies Work](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policies.htm)
 
 <img width="1600" height="1100" alt="OCI_IAM_Policy_Levels_Infographic" src="https://github.com/user-attachments/assets/1a3341e2-9512-463b-b934-c78b73116f62" />
