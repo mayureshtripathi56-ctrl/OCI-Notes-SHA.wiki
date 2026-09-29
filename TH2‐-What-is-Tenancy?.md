@@ -150,7 +150,7 @@ A tenancy has a **Home Region**, but it can be subscribed to additional OCI regi
 
 ---
 
-## 🧠 Easy Memory Trick
+## 🧠 Simple Analogy
 
 ```text
 Oracle Cloud = Big City ☁️
@@ -163,7 +163,7 @@ Groups       = Teams 👥
 Policies     = Security permissions 🔐
 ```
 
-### One-line exam/interview definition
+### One-line definition
 
 **An OCI Tenancy is a secure and isolated root compartment created for an organization in Oracle Cloud, under which its users, groups, compartments, policies and cloud resources are organized and managed.**
 
