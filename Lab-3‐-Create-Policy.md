@@ -2,7 +2,7 @@
 
 ## Overview
 
-An **Identity and Access Management (IAM) policy** is a collection of statements that defines **who can access which OCI resources, what actions they can perform, and where the permissions apply**.
+An **Identity and Access Management (IAM) policy** is a Human readable statement which define all your permissions in your particular tenancy.
 
 In simple terms, a policy answers four questions:
 
@@ -15,7 +15,10 @@ In simple terms, a policy answers four questions:
 
 > **Example:** `Allow group Developers to manage instance-family in compartment Development`
 
-OCI policies grant permissions; access that has not been granted is implicitly denied. For secure environments, policies should follow the **principle of least privilege**.
+OCI policies grant permissions; access that has not been granted is implicitly denied. For secure environments, policies should follow the **principle of least privilege**. Main function of Policy is to provide access and restriction of services to users and groups.
+
+<img width="1254" height="1254" alt="ChatGPT Image Sep 29, 2026, 05_10_04 PM" src="https://github.com/user-attachments/assets/419bfe67-b088-4233-ac83-61b73430a388" />
+
 
 ---
 
@@ -27,8 +30,6 @@ Before creating the policy, ensure that:
 - The target **compartment** already exists.
 - Your account has permission to create and manage policies.
 - You know the resource type and minimum permission level required.
-
-> **Security note:** Before publishing screenshots, conceal personal email addresses, OCIDs, tenancy information, or other sensitive data.
 
 ---
 
@@ -288,30 +289,6 @@ This condition limits the permission to requests made in the Mumbai region. OCI 
 
 ---
 
-## Policy Attachment and Scope
-
-Policies can be attached to the **root compartment (tenancy)** or to a child compartment.
-
-- A policy attached to the **root compartment** can grant permissions across the tenancy or within selected child compartments.
-- A policy attached to a **child compartment** can grant permissions for that compartment and its descendants, subject to the compartment hierarchy.
-- Select the attachment location carefully because it affects who can manage the policy and what locations the policy can target.
-
----
-
-## Verification
-
-After creating the policy:
-
-1. Confirm that it appears under the correct compartment in **List scope**.
-2. Open the policy and verify every statement.
-3. Sign in as an authorized test user from the target group.
-4. Confirm that the required operation succeeds.
-5. Confirm that unrelated operations remain restricted.
-
-Policy changes generally take effect quickly, but propagation to other regions can take several minutes.
-
----
-
 ## Common Errors and Troubleshooting
 
 | Problem | What to check |
@@ -335,7 +312,6 @@ Policy changes generally take effect quickly, but propagation to other regions c
 - Use separate statements for separate resource types or compartments.
 - Review policies and group membership regularly.
 - Test policies with a non-administrator account.
-- Never publish tenancy OCIDs, personal information, passwords, API keys, or private keys.
 
 ---
 
@@ -358,19 +334,12 @@ Show Manual Editor
    ↓
 Enter Policy Statement
    ↓
-Create and Verify
+ Create  
 ```
 
 ## Key Takeaway
 
 > An OCI IAM policy is a set of allow statements that grants a subject a defined level of access to specific resource types within a tenancy or compartment. Effective policy design combines correct syntax, appropriate attachment, and least-privilege access.
-
-## References
-
-- [Oracle Cloud Infrastructure — Policy Syntax](https://docs.oracle.com/en-us/iaas/Content/Identity/Concepts/policysyntax.htm)
-- [Oracle Cloud Infrastructure — Managing Policies](https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/managingpolicies.htm)
-- [Oracle Cloud Infrastructure — Subjects in IAM Policies](https://docs.oracle.com/en-us/iaas/Content/Identity/policysyntax/subject.htm)
-- [Oracle Cloud Infrastructure — General Policy Variables](https://docs.oracle.com/en-us/iaas/Content/Identity/policyreference/policyreference_topic-General_Variables_for_All_Requests.htm)
 
 ---
 
