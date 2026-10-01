@@ -1,4 +1,5 @@
-# **PEM and PPK Key Formats**
+<img width="1206" height="1304" alt="PuTTYgen PEM to PPK Conversion Guide" src="https://github.com/user-attachments/assets/fb45a7a3-47db-49d9-bf4c-4af0debe759d" /># **PEM and PPK Key Formats**
+
 
 SSH private keys can be stored in different file formats. Two common formats used while working with OCI Linux instances are **PEM** and **PPK**.
 
@@ -71,8 +72,6 @@ After the private key is loaded, PuTTYgen may display a confirmation message.
 
 Click **OK** to continue.
 
-> The supplied screenshot set does not contain the PuTTYgen confirmation dialog for this step, so no screenshot is used here.
-
 ---
 
 ## **Step 4: Save the Private Key**
@@ -141,4 +140,4 @@ Use with PuTTY
 
 > **Keep private-key files secure and do not share them.**
 
-<img width="1206" height="1304" alt="PuTTYgen PEM to PPK Conversion Guide" src="https://github.com/user-attachments/assets/fb45a7a3-47db-49d9-bf4c-4af0debe759d" />
+
