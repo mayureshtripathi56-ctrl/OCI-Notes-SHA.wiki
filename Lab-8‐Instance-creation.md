@@ -6,9 +6,6 @@ An **OCI Compute Instance** is a cloud server used to run an operating system, a
 
 During instance creation, the main settings include the **compartment, availability domain, image, shape, networking, SSH keys, and storage**.
 
-> **Note:** The screenshots below are the original OCI Console captures. Existing red boxes, arrows, labels, and written notes have been preserved exactly as captured.
-
-
 ---
 
 ## **Step 1: Open the Burger Menu**
