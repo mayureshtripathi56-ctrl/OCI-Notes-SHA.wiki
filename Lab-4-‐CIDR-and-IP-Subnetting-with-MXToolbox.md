@@ -1,50 +1,54 @@
-# CIDR, Subnet Masks and IP Subnetting in OCI
-
-> **Professional learning note:** IPv4 addressing, CIDR calculations, subnet design, OCI-specific reservations and validation with MXToolbox.
-
-## Purpose
-
-Cloud resources cannot communicate reliably unless their IP address space is planned correctly. A Cloud Engineer or Cloud Architect must be able to:
-
-- select an appropriate VCN CIDR;
-- divide that address space into non-overlapping subnets;
-- calculate subnet masks, boundaries and capacity;
-- separate workloads by function and security requirement;
-- prevent overlap with on-premises and other cloud networks; and
-- validate the design before deployment.
-
-This note explains those skills in simple language and then applies them to Oracle Cloud Infrastructure (OCI).
-
----
-
-## 1. The Complete Picture
-
-The following concepts work together:
-
-```text
-IPv4 address
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1><span>IP Address, Public &amp; Private IP, and RFC 1918</span></h1><h2><span>1. What is an IP Address?</span></h2><p><strong><span>IP</span></strong><span> stands for </span><strong><span>Internet Protocol</span></strong><span>.</span></p><p><span>An </span><strong><span>IP address</span></strong><span> is a unique numerical address assigned to a device connected to a network.</span></p><p><span>It helps devices </span><strong><span>identify and communicate with each other</span></strong><span> over a network.</span></p><h3><span>Simple Example</span></h3><p><span>Think of an IP address like the </span><strong><span>address of a house</span></strong><span>.</span></p><p><span>If someone wants to send a parcel to your house, they need your address.</span></p><p><span>Similarly, when one computer wants to send data to another computer, it needs the destination computer's </span><strong><span>IP address</span></strong><span>.</span></p><p><span>Example of an IPv4 address:</span></p><pre><code><span>192.168.1.10</span></code></pre><div><hr></div><h2><span>2. What is the Use of an IP Address?</span></h2><p><span>An IP address is mainly used for:</span></p><ul><li><p><strong><span>Identifying devices</span></strong><span> on a network.</span></p></li><li><p><strong><span>Sending and receiving data</span></strong><span> between devices.</span></p></li><li><p><span>Identifying the </span><strong><span>source</span></strong><span> and </span><strong><span>destination</span></strong><span> of network traffic.</span></p></li><li><p><span>Communication between computers, servers, mobiles and other network devices.</span></p></li><li><p><span>Accessing resources over a </span><strong><span>private network or the Internet</span></strong><span>.</span></p></li></ul><h3><span>Simple Communication</span></h3><pre><code><span>Computer A
+192.168.1.10
+      |
+      | Sends Data
       ↓
-Subnet mask / CIDR prefix
-      ↓
-Network size and boundary
-      ↓
-Subnetting
-      ↓
-Smaller networks for different workloads
-      ↓
-MXToolbox validation
-      ↓
-OCI implementation
-```
+Computer B
+192.168.1.20</span></code></pre><p><span>The IP addresses tell the network:</span></p><pre><code><span>From where is the data coming?
+            +
+Where should the data go?</span></code></pre><div><hr></div><h1><span>3. Types of IP Addresses</span></h1><p><span>From the networking point of view, IP addresses can broadly be divided into:</span></p><pre><code><span>IP Address
+    |
+    ├── Private IP Address
+    |
+    └── Public IP Address</span></code></pre><div><hr></div><h2><span>4. Private IP Address</span></h2><p><span>A </span><strong><span>Private IP address</span></strong><span> is used for communication </span><strong><span>inside a private network</span></strong><span>.</span></p><p><span>Examples include:</span></p><ul><li><p><span>Home network</span></p></li><li><p><span>Office network</span></p></li><li><p><span>Company Data Center</span></p></li><li><p><span>Cloud network such as an </span><strong><span>OCI VCN</span></strong></p></li></ul><p><span>Example:</span></p><pre><code><span>10.0.0.10
+192.168.1.20
+172.16.5.10</span></code></pre><p><span>Private IP addresses are </span><strong><span>not directly reachable from the public Internet</span></strong><span>.</span></p><h3><span>Example</span></h3><p><span>Suppose an OCI VCN contains two servers:</span></p><pre><code><span>VCN: 10.0.0.0/16
 
-### One-line distinction
+Server-1
+Private IP: 10.0.1.10
 
-- **IP address:** identifies a network interface.
-- **Subnet mask:** separates the network part from the host part.
-- **CIDR:** writes the same boundary using slash notation.
-- **Subnetting:** divides a large address block into smaller networks.
-- **MXToolbox:** verifies a CIDR's mask, range and address count.
+Server-2
+Private IP: 10.0.1.20</span></code></pre><p><span>The servers can use their private IP addresses to communicate with each other within the network.</span></p><h3><span>Key Point</span></h3><blockquote><p><strong><span>Private IP = Communication within a private/internal network.</span></strong></p></blockquote><div><hr></div><h2><span>5. Public IP Address</span></h2><p><span>A </span><strong><span>Public IP address</span></strong><span> is an IP address that can be used for communication over the </span><strong><span>Internet</span></strong><span>.</span></p><p><span>It is globally unique and can be reachable through the public Internet, subject to firewall and security rules.</span></p><h3><span>Example</span></h3><p><span>An OCI Compute Instance may have:</span></p><pre><code><span>Private IP → 10.0.1.10
 
+Public IP → 129.x.x.x</span></code></pre><p><span>The </span><strong><span>Private IP</span></strong><span> is used for internal communication inside the VCN.</span></p><p><span>The </span><strong><span>Public IP</span></strong><span> can be used when the instance needs to communicate with or be reached through the Internet.</span></p><h3><span>Key Point</span></h3><blockquote><p><strong><span>Public IP = Communication over the Internet.</span></strong></p></blockquote><div><hr></div><h1><span>6. Private IP vs Public IP</span></h1>
+Feature | Private IP | Public IP
+-- | -- | --
+Used Where? | Inside a private network | Internet
+Internet Routable? | No | Yes
+Globally Unique? | No | Yes
+Example | 10.0.0.10 | 129.x.x.x
+Common Use | Internal server communication | Internet communication
+Used in OCI? | Yes | Yes
+
+<h3><span>Easy Way to Remember</span></h3><pre><code><span>10.x.x.x
+172.16.x.x – 172.31.x.x
+192.168.x.x</span></code></pre><p><span>These are the standard </span><strong><span>private IPv4 address ranges</span></strong><span>.</span></p><div><hr></div><h1><span>9. Why Was RFC 1918 Introduced?</span></h1><p><span>IPv4 addresses are limited.</span></p><p><span>If every computer, mobile, printer, server and other device required its own unique public IP address, the available IPv4 addresses would be consumed very quickly.</span></p><p><span>RFC 1918 allows organizations and individuals to use the </span><strong><span>same private IP ranges inside their own separate networks</span></strong><span>.</span></p><p><span>For example:</span></p><pre><code><span>Company A Server → 10.0.0.10
+
+Company B Server → 10.0.0.10
+
+Home Network     → 10.0.0.10</span></code></pre><p><span>This is possible because these devices exist inside </span><strong><span>different private networks</span></strong><span>.</span></p><p><span>Therefore, private addresses do not need to be globally unique.</span></p><div><hr></div><h1><span>10. Purpose of RFC 1918</span></h1><p><span>The main purposes of RFC 1918 are:</span></p><ul><li><p><span>Conserve limited </span><strong><span>IPv4 public addresses</span></strong><span>.</span></p></li><li><p><span>Provide IP address ranges for </span><strong><span>private networks</span></strong><span>.</span></p></li><li><p><span>Allow organizations to build internal networks without purchasing public IP addresses for every device.</span></p></li><li><p><span>Allow the same private IP ranges to be reused across different networks.</span></p></li><li><p><span>Separate </span><strong><span>internal network addressing</span></strong><span> from public Internet addressing.</span></p></li></ul><div><hr></div><h1><span> OCI Context</span></h1><p><span>In </span><strong><span>Oracle Cloud Infrastructure (OCI)</span></strong><span>, when we create a </span><strong><span>VCN (Virtual Cloud Network)</span></strong><span>, we normally assign it a private CIDR range.</span></p><p><span>Example:</span></p><pre><code><span>VCN
+10.0.0.0/16</span></code></pre><p><span>Subnets can then be created from this address space.</span></p><p><span>Example:</span></p><pre><code><span>VCN
+10.0.0.0/16
+│
+├── Public Subnet
+│   └── 10.0.1.0/24
+│
+└── Private Subnet
+    └── 10.0.2.0/24</span></code></pre><p><span>The addresses used inside these subnets are typically </span><strong><span>private IP addresses</span></strong><span>.</span></p><div><hr></div><h1><span>
+</body>
+</html>
 ---
 
 ## 2. IPv4 Address Fundamentals
