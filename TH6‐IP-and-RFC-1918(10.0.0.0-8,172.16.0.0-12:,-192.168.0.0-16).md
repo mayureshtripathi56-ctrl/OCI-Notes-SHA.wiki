@@ -1,440 +1,69 @@
-# 🌐 IP Address & RFC 1918 in Cloud and OCI
-
-## What is an IP Address?
-
-An **IP Address (Internet Protocol Address)** is a logical address used to identify a device or network interface on a network.
-
-Think of it like a **house address**.
-
-Just as a courier needs your house address to deliver a parcel, computers and servers need IP addresses to send data to the correct destination.
-
-### Example
-
-```text
-House Address   -> 24, Park Road, Patna
-Computer Address -> 10.0.1.10
-```
-
-In simple words:
-
-> **An IP address tells the network where a device or resource is located.**
-
-In OCI, resources such as Compute Instances, Databases, Load Balancers and VNICs use IP addresses for communication.
-
----
-
-## Private IP vs Public IP
-
-| Private IP | Public IP |
-| --- | --- |
-| Used inside a private network | Used for Internet communication |
-| Not directly routable over the public Internet | Globally routable |
-| Commonly used for communication between internal resources | Used when a resource needs Internet connectivity |
-| Example: `10.0.1.10` | Example: Public IP assigned by OCI |
-
-### Simple Analogy
-
-```text
-Private IP = Flat Number inside an apartment building
-Public IP  = Main address of the apartment building
-```
-
----
-
-## What is RFC 1918?
-
-**RFC 1918** is an Internet standard that defines IPv4 address ranges reserved for **private networks**.
-
-In simple words:
-
-> **RFC 1918 tells us which IPv4 address ranges can be used inside private networks.**
-
-These private addresses are commonly used inside:
-
-- Home networks
-- Company networks
-- Data centers
-- Cloud networks
-- OCI Virtual Cloud Networks (VCNs)
-
-RFC 1918 private IP addresses are **not directly routable over the public Internet**.
-
----
-
-## RFC 1918 Private IPv4 Ranges
-
-RFC 1918 defines three private IPv4 ranges:
-
-| Private IP Range | CIDR |
-| --- | --- |
-| `10.0.0.0 - 10.255.255.255` | `10.0.0.0/8` |
-| `172.16.0.0 - 172.31.255.255` | `172.16.0.0/12` |
-| `192.168.0.0 - 192.168.255.255` | `192.168.0.0/16` |
-
-### Easy Way to Remember
-
-```text
-RFC 1918
-
-10.x.x.x
-
-172.16.x.x
-to
-172.31.x.x
-
-192.168.x.x
-```
-
-Examples of RFC 1918 private IP addresses:
-
-```text
-10.1.1.10
-172.16.10.20
-192.168.1.100
-```
-
----
-
-## Why Do We Need RFC 1918?
-
-Public IPv4 addresses are limited.
-
-If every laptop, server, database, printer and mobile device needed its own public IPv4 address, a huge number of public IP addresses would be required.
-
-RFC 1918 allows organizations to reuse private IP addresses inside their own separate networks.
-
-For example:
-
-```text
-Company A
-Server -> 10.0.0.10
-
-Company B
-Server -> 10.0.0.10
-```
-
-Both companies can use the same private IP because their internal networks are separate.
-
-### Real-Life Analogy
-
-Two different apartment buildings can both have:
-
-```text
-Flat 101
-```
-
-There is no conflict because the flats are in different buildings.
-
-Similarly, different private networks can use the same RFC 1918 addresses.
-
----
-
-## How Does RFC 1918 Relate to Cloud?
-
-Cloud providers allow customers to create private virtual networks.
-
-```text
-OCI   -> VCN
-AWS   -> VPC
-Azure -> VNet
-```
-
-In OCI, the virtual network is called a:
-
-**VCN - Virtual Cloud Network**
-
-When creating a VCN, we define the IP address space that resources inside the VCN can use.
-
-For example:
-
-```text
-OCI VCN
-10.0.0.0/16
-```
-
-This address block comes from the larger RFC 1918 private range:
-
-```text
-10.0.0.0/8
-```
-
----
-
-## RFC 1918 in OCI
-
-Suppose we create an OCI VCN using:
-
-```text
-VCN
-10.0.0.0/16
-```
-
-We can divide the VCN into smaller networks called **subnets**.
-
-Example:
-
-```text
-VCN
-10.0.0.0/16
-     |
-     |-- Public Subnet  -> 10.0.1.0/24
-     |
-     |-- Private Subnet -> 10.0.2.0/24
-```
-
-Resources inside these subnets can receive private IP addresses.
-
-Example:
-
-```text
-Web Server        -> 10.0.1.10
-Application Server -> 10.0.1.20
-Database Server   -> 10.0.2.10
-```
-
----
-
-## Complete OCI Example
-
-```text
-                    OCI
-                     |
-                     v
-             VCN: 10.0.0.0/16
-                     |
-          -------------------------
-          |                       |
-          v                       v
-
-   Public Subnet            Private Subnet
-   10.0.1.0/24              10.0.2.0/24
-          |                       |
-          v                       v
-
-      Web Server               Database
-      10.0.1.10                10.0.2.10
-```
-
-Here:
-
-- `10.0.0.0/16` = VCN address range
-- `10.0.1.0/24` = Public subnet
-- `10.0.2.0/24` = Private subnet
-- `10.0.1.10` = Web server private IP
-- `10.0.2.10` = Database private IP
-
----
-
-## What Do /8, /12, /16 and /24 Mean?
-
-Values such as `/8`, `/12`, `/16` and `/24` are called **CIDR notation**.
-
-CIDR notation helps define the size of a network.
-
-For now, remember this simple rule:
-
-```text
-Smaller CIDR number = Larger network
-Larger CIDR number  = Smaller network
-```
-
-Example:
-
-```text
-/8  -> Very large network
-/16 -> Smaller than /8
-/24 -> Smaller than /16
-```
-
-Example hierarchy:
-
-```text
-RFC 1918 Range
-10.0.0.0/8
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1><span>IP Address, Public &amp; Private IP, and RFC 1918</span></h1><h2><span>1. What is an IP Address?</span></h2><p><strong><span>IP</span></strong><span> stands for </span><strong><span>Internet Protocol</span></strong><span>.</span></p><p><span>An </span><strong><span>IP address</span></strong><span> is a numerical address assigned to a device connected to a network.</span></p><p><span>It helps devices identify each other and communicate over a network.</span></p><h3><span>Simple Example</span></h3><p><span>Think of an IP address like a </span><strong><span>house address</span></strong><span>.</span></p><p><span>A house address tells where a parcel should be delivered.</span></p><p><span>Similarly, an IP address tells the network where data should be sent.</span></p><p><span>Example:</span></p><pre><code><span>192.168.1.10</span></code></pre><div><hr></div><h2><span>2. Uses of an IP Address</span></h2><p><span>An IP address is mainly used to:</span></p><ul><li><p><span>Identify a device on a network.</span></p></li><li><p><span>Identify the source and destination of data.</span></p></li><li><p><span>Send and receive data between devices.</span></p></li><li><p><span>Allow communication between computers, servers, mobiles, and other network devices.</span></p></li><li><p><span>Access resources over a private network or the Internet.</span></p></li></ul><h3><span>Simple Example</span></h3><pre><code><span>Computer A
+192.168.1.10
       |
-      v
-OCI VCN
+      | Sends Data
+      ↓
+Computer B
+192.168.1.20</span></code></pre><p><span>The network uses the IP addresses to identify:</span></p><pre><code><span>Where is the data coming from?
+
+Where should the data go?</span></code></pre><div><hr></div><h2><span>3. Types of IP Addresses</span></h2><p><span>IP addresses can broadly be divided into two types:</span></p><pre><code><span>IP Address
+    |
+    +-- Private IP Address
+    |
+    +-- Public IP Address</span></code></pre><div><hr></div><h2><span>4. Private IP Address</span></h2><p><span>A </span><strong><span>Private IP address</span></strong><span> is mainly used for communication inside a </span><strong><span>private or internal network</span></strong><span>.</span></p><p><span>Private IP addresses are commonly used in:</span></p><ul><li><p><span>Home networks</span></p></li><li><p><span>Office networks</span></p></li><li><p><span>Data centers</span></p></li><li><p><span>Cloud networks such as an OCI VCN</span></p></li></ul><p><span>Examples:</span></p><pre><code><span>10.0.0.10
+
+172.16.5.10
+
+192.168.1.20</span></code></pre><p><span>Private IP addresses are </span><strong><span>not directly routable over the public Internet</span></strong><span>.</span></p><h3><span>Example</span></h3><p><span>Suppose two servers are running inside an OCI VCN:</span></p><pre><code><span>VCN: 10.0.0.0/16
+
+Server 1
+Private IP: 10.0.1.10
+
+Server 2
+Private IP: 10.0.1.20</span></code></pre><p><span>Both servers can communicate with each other using their private IP addresses.</span></p><h3><span>Key Point</span></h3><p><strong><span>Private IP = Used mainly for communication inside a private network.</span></strong></p><div><hr></div><h2><span>5. Public IP Address</span></h2><p><span>A </span><strong><span>Public IP address</span></strong><span> is an IP address used for communication over the </span><strong><span>Internet</span></strong><span>.</span></p><p><span>A public IP address is globally unique and can be reachable through the Internet, depending on routing and security rules.</span></p><h3><span>Example</span></h3><p><span>An OCI Compute Instance may have:</span></p><pre><code><span>Private IP: 10.0.1.10
+
+Public IP: 129.x.x.x</span></code></pre><p><span>The private IP is used for internal communication.</span></p><p><span>The public IP is used when the instance needs to communicate over the Internet.</span></p><h3><span>Key Point</span></h3><p><strong><span>Public IP = Used for communication over the Internet.</span></strong></p><div><hr></div><h2><span>6. Private IP vs Public IP</span></h2>
+Feature | Private IP | Public IP
+-- | -- | --
+Used for | Internal network communication | Internet communication
+Internet routable | No | Yes
+Globally unique | No | Yes
+Example | 10.0.0.10 | 129.x.x.x
+Common use | Internal servers and devices | Internet-facing communication
+
+<div><hr></div><h2><span>7. What is RFC 1918?</span></h2><p><strong><span>RFC</span></strong><span> stands for </span><strong><span>Request for Comments</span></strong><span>.</span></p><p><strong><span>RFC 1918</span></strong><span> defines specific IPv4 address ranges that are reserved for use as </span><strong><span>Private IP addresses</span></strong><span>.</span></p><p><span>These addresses can be used inside private networks such as:</span></p><ul><li><p><span>Home networks</span></p></li><li><p><span>Office networks</span></p></li><li><p><span>Data centers</span></p></li><li><p><span>Cloud networks</span></p></li></ul><h3><span>Key Point</span></h3><p><strong><span>RFC 1918 defines the IPv4 address ranges reserved for private networking.</span></strong></p><div><hr></div><h2><span>8. RFC 1918 Private IP Ranges</span></h2><p><span>RFC 1918 defines three private IPv4 address ranges.</span></p><h3><span>Range 1</span></h3><pre><code><span>10.0.0.0 - 10.255.255.255</span></code></pre><p><span>CIDR:</span></p><pre><code><span>10.0.0.0/8</span></code></pre><h3><span>Range 2</span></h3><pre><code><span>172.16.0.0 - 172.31.255.255</span></code></pre><p><span>CIDR:</span></p><pre><code><span>172.16.0.0/12</span></code></pre><h3><span>Range 3</span></h3><pre><code><span>192.168.0.0 - 192.168.255.255</span></code></pre><p><span>CIDR:</span></p><pre><code><span>192.168.0.0/16</span></code></pre><h3><span>Easy Way to Remember</span></h3><pre><code><span>10.x.x.x
+
+172.16.x.x to 172.31.x.x
+
+192.168.x.x</span></code></pre><div><hr></div><h2><span>9. Why Was RFC 1918 Introduced?</span></h2><p><span>The number of available IPv4 addresses is limited.</span></p><p><span>If every device in every home, office, and organization required a unique public IPv4 address, the available public IPv4 addresses would be consumed very quickly.</span></p><p><span>RFC 1918 helps solve this problem by allowing private networks to reuse the same private IP addresses.</span></p><h3><span>Example</span></h3><pre><code><span>Company A Server: 10.0.0.10
+
+Company B Server: 10.0.0.10
+
+Home Network Device: 10.0.0.10</span></code></pre><p><span>All three can use the same private IP address because they are located inside different private networks.</span></p><p><span>Therefore, private IP addresses do not need to be globally unique.</span></p><div><hr></div><h2><span>10. Purpose of RFC 1918</span></h2><p><span>The main purposes of RFC 1918 are:</span></p><ul><li><p><span>Conserve limited public IPv4 addresses.</span></p></li><li><p><span>Provide dedicated IPv4 ranges for private networks.</span></p></li><li><p><span>Allow private IP addresses to be reused across different networks.</span></p></li><li><p><span>Reduce the need for every internal device to have a public IP address.</span></p></li><li><p><span>Separate internal network addressing from public Internet addressing.</span></p></li></ul><div><hr></div><h2><span>11. OCI Context</span></h2><p><span>In </span><strong><span>Oracle Cloud Infrastructure (OCI)</span></strong><span>, a </span><strong><span>VCN - Virtual Cloud Network</span></strong><span> is commonly created using a private CIDR range.</span></p><p><span>Example:</span></p><pre><code><span>VCN: 10.0.0.0/16</span></code></pre><p><span>Subnets can then be created from this VCN address range.</span></p><p><span>Example:</span></p><pre><code><span>VCN
 10.0.0.0/16
       |
-      |-- Subnet 1 -> 10.0.1.0/24
+      +-- Public Subnet
+      |      10.0.1.0/24
       |
-      |-- Subnet 2 -> 10.0.2.0/24
-```
-
----
-
-## Important: Do Not Confuse /8 and /16
-
-`10.0.0.0/8` is the complete RFC 1918 private range beginning with `10`.
-
-An OCI VCN may use a smaller portion of this private address space, such as:
-
-```text
-10.0.0.0/16
-```
-
-Then that VCN can be divided into smaller subnets:
-
-```text
-VCN
-10.0.0.0/16
-
-|-- 10.0.1.0/24
-|-- 10.0.2.0/24
-|-- 10.0.3.0/24
-```
-
----
-
-## Why is IP Planning Important?
-
-Suppose your on-premises network already uses:
-
-```text
-10.0.0.0/16
-```
-
-and you create your OCI VCN using exactly the same range:
-
-```text
-10.0.0.0/16
-```
-
-The two networks now have overlapping IP address spaces.
-
-This is called **CIDR overlap**.
-
-### Bad Design
-
-```text
-On-Premises -> 10.0.0.0/16
-OCI VCN     -> 10.0.0.0/16
-```
-
-### Better Design
-
-```text
-On-Premises -> 10.0.0.0/16
-OCI VCN     -> 10.10.0.0/16
-```
-
-CIDR planning becomes especially important when connecting OCI with:
-
-- On-premises data centers
-- Other VCNs
-- Site-to-Site VPN
-- OCI FastConnect
-- VCN Peering
-- Other cloud providers
-
----
-
-## Simple OCI Networking Flow
-
-```text
-RFC 1918
-Private IPv4 Ranges
-        |
-        v
-Choose Private Address Space
-        |
-        v
-Create OCI VCN
-10.0.0.0/16
-        |
-        v
-Create Subnets
-        |
-        |-- 10.0.1.0/24
-        |
-        |-- 10.0.2.0/24
-        |
-        v
-Create Resources
-        |
-        |-- Web Server -> 10.0.1.10
-        |
-        |-- Database   -> 10.0.2.10
-```
-
----
-
-## Interview Question: What is RFC 1918?
-
-**Answer:**
-
-RFC 1918 is an Internet standard that defines IPv4 address ranges reserved for private networks.
-
-The three RFC 1918 private ranges are:
-
-```text
-10.0.0.0/8
-172.16.0.0/12
-192.168.0.0/16
-```
-
-These addresses are commonly used inside organizations, data centers and cloud networks and are not directly routable over the public Internet.
-
----
-
-## How is RFC 1918 Used in OCI?
-
-RFC 1918 private address ranges are commonly used when designing OCI VCN address space.
-
-Example:
-
-```text
-VCN      -> 10.0.0.0/16
-Subnet 1 -> 10.0.1.0/24
-Subnet 2 -> 10.0.2.0/24
-```
-
-Resources inside these subnets can receive private IP addresses such as:
-
-```text
-Web Server -> 10.0.1.10
-Database   -> 10.0.2.10
-```
-
----
-
-## Quick Revision
-
-```text
-IP Address
+      +-- Private Subnet
+             10.0.2.0/24</span></code></pre><p><span>These CIDR ranges provide the IP address space that can be assigned to resources inside the VCN.</span></p><div><hr></div><h1><span>Quick Revision</span></h1><pre><code><span>IP Address
      |
-     v
-Address of a Device
+     +-- Private IP
+     |      |
+     |      +-- Used inside private networks
      |
-     v
-Private IP
+     +-- Public IP
+            |
+            +-- Used for Internet communication</span></code></pre><pre><code><span>RFC 1918
      |
-     v
-RFC 1918
-     |
-     v
-Defines Private IPv4 Ranges
-     |
-     v
-10.0.0.0/8
-172.16.0.0/12
-192.168.0.0/16
-     |
-     v
-OCI VCN
-     |
-     v
-Subnets
-     |
-     v
-Compute / Database / Other Resources
-```
-
----
-
-## One-Line Summary
-
-> **An IP address identifies a device on a network, while RFC 1918 defines private IPv4 address ranges commonly used to build internal networks such as OCI VCNs and subnets.**
-
-<img width="1024" height="1536" alt="ChatGPT Image Sep 23, 2026, 12_10_22 PM" src="https://github.com/user-attachments/assets/5243f1f9-9869-4f48-b74b-ccac38bf41c8" />
-
+     +-- Defines Private IPv4 Ranges
+             |
+             +-- 10.0.0.0/8
+             |
+             +-- 172.16.0.0/12
+             |
+             +-- 192.168.0.0/16</span></code></pre><p><strong><span>In simple words:</span></strong></p><p><span>An </span><strong><span>IP address</span></strong><span> identifies a device on a network.</span></p><p><span>A </span><strong><span>Private IP address</span></strong><span> is mainly used inside a private network.</span></p><p><span>A </span><strong><span>Public IP address</span></strong><span> is used for Internet communication.</span></p><p><strong><span>RFC 1918</span></strong><span> defines the IPv4 address ranges reserved for private networks.</span></p></body></html><!--EndFragment-->
+</body>
+</html>
