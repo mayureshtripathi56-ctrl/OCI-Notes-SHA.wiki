@@ -30,7 +30,7 @@ Compartments provide a structured way to:
 
 Compartments are **logical rather than physical boundaries**.</p><hr><h2>Compartment Hierarchy</h2><p>OCI supports <strong>parent and child compartments</strong>, allowing organizations to create a structured hierarchy.</p><p>Oracle supports <strong>six nested compartment levels below the tenancy/root compartment</strong>.</p><p>Therefore:</p><pre><code class="language-text">Level 1 → Root Compartment / Tenancy
    │
-Level 2 → Compartment
+Level 2 → Parent Compartment
    │
 Level 3 → Child Compartment
    │
@@ -60,118 +60,62 @@ Root Compartment | The tenancy itself acts as the highest-level/root compartment
 Hierarchy | Supports parent and child compartments
 Maximum Depth | 6 levels below root, giving 7 levels when root is counted
 IAM Integration | Policies can control access to resources by compartment
-Regional Scope | Compartments are tenancy-wide and available across subscribed OCI regions
 Organization | Can separate Dev, Test, Prod, teams, applications or business units
 
 </code></pre><hr><h2>Key Takeaway</h2><blockquote><p><strong>OCI Compartments provide a logical hierarchy for organizing cloud resources and applying access control, governance and cost-management policies within a tenancy.
 
 # **How to Create a Compartment in OCI**
 
-This section demonstrates the step-by-step process for creating a **Compartment in Oracle Cloud Infrastructure (OCI)**.
 
-Compartments are used to logically organize cloud resources and help implement structured **access control, governance, and resource management** within an OCI tenancy.
+## Step 1: Open the Navigation Menu(Burger Menu)
 
----
+In the OCI Console, click the **Burger Menu (☰)** in the upper-left corner.
 
-## **Step 1: Open the OCI Navigation Menu**
+![Open the OCI navigation menu](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-1.png)
 
-From the OCI Console, click the **Navigation Menu (☰)** located in the upper-left corner.
+## Step 2: Select Identity & Security
 
-<img width="2720" height="1347" alt="OCI Navigation Menu" src="https://github.com/user-attachments/assets/18baef53-32af-4940-8fba-95189ad0ecba" />
+From the Burger menu, select **Identity & Security**.
 
----
+![Select Identity & Security](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-2.png)
 
-## **Step 2: Navigate to Identity & Security**
+## Step 3: Open Compartments
 
-From the navigation menu, select **Identity & Security**.
+Under **Identity**, select **Compartments**.
 
-This section contains OCI services related to:
+![Select Compartments under Identity](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-3.png)
 
-- Identity and Access Management
-- Compartments
-- Users and Groups
-- Policies
-- Security-related configuration
+## Step 4: Open the Creation Form
 
-<img width="2723" height="1285" alt="OCI Identity and Security Menu" src="https://github.com/user-attachments/assets/75e64265-4fbb-46c5-b0fb-01b51feaffaa" />
+On the **Compartments** page, click **Create compartment**.
 
----
+![Open the compartment creation form](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-4.png)
 
-## **Step 3: Open Compartments**
+## Step 5: Enter Details and Select the Parent
 
-Under **Identity & Security**, click **Compartments**.
+Complete the following fields:
 
-The **Compartments** page displays the existing compartment hierarchy within the tenancy.
+| Field | What to enter |
+| --- | --- |
+| **Name** | A descriptive name for the new compartment. |
+| **Description** | A brief explanation of the resources it will contain. |
+| **Parent compartment** | The root compartment or an existing compartment under which it should be created. |
 
-<img width="2701" height="1162" alt="OCI Compartments Page" src="https://github.com/user-attachments/assets/bbad8d5c-1559-456b-8821-c704066ec85e" />
+Select the **root compartment** to create a compartment directly under the tenancy, or select an **existing compartment** to create a child compartment.
 
----
+![Enter compartment details and choose the parent](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-5.png)
 
-## **Step 4: Start Creating a New Compartment**
+## Step 6: Review and Create
 
-Click **Create Compartment**.
+Check the **Name**, **Description**, and **Parent compartment**, then click **Create compartment**.
 
-This opens the compartment creation form.
+Ensure both required fields are filled and the intended parent is selected before submitting.
 
-<img width="2723" height="1405" alt="Create Compartment Option in OCI" src="https://github.com/user-attachments/assets/2f8c8473-f677-4f84-9e2f-cd7cd5f3e047" />
+![Review the form and select Create compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-6.png)
 
----
+**Verify:** After creation, locate the new compartment under the selected parent and confirm its status is **Active**.
 
-## **Step 5: Enter the Compartment Details**
 
-Provide the required information for the new compartment.
-
-### **Name**
-
-Enter a meaningful and descriptive name for the compartment.
-
-Example:
-
-```text
-Development
-```
-
-### **Description**
-
-Add a short description explaining the purpose of the compartment.
-
-Example:
-
-```text
-Compartment for development and testing resources.
-```
-
-### **Parent Compartment**
-
-Select the appropriate **parent compartment**.
-
-If the compartment is created directly under the tenancy, select the **Root Compartment**.
-
-For a nested compartment structure, select an existing compartment as the parent.
-
-### **Example Hierarchy**
-
-```text
-ABC Company Tenancy
-        │
-        └── Development
-               │
-               └── Application-Team
-```
-
-<img width="1750" height="927" alt="OCI Compartment Creation Form" src="https://github.com/user-attachments/assets/e52b23b5-f20b-4a75-abe2-cd3a2b8edec4" />
-
----
-
-## **Step 6: Create the Compartment**
-
-After reviewing the entered information, click **Create Compartment**.
-
-OCI will create the new compartment under the selected parent compartment.
-
-<img width="2646" height="1479" alt="Create Compartment Confirmation in OCI" src="https://github.com/user-attachments/assets/c6530280-9eea-41d8-bd36-35958220c19d" />
-
----
 
 ## **Process Summary**
 
@@ -191,7 +135,8 @@ Enter Name, Description & Parent Compartment
 Create Compartment
      
 ```
-<img width="1737" height="906" alt="ChatGPT Image Sep 28, 2026, 07_33_49 PM" src="https://github.com/user-attachments/assets/5aea3964-0959-4577-ba29-eaaca991f09a" />
+<img width="1536" height="1024" alt="OCI compartment hierarchy" src="https://github.com/user-attachments/assets/9208e6b2-8368-442a-a07f-e62f480bf708" />
+
 
 
 
