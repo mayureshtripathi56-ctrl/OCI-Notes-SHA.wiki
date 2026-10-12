@@ -67,31 +67,31 @@ Organization | Can separate Dev, Test, Prod, teams, applications or business uni
 # **How to Create a Compartment in OCI**
 
 
-## Step 1: Open the Navigation Menu(Burger Menu)
+### Step 1: Open the Navigation Menu(Burger Menu)
 
 In the OCI Console, click the **Burger Menu (☰)** in the upper-left corner.
 
 ![Open the OCI navigation menu](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-1.png)
 
-## Step 2: Select Identity & Security
+### Step 2: Select Identity & Security
 
 From the Burger menu, select **Identity & Security**.
 
 ![Select Identity & Security](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-2.png)
 
-## Step 3: Open Compartments
+### Step 3: Open Compartments
 
 Under **Identity**, select **Compartments**.
 
 ![Select Compartments under Identity](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-3.png)
 
-## Step 4: Open the Creation Form
+### Step 4: Open the Creation Form
 
 On the **Compartments** page, click **Create compartment**.
 
 ![Open the compartment creation form](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-4.png)
 
-## Step 5: Enter Details and Select the Parent
+### Step 5: Enter Details and Select the Parent
 
 Complete the following fields:
 
@@ -105,7 +105,7 @@ Select the **root compartment** to create a compartment directly under the tenan
 
 ![Enter compartment details and choose the parent](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-5.png)
 
-## Step 6: Review and Create
+### Step 6: Review and Create
 
 Check the **Name**, **Description**, and **Parent compartment**, then click **Create compartment**.
 
