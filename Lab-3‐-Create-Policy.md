@@ -1,8 +1,7 @@
 # Creating an IAM Policy in OCI
 
-## Overview
 
-An **Identity and Access Management (IAM) policy** is a Human readable statement which define all your permissions in your particular tenancy.
+An **Identity and Access Management (IAM) policy** is a human-readable statement that defines permissions within an OCI tenancy.
 
 In simple terms, a policy answers four questions:
 
@@ -15,14 +14,12 @@ In simple terms, a policy answers four questions:
 
 > **Example:** `Allow group Developers to manage instance-family in compartment Development`
 
-OCI policies grant permissions; access that has not been granted is implicitly denied. For secure environments, policies should follow the **principle of least privilege**. Main function of Policy is to provide access and restriction of services to users and groups.
+OCI policies grant permissions; access that has not been granted is implicitly denied. For secure environments, policies should follow the **principle of least privilege**. The primary function of a policy is to control users’ and groups’ access to OCI services and resources.
 
-<img width="1254" height="1254" alt="ChatGPT Image Sep 29, 2026, 05_10_04 PM" src="https://github.com/user-attachments/assets/419bfe67-b088-4233-ac83-61b73430a388" />
+![Visual overview of OCI IAM policy statements](https://github.com/user-attachments/assets/419bfe67-b088-4233-ac83-61b73430a388)
 
 
----
-
-## Prerequisites
+**Before you begin**
 
 Before creating the policy, ensure that:
 
@@ -31,114 +28,131 @@ Before creating the policy, ensure that:
 - Your account has permission to create and manage policies.
 - You know the resource type and minimum permission level required.
 
----
 
-## Part A — Create the Policy
+## Create and verify an IAM policy
 
-### Step 1: Open the Navigation Menu
+**Step 1 — Open the Navigation Menu**
 
-Sign in to the OCI Console and select the **Navigation menu (☰)** (Burger menu) in the upper-left corner.
+Sign in to the **OCI Console** and select the **Navigation menu (☰)** in the upper-left corner.
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/df553028-052c-4e91-8cfc-fcdd96eb29d6" alt="Opening the OCI navigation menu" width="900">
-</p>
-<p align="center"><em>Figure 1 — OCI Navigation menu</em></p>
+![Navigation menu highlighted in the OCI Console](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/01-navigation-menu.png)
 
----
+*Figure 1 — OCI navigation menu.*
 
-### Step 2: Select Identity & Security
 
-From the Navigation menu, select **Identity & Security**.
+**Step 2 — Select Identity & Security**
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/8b25a7ba-864f-431d-8cae-2c64b078029b" alt="Selecting Identity and Security in OCI" width="900">
-</p>
-<p align="center"><em>Figure 2 — Identity & Security section</em></p>
+From the navigation menu, select **Identity & Security** to open the identity-management options.
 
----
+![Identity and Security navigation option highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/02-identity-and-security.png)
 
-### Step 3: Open Policies
+*Figure 2 — Identity & Security option.*
 
-Under **Identity**, select **Policies**.
 
-The page displays the policies attached to the compartment currently selected under **List scope**.
+**Step 3 — Open Policies**
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/37fc94cb-3b84-4b3a-8cf7-65397798ec32" alt="Opening IAM Policies in OCI" width="900">
-</p>
-<p align="center"><em>Figure 3 — Policies option</em></p>
+Under **Identity**, select **Policies**. The **Policies** page displays the policy objects in the currently selected compartment or scope.
 
----
+![Policies link highlighted under Identity](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/03-policies-option.png)
 
-### Step 4: Start Policy Creation
+*Figure 3 — Policies in the Identity section.*
 
-Select **Create Policy**.
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/8b78ad62-27c8-40e3-962a-9d338ebf73e5" alt="Selecting Create Policy in OCI" width="900">
-</p>
-<p align="center"><em>Figure 4 — Create Policy option</em></p>
+**Step 4 — Select Create Policy**
 
----
+On the **Policies** page, confirm that the intended compartment is selected, and then select **Create Policy**.
 
-### Step 5: Enter the Policy Details
+![Create Policy button on the Policies page](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/04-create-policy-button.png)
 
-Complete the following fields:
+*Figure 4 — Create Policy button.*
 
-- **Name:** Enter a unique and meaningful name. A policy name cannot be changed after creation.
-- **Description:** Briefly explain the purpose and access being granted.
-- **Compartment:** Select the compartment to which the **policy object will be attached**.
 
-Example:
+**Step 5 — Complete the Policy Details**
+
+Enter the following details in the **Create Policy** form:
+
+- **Name:** Provide a unique, descriptive policy name. The name cannot be changed after the policy is created.
+- **Description:** Describe the purpose of the policy and the permissions it grants.
+- **Compartment:** Select the compartment in which the policy object will be created. Use the **root compartment** for a tenancy-wide policy.
+
+![Fields required to create a new IAM policy](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/05-policy-form.png)
+
+*Figure 5 — Policy name, description, and compartment fields.*
+
+
+**Example shown in the lab:**
 
 ```text
-Name: Development-Compute-Management
-Description: Allows the Developers group to manage compute resources in Development.
-Compartment: Root Compartment
+Name: Useraccess
+Description: Adhoc user access
+Compartment: OCILEO65 (root)
 ```
 
-> **Important distinction:** The compartment selected in this form determines where the policy is stored and who can modify or delete it. The `in compartment ...` or `in tenancy` clause inside each policy statement identifies where the granted access applies.
+![Completed OCI IAM policy details](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/06-policy-form-example.png)
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/28ca693b-c9c0-49c9-bbf3-ab329d3288ab" alt="Entering the OCI policy name description and attachment compartment" width="900">
-</p>
-<p align="center"><em>Figure 5 — Policy details and attachment compartment</em></p>
+*Figure 6 — Example of completed policy details.*
 
----
 
-### Step 6: Open the Manual Editor
+> **Policy location vs. permission scope:** The selected **Compartment** controls where the policy object is attached and who can administer it. The location in a statement, such as `in compartment Development` or `in tenancy`, defines where the permission applies.
 
-Select **Show manual editor** to write the IAM statements directly.
 
-The Policy Builder can generate common policies, while the manual editor is useful when you already know the required syntax or need more precise control.
+**Step 6 — Open the Manual Policy Editor**
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f73a7ac0-7ca2-45fa-8682-05d69e3944c8" alt="Opening the manual policy editor in OCI" width="900">
-</p>
-<p align="center"><em>Figure 6 — Show manual editor</em></p>
+Under **Policy Builder**, select **Show manual editor**. This allows IAM policy statements to be entered directly rather than generated from a predefined template.
 
----
+![Show manual editor button highlighted in OCI Policy Builder](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/07-show-manual-editor.png)
 
-### Step 7: Enter the Policy Statement and Create the Policy
+*Figure 7 — Show manual editor option.*
 
-Enter one policy statement per line. Review the group, verb, resource type, and location, and then select **Create**.
 
-Example:
+**Step 7 — Enter the Policy Statement**
+
+Write the required statement in the manual editor. The general format is:
 
 ```text
-Allow group Developers to manage instance-family in compartment Development
+Allow group <group-name> to <verb> <resource-type> in <location>
 ```
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2c5dbca3-b0eb-467a-a290-51026ca2715b" alt="Writing an OCI IAM statement in the manual editor and creating the policy" width="900">
-</p>
-<p align="center"><em>Figure 7 — Manual policy statement and Create action</em></p>
+**Example from the screenshot:**
 
----
+```text
+Allow group practice1 to manage all-resources in tenancy
+```
 
-## Part B — Policy Statement Syntax
+This statement grants the **practice1** group broad management permissions over OCI resources throughout the tenancy.
 
-### General Format
+![Policy statement entered into the manual editor](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/08-enter-policy-statement.png)
+
+*Figure 8 — Example tenancy-wide IAM statement.*
+
+
+> **Security note:** `manage all-resources in tenancy` is a high-privilege grant. It is included here to demonstrate the policy syntax. In production environments, grant only the resource permissions and compartment access actually required.
+
+
+**Step 8 — Create the Policy**
+
+Review the policy details and statement for accuracy. Select **Create** to submit the policy.
+
+![Create button highlighted on the OCI IAM policy form](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/09-create-policy-action.png)
+
+*Figure 9 — Create action at the bottom of the form.*
+
+
+**Step 9 — Confirm Policy Creation**
+
+After submission, open the policy details page and confirm that its status is **Active**. Review the **Policy Information** and **Statements** tabs to verify the attachment compartment and the statement that was saved.
+
+![Policy details screen displaying Active status](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/c951451c7ede5efbfbb3e8198b8239f58408581f/images/oci-iam-policy/10-policy-active-confirmation.png)
+
+*Figure 10 — Active policy details page.*
+
+
+> **Result:** The IAM policy has been created. The permissions apply to members of the specified group, subject to OCI authorization behavior and propagation.
+
+
+## Policy statement syntax
+
+**General Format**
 
 ```text
 Allow <subject> to <verb> <resource-type> in <location> where <conditions>
@@ -146,7 +160,7 @@ Allow <subject> to <verb> <resource-type> in <location> where <conditions>
 
 The `where` condition is optional.
 
-### Syntax Breakdown
+**Syntax Breakdown**
 
 | Component | Purpose | Example |
 |---|---|---|
@@ -157,7 +171,7 @@ The `where` condition is optional.
 | Location | Compartment or entire tenancy where access applies | `in compartment Development` |
 | Condition | Optional restriction based on supported variables | `where request.region = 'BOM'` |
 
-### Easy Memory Formula
+**Easy Memory Formula**
 
 ```text
 Allow WHO to do WHAT on WHICH RESOURCE in WHICH LOCATION
@@ -174,9 +188,8 @@ Allow group Developers to manage instance-family in compartment Development
 - **Which resources?** `instance-family`
 - **Where?** `Development` compartment
 
----
 
-## OCI Policy Verbs
+## Policy permission levels
 
 OCI uses four common policy verbs, arranged from the lowest to the highest level of access:
 
@@ -193,11 +206,10 @@ inspect → read → use → manage
 
 > Always choose the lowest verb that satisfies the business requirement.
 
----
 
-## Policy Examples
+## Policy examples
 
-### 1. Inspect Compute Instances
+**Example 1 — Inspect Compute Instances**
 
 ```text
 Allow group Auditors to inspect instances in compartment Production
@@ -205,7 +217,7 @@ Allow group Auditors to inspect instances in compartment Production
 
 The **Auditors** group can list compute instances in the **Production** compartment.
 
-### 2. Read Compute Instances
+**Example 2 — Read Compute Instances**
 
 ```text
 Allow group Auditors to read instances in compartment Production
@@ -213,7 +225,7 @@ Allow group Auditors to read instances in compartment Production
 
 The group can list the instances and view their available details.
 
-### 3. Use Compute Instances
+**Example 3 — Use Compute Instances**
 
 ```text
 Allow group Operators to use instances in compartment Production
@@ -221,7 +233,7 @@ Allow group Operators to use instances in compartment Production
 
 The **Operators** group can perform supported operational actions on existing instances, subject to the permissions included by OCI for that resource type.
 
-### 4. Manage Compute Resources
+**Example 4 — Manage Compute Resources**
 
 ```text
 Allow group Developers to manage instance-family in compartment Development
@@ -229,7 +241,7 @@ Allow group Developers to manage instance-family in compartment Development
 
 The **Developers** group can manage compute-related resources covered by `instance-family` in the **Development** compartment.
 
-### 5. Manage Block Storage
+**Example 5 — Manage Block Storage**
 
 ```text
 Allow group Developers to manage volume-family in compartment Development
@@ -237,7 +249,7 @@ Allow group Developers to manage volume-family in compartment Development
 
 The group can manage block volumes and related resources covered by `volume-family` in the compartment.
 
-### 6. Manage Networking Across the Tenancy
+**Example 6 — Manage Networking Across the Tenancy**
 
 ```text
 Allow group Network-Admins to manage virtual-network-family in tenancy
@@ -245,7 +257,7 @@ Allow group Network-Admins to manage virtual-network-family in tenancy
 
 The **Network-Admins** group can manage supported networking resources throughout the tenancy.
 
-### 7. Read Object Storage Resources
+**Example 7 — Read Object Storage Resources**
 
 ```text
 Allow group Storage-Auditors to read object-family in compartment Production
@@ -253,7 +265,7 @@ Allow group Storage-Auditors to read object-family in compartment Production
 
 The **Storage-Auditors** group receives read access to supported Object Storage resources in **Production**.
 
-### 8. Grant Permissions to Multiple Groups
+**Example 8 — Grant Permissions to Multiple Groups**
 
 ```text
 Allow group Developers, DevOps to manage instance-family in compartment Development
@@ -261,7 +273,7 @@ Allow group Developers, DevOps to manage instance-family in compartment Developm
 
 Both groups receive the same compute-management permissions.
 
-### 9. Refer to a Group in a Secondary Identity Domain
+**Example 9 — Refer to a Group in a Secondary Identity Domain**
 
 ```text
 Allow group 'Engineering-Domain'/'Developers' to manage instance-family in compartment Development
@@ -279,7 +291,7 @@ For clarity—or when a name contains spaces—you can use the fully qualified f
 Allow group 'Default'/'Practice 1' to manage instance-family in compartment Development
 ```
 
-### 10. Add an Optional Condition
+**Example 10 — Add an Optional Condition**
 
 ```text
 Allow group Network-Admins to manage virtual-network-family in tenancy where request.region = 'BOM'
@@ -287,9 +299,8 @@ Allow group Network-Admins to manage virtual-network-family in tenancy where req
 
 This condition limits the permission to requests made in the Mumbai region. OCI IAM uses the three-letter region key `BOM` for Mumbai in policy conditions.
 
----
 
-## Common Errors and Troubleshooting
+## Troubleshooting and recommended practices
 
 | Problem | What to check |
 |---|---|
@@ -301,9 +312,8 @@ This condition limits the permission to requests made in the Mumbai region. OCI 
 | Permission is too broad | Replace `manage` or `all-resources` with a lower verb or narrower resource type |
 | Statement copied from formatted text fails | Replace smart quotation marks with normal single quotes and recheck spacing |
 
----
 
-## Best Practices
+**Recommended practices**
 
 - Grant permissions to **groups**, not individual users.
 - Follow the **principle of least privilege**.
@@ -313,9 +323,8 @@ This condition limits the permission to requests made in the Mumbai region. OCI 
 - Review policies and group membership regularly.
 - Test policies with a non-administrator account.
 
----
 
-## Workflow Summary
+## Workflow and key takeaway
 
 ```text
 OCI Console
@@ -337,15 +346,6 @@ Enter Policy Statement
  Create  
 ```
 
-## Key Takeaway
+**Key takeaway**
 
 > An OCI IAM policy is a set of allow statements that grants a subject a defined level of access to specific resource types within a tenancy or compartment. Effective policy design combines correct syntax, appropriate attachment, and least-privilege access.
-
----
-
-
-
-
-
-
-
