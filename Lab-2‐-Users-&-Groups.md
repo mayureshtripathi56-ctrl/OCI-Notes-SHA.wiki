@@ -1,6 +1,6 @@
 # **OCI IAM — Users & Groups**
 
-## Overview
+**Overview**
 
 **Users and Groups** are key parts of **Identity and Access Management (IAM)** in Oracle Cloud Infrastructure (OCI).
 
@@ -22,7 +22,7 @@ Resource
 
 ---
 
-## Example — SHA Course Groups
+**Example — SHA Course Groups**
 
 At **SHA**, users can be placed in different groups according to the course assigned to them.
 
@@ -37,7 +37,7 @@ This keeps users organized and allows each group to receive the required permiss
 
 ---
 
-## 1. What is a User?
+**1. What is a User?**
 
 An **OCI User** represents a person who needs access to OCI.
 
@@ -54,7 +54,7 @@ Examples:
 
 ---
 
-## 2. What is a Group?
+**2. What is a Group?**
 
 A **Group** is a collection of users who need similar permissions.
 
@@ -80,7 +80,7 @@ Allow group Developers to manage instance-family in compartment Development
 
 ---
 
-## 3. How Users, Groups and Policies Work Together
+**3. How Users, Groups and Policies Work Together**
 
 ```text
 User
@@ -101,7 +101,7 @@ OCI Resources
 
 ---
 
-## Users vs Groups
+**Users vs Groups**
 
 | User | Group |
 | --- | --- |
@@ -112,7 +112,7 @@ OCI Resources
 
 ---
 
-## Why Groups Are Used
+**Why Groups Are Used**
 
 Groups make IAM management easier by helping to:
 
@@ -125,161 +125,157 @@ Groups make IAM management easier by helping to:
 
 ---
 
-# **Creating Users and Groups in OCI**
+## Creating Users and Groups in OCI
 
-This lab shows how to create **Users and Groups in OCI** through an **Identity Domain**.
+This lab demonstrates how to create users and groups in the Default OCI identity domain.
 
-> **Note:** OCI may show either a **User management** tab or separate **Users** and **Groups** options inside the Identity Domain. The steps are the same.
+> The screenshots show the Default identity domain. Use the domain appropriate to your environment.
 
----
+### Create a User
 
-## **Step 1: Open the Burger Menu**
+**Step 1: Open the Burger Menu**
 
 Sign in to the OCI Console and click the **Burger Menu (☰)** in the upper-left corner.
 
-![Step 1 - Open the Burger Menu](https://github.com/user-attachments/assets/65d639a8-e89a-44fa-9901-f39f8b07be38)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-01.png" alt="Step 1: Open the Burger Menu" width="900" />
 
 ---
 
-## **Step 2: Open Identity & Security**
+**Step 2: Open Identity & Security**
 
-From the Burger Menu, click **Identity & Security**.
+Select **Identity & Security** from the Burger Menu.
 
-![Step 2 - Open Identity and Security](https://github.com/user-attachments/assets/e52014ad-69b1-4e65-bc3a-6cb9ea8111d5)
-
----
-
-## **Step 3: Open Domains**
-
-Under **Identity**, click **Domains**.
-
-![Step 3 - Open Domains](https://github.com/user-attachments/assets/97e9e762-5ffd-4973-b00a-6bc634409bc4)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-02.png" alt="Step 2: Open Identity & Security" width="900" />
 
 ---
 
-## **Step 4: Select the Identity Domain**
+**Step 3: Open Domains**
 
-On the Domains page, click the required domain.
+Under **Identity**, select **Domains**.
 
-For this lab, select **Default**.
-
-![Step 4 - Select the Default Identity Domain](https://github.com/user-attachments/assets/8bcaafce-62f1-4d6a-9223-d2828eda43de)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-03.png" alt="Step 3: Open Domains" width="765" />
 
 ---
 
-## **Step 5: Open User Management**
+**Step 4: Select the identity domain**
 
-On the Identity Domain details page, open **User management**.
+Select the **Default** identity domain shown in the Domains list.
 
-If your OCI Console shows **Users** and **Groups** directly in the left menu, you can use those options instead.
-
-![Step 5 - Open User Management](https://github.com/user-attachments/assets/e95ff9bd-af98-449f-90cc-9697a8cdeaf4)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-04.png" alt="Step 4: Select the identity domain" width="900" />
 
 ---
 
-# **Create a User**
+**Step 5: Open User management**
 
-## **Step 6: Click Create User**
+On the domain details page, select **User management**.
 
-In the **Users** section, click **Create** or **Create user**, depending on the Console layout.
-
-![Step 6 - Create User](https://github.com/user-attachments/assets/165b1f4e-572a-4e2d-addc-0952c7e367ea)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-05.png" alt="Step 5: Open User management" width="900" />
 
 ---
 
-## **Step 7: Enter User Details**
+**Step 6: Start creating a user**
 
-Enter the required user details such as:
+In the **Users** section, click **Create**.
 
-- First Name
-- Last Name
-- Username
-- Email Address
-
-Example:
-
-```text
-Username: mayuresh.tripathi
-Email: mayuresh.tripathi@example.com
-```
-
-![Step 7 - Enter User Details](https://github.com/user-attachments/assets/3248bdb5-b6b1-45ad-ae3e-735af2f21b4f)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-06.png" alt="Step 6: Start creating a user" width="900" />
 
 ---
 
-## **Step 8: Assign the User to a Group**
+**Step 7: Review the user fields**
 
-Select the appropriate **Group** for the user and click **Create**.
+Complete the **First name**, **Last name**, and **Username / Email** fields as applicable. Fields marked **Required** must be completed.
 
-Example at SHA:
-
-```text
-Amit   → Cloud Group
-Rahul  → Database Group
-Neha   → Linux Group
-Priya  → SQL Group
-```
-
-![Step 8 - Assign User to Group](https://github.com/user-attachments/assets/02c55ee5-43d8-49a2-b890-0111c67631d9)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-07.png" alt="Step 7: Review the user fields" width="900" />
 
 ---
 
-# **Create a Group**
+**Step 8: Enter the user details**
 
-## **Step 9: Click Create Group**
+Enter the user’s details. If **Use the email address as the username** is enabled, supply the intended email address. The values shown are examples from this lab.
 
-Open the **Groups** section and click **Create group**.
-
-![Step 9 - Create Group](https://github.com/user-attachments/assets/45acdd0e-7471-43f0-a079-e45c22d51f27)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-08.png" alt="Step 8: Enter the user details" width="900" />
 
 ---
 
-## **Step 10: Enter Group Details**
+**Step 9: Review group membership**
 
-Enter a suitable **Group Name** and **Description**.
+Review the available groups and select only those required for the user’s responsibilities. Membership in **Administrators** should be limited to users who need administrative access.
 
-Example:
-
-```text
-Group Name: Cloud-Students
-Description: Users assigned to the Cloud course.
-```
-
-Other examples:
-
-```text
-Database-Students
-Linux-Students
-SQL-Students
-```
-
-![Step 10 - Enter Group Details](https://github.com/user-attachments/assets/9cc902a6-7785-46b3-88af-2cad5f244750)
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-09.png" alt="Step 9: Review group membership" width="900" />
 
 ---
 
-## **Step 11: Assign Users to the Group**
+**Step 10: Create the user**
 
-Select the users who should belong to the group and click **Create**.
+Review the details and selected groups, then click **Create**.
 
-![Step 11 - Assign Users to Group](https://github.com/user-attachments/assets/ea242caf-0e1e-4305-a4fc-e4fde8fe3572)
-
----
-
-## **Important**
-
-Creating a user and adding the user to a group does **not by itself give access to OCI resources**.
-
-The group needs an appropriate **IAM Policy**.
-
-Example:
-
-```text
-Allow group Developers to manage instance-family in compartment Development
-```
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-10.png" alt="Step 10: Create the user" width="900" />
 
 ---
 
-## **Workflow Summary**
+**Step 11: Verify the user**
+
+Confirm that the user details page opens and the user’s status is **Active**. Review the **Groups** tab to verify membership when needed.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-11.png" alt="Step 11: Verify the user" width="886" />
+
+---
+
+### Create a Group
+
+**Step 12: Open group management**
+
+Return to the **Default** domain and select **User management**. Locate the **Groups** section.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-12.png" alt="Step 12: Open group management" width="900" />
+
+---
+
+**Step 13: Start creating a group**
+
+In the **Groups** section, click **Create group**.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-13.png" alt="Step 13: Start creating a group" width="657" />
+
+---
+
+**Step 14: Enter the group details**
+
+Enter a clear **Name** and **Description**. This lab uses **Practice1**. For other environments, choose a name that reflects the group’s purpose.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-14.png" alt="Step 14: Enter the group details" width="900" />
+
+---
+
+**Step 15: Select group members**
+
+Under **Users**, select the checkboxes for the users who should belong to the group.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-15.png" alt="Step 15: Select group members" width="900" />
+
+---
+
+**Step 16: Create the group**
+
+Review the group details and selected users, then click **Create**.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-16.png" alt="Step 16: Create the group" width="900" />
+
+---
+
+**Step 17: Verify the group**
+
+Confirm that the **Practice1** group details page opens. Review **Group information** and the **Users** tab to verify the group and its membership.
+
+<img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-users-groups-step-17.png" alt="Step 17: Verify the group" width="900" />
+
+---
+
+**Access to OCI Resources**
+
+Creating a user or group does not itself grant access to OCI resources. Resource access requires an appropriate IAM policy for the group. Apply the minimum permissions needed.
+
+**Workflow Summary**
 
 ```text
 OCI Console
@@ -301,6 +297,6 @@ IAM Policy
 OCI Resources
 ```
 
-## **Key Takeaway**
+**Key Takeaway**
 
 > **Users are individual identities, Groups organize users with similar requirements, and IAM Policies control what those groups can access in OCI.**
