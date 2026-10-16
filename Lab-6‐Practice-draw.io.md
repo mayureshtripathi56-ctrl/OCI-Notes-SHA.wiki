@@ -1,160 +1,81 @@
-# Create a Simple OCI VCN Structure in draw.io
+# How to Create a Diagram Using draw.io
 
-This lab creates a basic OCI VCN diagram containing only:
+**draw.io (diagrams.net)** is a diagramming tool used to create network layouts, flowcharts, and technical diagrams. The following steps demonstrate how to create and export a basic Virtual Cloud Network (VCN) layout.
 
-- OCI Region
-- Virtual Cloud Network (VCN)
-- Public Subnet
-- Private Subnet
+**Step 1 — Open draw.io**
 
-The following example values are used:
+Open **[app.diagrams.net](https://app.diagrams.net/)** in a web browser. If prompted, select a location for storing diagram files.
 
-| Component | Name / CIDR |
-|---|---|
-| Region | India South (Hyderabad) |
-| VCN | `sha-learning-vcn` |
-| VCN CIDR | `10.0.0.0/16` |
-| Public Subnet | `10.0.1.0/24` |
-| Private Subnet | `10.0.2.0/24` |
+**Step 2 — Create a blank diagram**
 
-## Step 1: Open draw.io
+Go to **File → New**, select **Blank Diagram**, enter a suitable file name, and click **Create**.
 
-1. Open [https://app.diagrams.net/](https://app.diagrams.net/).
-2. Select **Device** if draw.io asks where the diagram should be stored.
-3. Click **Create New Diagram**.
-4. Select **Blank Diagram**.
-5. Enter a diagram name and click **Create**.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-01-new-blank-diagram.png" alt="Create a new blank diagram in draw.io" width="850">
+</p>
+<p align="center"><em>Figure 1 — Create a new blank diagram in draw.io</em></p>
 
-The blank editor opens with the shape panel on the left, drawing canvas in the centre, and formatting panel on the right.
+**Step 3 — Save the editable diagram**
 
-![Step 1 - Open a blank draw.io diagram](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-01-open-blank-editor.jpg)
+Save the diagram as a **`.drawio` (XML)** file using a clear name and an appropriate location. This format allows the diagram to be opened and edited later.
 
-## Step 2: Create the OCI Region Boundary
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-02-save-drawio-file.png" alt="Save the diagram in editable draw.io format" width="850">
+</p>
+<p align="center"><em>Figure 2 — Save the diagram in editable draw.io format</em></p>
 
-1. From the **General** shapes section, drag a **Rectangle** or **Vertical Container** onto the canvas.
-2. Resize it so that it forms the outer boundary of the diagram.
-3. Double-click the heading and enter:
+**Step 4 — Explore the shapes panel**
 
-   `OCI Region: India South (Hyderabad)`
+On the left, locate the **General** shapes library. It contains rectangles, circles, connectors, arrows, and other basic elements used to build diagrams.
 
-4. In the **Style** panel:
-   - Set the border colour to OCI red.
-   - Use a very light red fill.
-   - Enable rounded corners if required.
-5. Add a text box above the boundary with the title:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-03-shapes-panel.png" alt="Available shapes in the left-hand panel" width="700">
+</p>
+<p align="center"><em>Figure 3 — Available shapes in the left-hand panel</em></p>
 
-   `Simple OCI VCN Structure — Public and Private Subnets`
+**Step 5 — Build the initial layout**
 
-![Step 2 - Create the OCI Region boundary](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-02-create-region-boundary.jpg)
+Drag the required shapes from the left panel onto the canvas. For this example, use a large rectangle for the **VCN** and smaller rectangles for the **public** and **private** subnets. Position the shapes neatly to make the layout easy to understand.
 
-## Step 3: Create the VCN Boundary
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-04-build-diagram-layout.png" alt="Arrange shapes to form the initial network layout" width="850">
+</p>
+<p align="center"><em>Figure 4 — Arrange shapes to form the initial network layout</em></p>
 
-1. Drag another large rectangle inside the Region boundary.
-2. Leave space on all sides so the VCN is clearly shown as part of the Region.
-3. Double-click the heading and enter:
+**Step 6 — Add labels**
 
-   `VCN: sha-learning-vcn | CIDR: 10.0.0.0/16`
+Double-click a shape and enter its name, such as **VCN**, **Public Subnet**, or **Private Subnet**. Include CIDR information where appropriate.
 
-4. In the **Style** panel:
-   - Set the fill colour to white.
-   - Set the border colour to dark grey.
-   - Select a dashed border style.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-05-add-shape-text.png" alt="Add text inside a shape" width="540">
+</p>
+<p align="center"><em>Figure 5 — Add text inside a shape</em></p>
 
-The hierarchy should now be:
+**Step 7 — Format the diagram**
 
-`OCI Region → VCN`
+Select a shape and use the **right-hand formatting panel** to adjust its text color, fill color, border color, and line style. Apply consistent colors and text sizes so related components are easy to identify.
 
-![Step 3 - Add the VCN boundary](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-03-add-vcn-boundary.jpg)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-06-format-shapes-and-text.png" alt="Adjust text, border, and background colors" width="850">
+</p>
+<p align="center"><em>Figure 6 — Adjust text, border, and background colors</em></p>
 
-## Step 4: Add the Public Subnet
+**Step 8 — Export the finished diagram**
 
-1. Drag a smaller horizontal container inside the upper half of the VCN.
-2. Double-click its heading and enter:
+After completing the layout, select **File → Export as → PNG**. Review the export settings, export the image, and save it to the required location. Keep the `.drawio` file as the editable source.
 
-   `PUBLIC SUBNET | 10.0.1.0/24`
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-07-export-diagram-as-png.png" alt="Export the completed diagram in PNG format" width="850">
+</p>
+<p align="center"><em>Figure 7 — Export the completed diagram in PNG format</em></p>
 
-3. In the **Style** panel:
-   - Set the border colour to green.
-   - Use a light green fill for the heading area.
-   - Keep the main subnet area white or very light green.
-4. Resize the container so there is enough empty space for future public resources.
+**Step 9 — Review the completed VCN layout**
 
-![Step 4 - Add the public subnet](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-04-add-public-subnet.jpg)
+The completed diagram illustrates a VCN with CIDR block `10.0.0.0/16`, divided into two non-overlapping subnets: **Public Subnet (`10.0.0.0/24`)** and **Private Subnet (`10.0.1.0/24`)**.
 
-## Step 5: Add the Private Subnet
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/drawio-08-sample-vcn-layout.png" alt="Example of a completed VCN diagram" width="740">
+</p>
+<p align="center"><em>Figure 8 — Example of a completed VCN diagram</em></p>
 
-1. Copy and paste the Public Subnet container, or drag another horizontal container into the lower half of the VCN.
-2. Double-click its heading and enter:
-
-   `PRIVATE SUBNET | 10.0.2.0/24`
-
-3. Change its formatting:
-   - Set the border colour to blue.
-   - Use a light blue fill for the heading area.
-   - Keep the main subnet area white or very light blue.
-4. Select both subnet containers.
-5. Use **Arrange → Align → Center** so that both containers have the same horizontal alignment.
-6. Resize them to the same width.
-
-The completed structure should now be:
-
-`OCI Region → VCN → Public Subnet + Private Subnet`
-
-![Step 5 - Add the private subnet and complete the structure](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-05-add-private-subnet-final.jpg)
-
-## Step 6: Save the Editable draw.io File
-
-1. Click the diagram name in the upper-left corner and rename it:
-
-   `OCI_VCN_Reference_Structure.drawio`
-
-2. Select **File → Save As**.
-3. Keep **XML File (.drawio)** as the file type.
-4. Select **Download** or **Device** as the location.
-5. Click **OK**.
-
-The `.drawio` file can be reopened later to edit individual containers, labels, colours, and CIDR blocks.
-
-![Step 6 - Save the editable draw.io file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-06-save-drawio-file.jpg)
-
-## Step 7: Open the PNG Export Option
-
-1. Select **File** from the top menu.
-2. Point to **Export as**.
-3. Select **PNG**.
-
-![Step 7 - Select File, Export as, PNG](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-07-export-png-menu.jpg)
-
-## Step 8: Export a High-Resolution PNG
-
-1. Set **Zoom** to `150%` for clearer text in the wiki.
-2. Keep **Size** set to **Diagram**.
-3. Leave **Transparent Background** unchecked so the image has a white background.
-4. Keep **Include a copy of my diagram** checked. This embeds the diagram data in the PNG so it can be reopened in draw.io.
-5. Click **Export**.
-6. Enter the file name:
-
-   `OCI_VCN_Reference_Structure_Wiki_Final.png`
-
-7. Select **Download** and click **OK**.
-
-![Step 8 - Configure the PNG export](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-vcn-simple-08-export-settings.jpg)
-
-## Final Diagram
-
-![Simple OCI VCN structure with public and private subnets](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/OCI_VCN_Reference_Structure_Wiki_Final.png)
-
-## CIDR Check
-
-- The VCN uses `10.0.0.0/16`.
-- The Public Subnet uses `10.0.1.0/24`.
-- The Private Subnet uses `10.0.2.0/24`.
-- Both subnet CIDR blocks are contained within the VCN CIDR block.
-- The two subnet CIDR blocks do not overlap.
-
-## References
-
-- [draw.io online editor](https://app.diagrams.net/)
-- [Save diagram files in draw.io](https://www.drawio.com/docs/getting-started/save-diagram-files/)
-- [Export a draw.io diagram to PNG](https://www.drawio.com/docs/manual/export/export-to-png/)
-- [OCI Networking Overview](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/overview.htm)
+**Note:** This is a simplified layout illustrating diagram creation in draw.io. The arrows to the Internet and VPN are conceptual, not a complete OCI routing or security configuration.
