@@ -1,214 +1,196 @@
-# Create a VCN Using the OCI Wizard
+# Virtual Cloud Network (VCN) — Creation Using the VCN Wizard
 
-This lab documents the steps used to create a **Virtual Cloud Network (VCN)** through the Oracle Cloud Infrastructure (OCI) Console and create a related policy in the Network compartment.
+A **Virtual Cloud Network (VCN)** is a virtual network service created in Oracle Cloud Infrastructure (OCI) for networking. An IP address range, expressed as a **CIDR block**, is assigned to the VCN and divided into **public** and **private subnets** where servers are deployed.
 
-> **Note:** The appearance of the OCI Console may vary slightly depending on interface updates, permissions and the selected region.
+Servers created in a public subnet have **private and public IP addresses**, with public IP addresses used for internet access. Servers created in a private subnet use **private IP addresses** to communicate within the network and can host backend applications and data in a more private, secure environment.
 
----
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/00-vcn-layout.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/00-vcn-layout.png" alt="Typical VCN layout" width="634"></a>
+</p>
+<p align="center"><em>Figure 1 — Typical VCN layout illustrating the VCN, public subnet, private subnet and servers.</em></p>
 
-## 1. Create the Network Compartment
+For this lab, the **VCN Wizard** is used because it automates the creation of the VCN and its related network components.
 
-Create a compartment named **Network** as a child of the required parent compartment.
+**Step 1 — Open the navigation menu**
 
-1. Open the OCI navigation menu.
-2. Go to **Identity & Security → Compartments**.
-3. Select **Create Compartment**.
-4. Enter the compartment name and description.
-5. Select the correct parent compartment.
-6. Select **Create Compartment**.
+Sign in to the OCI Console and click the **Navigation menu (☰)** in the upper-left corner.
 
-![Selecting the parent compartment](https://github.com/user-attachments/assets/2dc40a22-8da5-4c86-974d-564aa699eda9)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/01-open-navigation-menu.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/01-open-navigation-menu.png" alt="Open OCI navigation menu" width="940"></a>
+</p>
+<p align="center"><em>Step 1 — OCI navigation menu.</em></p>
 
-*Figure 1 — Selecting the parent compartment.*
+**Step 2 — Open Networking**
 
-![Network child compartment created](https://github.com/user-attachments/assets/d6ff3c76-4bc9-42a3-aa34-ca22a8e3a1a7)
+From the navigation menu, select **Networking**.
 
-*Figure 2 — Network compartment created under the parent compartment.*
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/02-select-networking.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/02-select-networking.png" alt="Select Networking" width="475"></a>
+</p>
+<p align="center"><em>Step 2 — Networking service.</em></p>
 
----
+**Step 3 — Open Virtual cloud networks**
 
-## 2. Open the Networking Menu
+Under Networking, click **Virtual cloud networks**.
 
-Open the OCI navigation menu and select **Networking**.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/03-select-virtual-cloud-networks.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/03-select-virtual-cloud-networks.png" alt="Select Virtual cloud networks" width="820"></a>
+</p>
+<p align="center"><em>Step 3 — Virtual cloud networks option.</em></p>
 
-![Opening Networking from the OCI navigation menu](https://github.com/user-attachments/assets/29b8171f-900c-4325-91c2-6dfd5e059248)
+**Step 4 — Select the appropriate compartment**
 
-*Figure 3 — Opening the Networking service.*
+Choose the **network compartment** in which the VCN will be created, as shown below.
 
----
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/04-select-network-compartment.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/04-select-network-compartment.png" alt="Select the network compartment" width="950"></a>
+</p>
+<p align="center"><em>Step 4 — Selecting the network compartment.</em></p>
 
-## 3. Open Virtual Cloud Networks
+For organizing network services, a parent compartment such as a **hub compartment** can be created, with a **network compartment** as its child. The following screenshots illustrate this hierarchy used in the lab.
 
-Under Networking, select **Virtual Cloud Networks**.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/04a-parent-hub-compartment.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/04a-parent-hub-compartment.png" alt="Parent hub compartment" width="950"></a>
+</p>
+<p align="center"><em>Step 4a — Parent hub compartment.</em></p>
 
-![Selecting Virtual Cloud Networks](https://github.com/user-attachments/assets/2d321aa1-ce8d-4ced-ae05-02fc0ff01720)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/04b-network-child-compartment.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/04b-network-child-compartment.png" alt="Network child compartment" width="820"></a>
+</p>
+<p align="center"><em>Step 4b — Child network compartment.</em></p>
 
-*Figure 4 — Opening the Virtual Cloud Networks page.*
+**Step 5 — Start the VCN Wizard**
 
-> Before continuing, confirm that the correct OCI region and compartment are selected.
+On the Virtual Cloud Networks page, open **Actions** and select **Start VCN Wizard**.
 
----
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/05-start-vcn-wizard.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/05-start-vcn-wizard.png" alt="Launch Start VCN Wizard from Actions" width="475"></a>
+</p>
+<p align="center"><em>Step 5 — Start VCN Wizard.</em></p>
 
-## 4. Open the Actions Menu
+**Step 6 — Choose the connection type**
 
-On the Virtual Cloud Networks page, select **Actions**.
+Select **Create VCN with Internet Connectivity**, then click **Start VCN Wizard**.
 
-![Opening the Actions menu](https://github.com/user-attachments/assets/3995a3d6-ceec-4ec5-916d-adf139541a9f)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/06-create-vcn-with-internet-connectivity.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/06-create-vcn-with-internet-connectivity.png" alt="Choose Create VCN with Internet Connectivity" width="950"></a>
+</p>
+<p align="center"><em>Step 6 — Connection type selection.</em></p>
 
-*Figure 5 — Opening the Actions menu.*
+The wizard provides two options:
 
----
+- **Create VCN with Internet Connectivity:** Choose this option when internet connectivity is required.
+- **Add Internet Connectivity and Site-to-Site VPN to a VCN:** Organizations may choose this option when they do not need direct internet-based access to their internal network and prefer VPN connectivity.
 
-## 5. Start the VCN Wizard
+**Step 7 — Open the configuration page**
 
-From the Actions menu, select **Start VCN Wizard**.
+The VCN configuration page appears, as shown below.
 
-![Selecting Start VCN Wizard](https://github.com/user-attachments/assets/c63c39f1-3625-487b-aace-ac06f6aa0f08)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/07-vcn-configuration-screen.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/07-vcn-configuration-screen.png" alt="VCN Wizard configuration screen" width="700"></a>
+</p>
+<p align="center"><em>Step 7 — VCN Wizard configuration page.</em></p>
 
-*Figure 6 — Selecting Start VCN Wizard.*
+**Step 8 — Enter basic information**
 
----
+Under **Basic information**, enter the VCN name as **`hub_vcn`** (or **`hub_network`**, according to the naming convention) and choose the network compartment.
 
-## 6. Select the VCN Type
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/08-vcn-basic-information.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/08-vcn-basic-information.png" alt="Enter VCN name and compartment" width="950"></a>
+</p>
+<p align="center"><em>Step 8 — VCN name and compartment.</em></p>
 
-Select **Create VCN with Internet Connectivity**.
+**Step 9 — Specify the VCN CIDR block**
 
-![Selecting Create VCN with Internet Connectivity](https://github.com/user-attachments/assets/0451d012-c12d-4853-9a34-787a3bbc73b2)
+Enter the **IPv4 CIDR block** based on the client or network requirement. In this lab, the VCN CIDR block is **`10.0.0.0/16`**.
 
-*Figure 7 — Selecting the required VCN creation option.*
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/09-vcn-ipv4-cidr.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/09-vcn-ipv4-cidr.png" alt="Enter the VCN IPv4 CIDR block" width="950"></a>
+</p>
+<p align="center"><em>Step 9 — VCN IPv4 CIDR block.</em></p>
 
----
+**Step 10 — Configure the subnet CIDR blocks**
 
-## 7. Launch the Selected Wizard
+Keep the **IPv6 and DNS settings** as shown in the screenshot, and specify the public and private subnet CIDR blocks according to the requirement:
 
-After selecting the VCN type, select **Start VCN Wizard**.
+- **Public subnet:** `10.0.0.0/24`
+- **Private subnet:** `10.0.1.0/24`
 
-![Launching the selected VCN Wizard](https://github.com/user-attachments/assets/34201970-51ba-44e3-89a4-f504e3d81e4b)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/10-public-private-subnet-cidrs.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/10-public-private-subnet-cidrs.png" alt="Configure public and private subnet CIDR blocks" width="950"></a>
+</p>
+<p align="center"><em>Step 10 — Public and private subnet CIDR blocks.</em></p>
 
-*Figure 8 — Launching the VCN Wizard.*
+**Step 11 — Proceed to the next page**
 
----
+Leave the **Tags** section as shown, without making changes for this lab, and click **Next**.
 
-## 8. Enter the Basic Information
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/11-tags-and-next.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/11-tags-and-next.png" alt="Keep tag settings and select Next" width="950"></a>
+</p>
+<p align="center"><em>Step 11 — Tags section and Next button.</em></p>
 
-Complete the Basic Information page using the values required for the lab.
+**Step 12 — Review the VCN configuration**
 
-1. Enter the **VCN name**.
-2. Select the **Network compartment**.
-3. Enter the required VCN IPv4 CIDR block.
-4. Enter the required public subnet CIDR block.
-5. Enter the required private subnet CIDR block.
-6. Review the entered information.
-7. Select **Next**.
+Review the information entered in the previous steps. The following screenshots show the VCN details and the CIDR blocks for both subnets.
 
-![Entering the VCN name and selecting the compartment](https://github.com/user-attachments/assets/0f71868e-2cd9-478c-98d8-9931dc58209b)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/12-review-vcn-information.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/12-review-vcn-information.png" alt="Review VCN name, compartment and CIDR" width="950"></a>
+</p>
+<p align="center"><em>Step 12a — Review VCN name, network compartment and VCN CIDR.</em></p>
 
-*Figure 9 — Entering the VCN name and selecting the Network compartment.*
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/12a-review-public-subnet.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/12a-review-public-subnet.png" alt="Review public subnet details" width="600"></a>
+</p>
+<p align="center"><em>Step 12b — Review the public subnet CIDR.</em></p>
 
-![Entering the VCN IPv4 CIDR information](https://github.com/user-attachments/assets/02d4b656-0445-4dcf-a0a1-8e9e89395508)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/12b-review-private-subnet.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/12b-review-private-subnet.png" alt="Review private subnet details" width="600"></a>
+</p>
+<p align="center"><em>Step 12c — Review the private subnet CIDR.</em></p>
 
-*Figure 10 — Entering the VCN IPv4 CIDR information.*
+For this introductory lab, the remaining security list and route table details can be left as displayed.
 
-![Entering the public subnet information](https://github.com/user-attachments/assets/deec7508-a5ac-4023-bdad-89712192dd3f)
+**Step 13 — Create the VCN**
 
-*Figure 11 — Entering the public subnet information.*
+After reviewing the configuration, click **Create**.
 
-![Entering the private subnet information](https://github.com/user-attachments/assets/07b24bbe-f003-420b-9881-23e0f4413af3)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/13-create-vcn.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/13-create-vcn.png" alt="Select Create after reviewing the configuration" width="950"></a>
+</p>
+<p align="center"><em>Step 13 — Create the VCN.</em></p>
 
-*Figure 12 — Entering the private subnet information and completing the Basic Information page.*
+**Step 14 — View the created VCN**
 
-> Check all names, compartment selections and CIDR values before proceeding.
+When the creation process finishes, click **View VCN**.
 
----
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/14-view-created-vcn.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/14-view-created-vcn.png" alt="Select View VCN after successful creation" width="950"></a>
+</p>
+<p align="center"><em>Step 14 — View VCN after creation.</em></p>
 
-## 9. Review and Create the VCN
+**Step 15 — Verify the VCN and subnets**
 
-Review the information displayed by the wizard. If all details are correct, select **Create**.
+Review the VCN information, the assigned CIDR block and the public/private subnets in the newly created VCN.
 
-![Reviewing the VCN details before creation](https://github.com/user-attachments/assets/1127a34d-04eb-43e1-a946-c4cef7b4895e)
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15a-created-vcn-information.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15a-created-vcn-information.png" alt="VCN information after creation" width="950"></a>
+</p>
+<p align="center"><em>Step 15a — Created VCN details.</em></p>
 
-*Figure 13 — Reviewing the VCN details before creation.*
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15b-created-vcn-ip-address-range.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15b-created-vcn-ip-address-range.png" alt="VCN CIDR block and IP address range" width="950"></a>
+</p>
+<p align="center"><em>Step 15b — VCN CIDR block and associated IP address range.</em></p>
 
-Wait for the OCI workflow to finish before leaving the page.
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15c-created-public-private-subnets.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15c-created-public-private-subnets.png" alt="Public and private subnet details" width="950"></a>
+</p>
+<p align="center"><em>Step 15c — Public and private subnets.</em></p>
 
----
+To locate the created VCN from the **Virtual Cloud Networks** page, select the correct **network compartment** in the compartment filter.
 
-## 10. View the Created VCN
-
-After the creation process is complete, select **View VCN**.
-
-![Selecting View VCN](https://github.com/user-attachments/assets/11a51e54-ee6b-4b82-8ec6-65d83a5e1dda)
-
-*Figure 14 — Opening the newly created VCN.*
-
----
-
-## 11. Review the VCN Details
-
-On the VCN details page, confirm the following information:
-
-- VCN name
-- Lifecycle state
-- Compartment
-- IPv4 CIDR block
-- DNS information displayed by OCI
-
-![Reviewing the created VCN](https://github.com/user-attachments/assets/9fffe962-81c7-432b-9856-3686d9a44f11)
-
-*Figure 15 — Details of the newly created VCN.*
-
----
-
-## 12. Verify the VCN in the Compartment
-
-Return to the Virtual Cloud Networks page and select the compartment in which the VCN was created.
-
-Confirm that:
-
-- The correct VCN is listed.
-- The VCN is in the intended compartment.
-- The lifecycle state is **Available**.
-
-![Verifying the VCN in the selected compartment](https://github.com/user-attachments/assets/47f648c6-099c-497e-a4bb-b345d1aed04c)
-
-*Figure 16 — Verifying the VCN from the compartment view.*
-
----
-
-## 13. Create a Policy in the Network Compartment
-
-Create the required policy for the service in the **Network** compartment.
-
-1. Open **Identity & Security → Policies**.
-2. Select the appropriate compartment.
-3. Select **Create Policy**.
-4. Enter the policy name and description.
-5. Enter the policy statement required for the lab.
-6. Review the information and select **Create**.
-
-![Creating the policy in the Network compartment](https://github.com/user-attachments/assets/bb087e16-bbf7-4ab9-b76c-555dfc54ec9b)
-
-*Figure 17 — Creating the required policy in the Network compartment.*
-
----
-
-## 14. Verify the Created Policy
-
-Open the policy details and confirm that the policy was created in the correct compartment with the intended statement.
-
-![Reviewing the created policy](https://github.com/user-attachments/assets/44747cf1-ef79-4a76-95d7-fc79caf92653)
-
-*Figure 18 — Final policy details.*
-
----
-
-## Lab Validation
-
-- [ ] Network compartment created under the correct parent compartment
-- [ ] VCN created in the Network compartment
-- [ ] VCN details reviewed
-- [ ] VCN visible in the selected compartment
-- [ ] VCN lifecycle state confirmed as **Available**
-- [ ] Policy created in the intended compartment
-- [ ] Policy details verified
-
+<p align="center">
+  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15d-view-vcn-in-compartment.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/15d-view-vcn-in-compartment.png" alt="Locate the VCN using its compartment filter" width="950"></a>
+</p>
+<p align="center"><em>Step 15d — The created VCN displayed under its network compartment.</em></p>
