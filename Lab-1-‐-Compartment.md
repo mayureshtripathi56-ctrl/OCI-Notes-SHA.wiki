@@ -38,7 +38,15 @@ OCI supports **parent and child compartments**, with up to **six nested levels b
 
 A compartment can be both a **child of its parent** and a **parent to another compartment**.
 
-![OCI Compartment Hierarchy](https://github.com/user-attachments/assets/9208e6b2-8368-442a-a07f-e62f480bf708)
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/2154ea3d-8524-4650-9188-27622f38d189"
+       alt="OCI Compartment Hierarchy"
+       width="800">
+</p>
+<p align="center">
+  <em>Figure: OCI Compartment Hierarchy — Root, Parent and Child Compartments</em>
+</p>
 
 **Compartments and IAM**
 
@@ -78,7 +86,7 @@ Under **Identity**, select **Compartments**.
 
 On the **Compartments** page, click **Create compartment**.
 
-![Open the compartment creation form](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-4.png)
+![Open the compartment creation form](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/e7df5c845704cc09b90db03a2c33bb4105ecff0e/step-4.png)
 
 **Step 5: Enter Details and Select the Parent**
 
@@ -92,13 +100,14 @@ Complete the following fields:
 
 Select the **root compartment** to create a compartment directly under the tenancy, or an **existing compartment** to create a child compartment.
 
-![Enter compartment details and choose the parent](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-5.png)
+
+![Enter compartment details and choose the parent](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-5-corrected.png)
 
 **Step 6: Review and Create**
 
 Ensure the **Name** and **Description** are filled and the intended **Parent compartment** is selected. Click **Create compartment**.
 
-![Review the form and select Create compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-6.png)
+![Review the form and select Create compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/step-6-corrected.png)
 
 **Verification:** Locate the new compartment under the selected parent and confirm its status is **Active**.
 
