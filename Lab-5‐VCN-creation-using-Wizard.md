@@ -5,7 +5,13 @@ A **Virtual Cloud Network (VCN)** is a virtual network service created in Oracle
 Servers created in a public subnet have **private and public IP addresses**, with public IP addresses used for internet access. Servers created in a private subnet use **private IP addresses** to communicate within the network and can host backend applications and data in a more private, secure environment.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/00-vcn-layout.png"><img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-iam-policy/00-vcn-layout.png" alt="Typical VCN layout" width="634"></a>
+  <a href="https://github.com/user-attachments/assets/a114810f-7999-4db1-ad16-f72c77e34725">
+    <img
+      src="https://github.com/user-attachments/assets/a114810f-7999-4db1-ad16-f72c77e34725"
+      alt="VCN layout — Public subnet 10.0.0.0/24 and Private subnet 10.0.1.0/24"
+      width="634"
+    />
+  </a>
 </p>
 <p align="center"><em>Figure 1 — Typical VCN layout illustrating the VCN, public subnet, private subnet and servers.</em></p>
 
