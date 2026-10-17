@@ -1,292 +1,119 @@
-# OCI Cloud Cost Estimator - Step-by-Step Tutorial
+# Oracle Cloud Cost Estimator — India (INR)
 
-The **OCI Cloud Cost Estimator** helps calculate an expected monthly cost for selected Oracle Cloud Infrastructure services before they are deployed.
+The **Oracle Cloud Cost Estimator** helps us check the expected monthly cost of cloud resources before using them. In this lab, I estimated the cost of **one Virtual Machine (VM)**, its **boot volume**, and **one extra block volume** in **Indian Rupees (INR)**.
 
-> **Important:** The estimator is a planning and evaluation tool. It does not provide an official Oracle quotation. Prices can change according to the current price list, selected currency, service configuration, pricing model, and usage.
+**Calculator:** https://www.oracle.com/in/cloud/costestimator.html
 
----
+**Step 1 — Open the calculator and rename the estimate**
 
-## Step 1: Open the OCI Cost Estimator
+1. Open the Oracle India calculator link above.
+2. In the currency dropdown, select **INR – Indian Rupee (₹)**.
+3. Click the **pencil icon** beside *My Estimate*.
+4. Type **Sample Estimate** and click **OK**.
 
-Open:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-01.png" alt="Live OCI calculator screenshot showing INR currency and edit estimate name" width="900">
+</p>
 
-[https://www.oracle.com/in/cloud/costestimator.html](https://www.oracle.com/in/cloud/costestimator.html)
+**Step 2 — Add a Virtual Machine**
 
-If the India page is unavailable, open the global estimator:
+1. Open the **Services** tab.
+2. Under **Most Popular Services**, find **Virtual Machine**.
+3. Click **Load**.
 
-[https://www.oracle.com/cloud/costestimator.html](https://www.oracle.com/cloud/costestimator.html)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-02.png" alt="Live calculator Services tab and Virtual Machine Load button" width="620">
+</p>
 
-1. Open the country selector.
-2. Select **United States** by default.
-3. Confirm **USD - US Dollar**.
-4. If **India** is available and an Indian-currency estimate is required, select **India** and confirm **INR - Indian Rupee**.
-5. Do not use another country or currency for this lab.
+**Step 3 — Enter the VM configuration**
 
----
+Set the options as shown in the screenshot:
 
-## Step 2: Add a Virtual Machine
-
-1. Keep the **Services** tab selected.
-2. Select **All Categories**, or filter for Core Infrastructure if that option is available.
-3. Locate **Virtual Machine**.
-4. Select **Load**.
-
-The Virtual Machine configuration is added to **My Estimate**.
-
-![Step 2 - Load Virtual Machine](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-02-load-virtual-machine.png)
-
----
-
-## Step 3: Configure the Compute VM
-
-Review and configure these fields:
-
-| Setting | Example value |
-|---|---|
+| Option | Value |
+| --- | --- |
 | Processor | AMD |
-| Shape | `VM.Standard.E4.Flex` or the closest currently available flexible shape |
-| OCPU | `1` |
-| Memory | `8 GB` |
-| OS image | Oracle Linux or another required image |
-| Capacity type | On-demand |
-| Burstable | No |
-| Boot volume | `50 GB`, Balanced |
+| Shape | `VM.Standard.E4.Flex` |
+| OCPU | 1 |
+| Memory | 8 GB |
+| OS Image | Autonomous Linux |
+| Capacity type | On-Demand |
+| Allow burstable? | No |
 
-The estimator recalculates the total in the selected currency. Use the current **USD** value, or **INR** when India is available and selected.
+Click **Edit** beside **UTILIZATION** to set the running hours in the next step.
 
-![Step 3 - Configure VM using live USD or INR values](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-03-configure-vm.png)
+The calculator shows the **VM compute cost as ₹2,630.16 per month**. This is for the CPU and memory; the boot-volume cost is shown separately.
 
----
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-03.png" alt="Live calculator screenshot of VM.Standard.E4.Flex 1 OCPU 8 GB and utilization" width="900">
+</p>
 
-## Step 4: Configure Utilization
+**Step 4 — Set the VM utilization**
 
-1. Locate **Utilization**.
-2. Select **Edit**.
-3. Enter the number of instances.
-4. Select either:
-   - **Hours per Day and Days per Month**, or
-   - **Hours per Month**.
-5. Select **Save**.
+**Utilization** means how many virtual machines we plan to run and for how many hours. The calculator uses these values to estimate the monthly VM compute cost.
 
-For a continuously running resource:
+1. In the Virtual Machine section, click **Edit** beside **UTILIZATION**.
+2. Set **Instances = 1** (one virtual machine).
+3. Select **Enter Hours per Day and Days per Month**.
+4. Enter **Hrs/day = 24** and **Days/month = 31**.
+5. Check that the heading displays **1 instance × 744 hrs/month**, then click **Save**.
 
-```text
-1 instance x 24 hours/day x 31 days/month = 744 instance-hours/month
-```
+**Calculation:** `24 hours × 31 days = 744 hours/month`.
 
-For a business-hours resource:
+This means we are estimating the cost of one VM running for 24 hours every day for 31 days. We can also select **Enter Hours per Month** and type **744** directly. We only need to choose **one** of these two methods.
 
-```text
-1 instance x 10 hours/day x 22 days/month = 220 instance-hours/month
-```
+If we use fewer hours, the estimated VM compute cost goes down; more hours or more VMs generally increase it. For the VM settings in this lab, the compute estimate shown is **₹2,630.16/month**.
 
-![Step 4 - Edit utilization](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-04-edit-utilization.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-04.png" alt="OCI calculator utilization showing one instance, 24 hours per day, 31 days per month and 744 hours per month" width="780">
+</p>
 
----
+**Step 5 — Check the boot volume**
 
-## Practical Example 1: One Compute VM
+The boot volume is the disk used by the VM to start and run its operating system.
 
-Create the following estimate:
+1. Under **Boot Volume – Storage - Block Volumes**, set **Storage capacity = 200 GB**.
+2. Select **Performance level = Balanced**. The screen shows **VPU = 10**.
+3. Keep **Apply 200GB Free Tier Discount** unchecked, as shown in this lab.
 
-| Parameter | Value |
-|---|---|
-| Country | United States, or India when available |
-| Currency | USD, or INR when India is selected |
-| Instances | `1` |
-| Processor | AMD |
-| Flexible shape | `VM.Standard.E4.Flex` or current equivalent |
-| OCPU | `1` |
-| Memory | `8 GB` |
-| Utilization | `744 hours/month` |
-| Boot volume | `50 GB`, Balanced |
+The estimated **boot-volume cost is ₹812.13 per month**. With the VM, the running estimate is **₹3,442.30 per month**.
 
-Procedure:
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-05.png" alt="Live calculator screenshot of 200 GB balanced boot volume and INR cost" width="900">
+</p>
 
-1. Load **Virtual Machine**.
-2. Set the processor, shape, OCPU, and memory.
-3. Configure the 50 GB Balanced boot volume.
-4. Enter 744 hours/month.
-5. Record the Compute subtotal, boot-volume subtotal, and complete monthly estimate in USD or INR.
+**Step 6 — Add one extra block volume**
 
-![Practical example - Configure one Compute VM](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-03-configure-vm.png)
+1. Click **Add configuration** to add another service to the same estimate.
+2. Go to **Services**, choose **Block Volumes**, and click **Load**.
+3. This is an **additional data volume**, different from the 200 GB boot volume above.
 
----
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-06.png" alt="Cropped original screens showing Add configuration and Block Volumes" width="900">
+</p>
 
-## Practical Example 2: Compare Two Operating Schedules
+**Step 7 — Set the additional block volume**
 
-Compare the same VM under two utilization assumptions:
+1. Set **Storage capacity = 200 GB**.
+2. Select **Performance level = Balanced**, with **VPU = 10**.
+3. Keep **Apply 200GB Free Tier Discount** unchecked.
 
-| Scenario | Calculation |
-|---|---|
-| Continuous workload | `1 x 24 x 31 = 744 hours/month` |
-| Business-hours workload | `1 x 10 x 22 = 220 hours/month` |
+The additional block volume costs **₹812.13 per month**. The estimated total in the screenshot is now **₹4,254.43 per month**.
 
-1. Calculate the VM at 744 hours/month.
-2. Record the monthly total.
-3. Select **Edit** under Utilization.
-4. Change utilization to 220 hours/month.
-5. Save and record the recalculated total.
-6. Compare the two totals in the same currency.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-07.png" alt="Live calculator additional block volume with total INR 4254.43" width="900">
+</p>
 
-Changing utilization in the estimator does not create an automatic OCI shutdown schedule. It only changes the estimate assumption.
+**Step 8 — Check the final cost**
 
-![Practical example - Compare operating hours](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-04-edit-utilization.png)
+| Resource | Monthly cost (INR) |
+| --- | ---: |
+| VM (1 OCPU, 8 GB, 744 hours) | ₹2,630.16 |
+| Boot volume (200 GB, Balanced) | ₹812.13 |
+| Extra block volume (200 GB, Balanced) | ₹812.13 |
+| **Total shown by the calculator** | **₹4,254.43** |
 
----
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-india-v2-step-08.png" alt="Final INR cost summary from actual OCI calculator screenshots" width="900">
+</p>
 
-## Step 5: Add Another OCI Service
-
-1. Select **Add configuration**.
-2. Open **Services** or **Advanced Search**.
-3. Find another required service, such as:
-   - Object Storage
-   - Block Volumes
-   - Load Balancer
-   - Autonomous AI Database
-4. Select **Load** or **Add**.
-5. Configure the required capacity and utilization.
-
-![Step 5 - Add another OCI service](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-05-add-configuration.png)
-
----
-
-## Practical Example 3: Small Multi-Service Estimate
-
-Create an estimate containing:
-
-| Service | Example configuration |
-|---|---|
-| Compute VM | 1 OCPU, 8 GB memory, 744 hours/month |
-| Boot volume | 50 GB Balanced |
-| Object Storage | 500 GB Standard Storage |
-
-1. Complete Practical Example 1.
-2. Select **Add configuration**.
-3. Search for **Object Storage**.
-4. Load the required Object Storage service.
-5. Enter `500 GB` for expected storage capacity.
-6. Review each service subtotal.
-7. Review the combined monthly total in USD or INR.
-
-The following USD example demonstrates the relationship between individual service costs and the complete configuration total. Its interface is an earlier estimator layout, so use it only to understand the cost breakdown—not for current button locations.
-
-![Practical USD example - Service cost breakdown](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-11-usd-cost-breakdown.png)
-
----
-
-## Practical Example 4: Autonomous Database in USD
-
-This example demonstrates another Generation 2 service configuration using USD:
-
-| Parameter | Example value shown |
-|---|---|
-| Service | Autonomous Database |
-| Deployment type | Serverless |
-| Workload | Transaction Processing and Mixed |
-| Metric | ECPU |
-| License | License Included |
-| Utilization | 744 hours/month |
-
-1. Select **Add configuration**.
-2. Search for **Autonomous Database**.
-3. Load the service.
-4. Select the deployment, workload, metric, and license type.
-5. Enter the required ECPU and storage values.
-6. Review the monthly USD estimate.
-
-![Practical USD example - Autonomous Database](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-12-usd-autonomous-database.png)
-
-> Prices shown in screenshots are examples from their capture dates. Always use the current live estimator value.
-
----
-
-## Step 6: Load a Reference Architecture
-
-1. Select **Add configuration**.
-2. Open **Reference architectures**.
-3. Choose an architecture and size.
-4. Select **Load**.
-5. Review every automatically added service.
-6. Remove unnecessary services and correct all capacities and utilization values.
-
-![Step 6 - Load a reference architecture](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-06-reference-architectures.png)
-
----
-
-## Step 7: Rename the Estimate
-
-1. Select the **pencil icon** beside **My Estimate**.
-2. Enter a meaningful name, such as:
-
-```text
-SHA OCI - US Compute and Storage Estimate
-```
-
-or:
-
-```text
-SHA OCI - India Compute and Storage Estimate
-```
-
-3. Save the name.
-
-![Step 7 - Rename the estimate](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-07-rename-estimate.png)
-
----
-
-## Step 8: Export the Estimate
-
-1. Select the **three-dot menu** beside the estimate name.
-2. Select **Export**.
-
-![Step 8 - Open Export](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-08-open-export-menu.png)
-
-3. Select the required format:
-   - **XLS** for a formatted spreadsheet.
-   - **CSV** for tabular analysis.
-   - **JSON** when the estimate must be imported back into Generation 2.
-4. Confirm the file name.
-5. Select **Export**.
-
-![Step 8 - Export JSON](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-09-export-json.png)
-
----
-
-## Step 9: Import a Saved Estimate
-
-1. Open the three-dot estimate menu.
-2. Select **Import**.
-3. Select or drag the exported JSON file into the window.
-4. Confirm the selected file.
-5. Select **Import**.
-6. Review all imported values and the latest USD or INR pricing.
-
-![Step 9 - Import JSON](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-cost-estimator-10-import-json.png)
-
----
-
-## Country, Currency, and Region Checklist
-
-Before saving the estimate, confirm:
-
-- Country is **United States** or **India**, according to availability.
-- Currency is **USD** for United States or **INR** for India.
-- Every comparison uses the same currency.
-- The intended deployment region supports the selected services and shapes.
-- Region selection will occur separately in OCI Console during deployment.
-- Instance count and operating hours are realistic.
-- OCPU, memory, operating system, boot volume, and capacity type are correct.
-- Additional services such as Object Storage, database, backup, load balancing, and outbound data transfer are included when required.
-- The monthly total is treated as an estimate rather than an official quotation.
-- JSON is retained when the estimate needs to be imported later.
-
-## References
-
-- [Oracle Cloud Cost Estimator - India](https://www.oracle.com/in/cloud/costestimator.html)
-- [Oracle Cloud Cost Estimator - Global](https://www.oracle.com/cloud/costestimator.html)
-- [Oracle Documentation - Estimating Monthly Costs](https://docs.oracle.com/en-us/iaas/Content/Billing/Tasks/signingup_topic-Estimating_Costs.htm)
-- [Oracle Cloud Pricing](https://www.oracle.com/cloud/pricing/)
-- [USD Compute cost-breakdown screenshot reference](https://thekoguryo.github.io/oci/chapter-appendix/1/)
-- [USD Autonomous Database screenshot reference](https://forums.oracle.com/ords/apexds/post/minimum-cost-for-serverless-ecpu-autonomous-database-4918)
-
-> Screenshots have been cropped or annotated for training clarity. Controls and prices may change after publication.
+**Note:** The calculator is for checking estimated costs; it does **not** create a VM or storage volume. The values can change if the configuration, rates, or free-tier discounts change. The final total may differ by ₹0.01 from adding the displayed rounded component costs.
