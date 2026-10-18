@@ -1,30 +1,24 @@
 # **Creating an Instance in OCI**
 
-## Overview
+**Overview**
 
 An **OCI Compute Instance** is a cloud server used to run an operating system, applications, and other workloads.
 
 During instance creation, the main settings include the **compartment, availability domain, image, shape, networking, SSH keys, and storage**.
 
----
-
-## **Step 1: Open the Burger Menu**
+**Step 1: Open the Burger Menu**
 
 Open the **Burger Menu (☰)** from the OCI Console.
 
 ![Open Burger Menu](https://github.com/user-attachments/assets/70de045d-b3d1-43eb-8b1a-9be8ead375a6)
 
----
-
-## **Step 2: Open Compute Instances**
+**Step 2: Open Compute Instances**
 
 Select **Compute** and then click **Instances**.
 
 ![Compute and Instances](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-instance-prof-02.png)
 
----
-
-## **Step 3: Select the Required Compartment**
+**Step 3: Select the Required Compartment**
 
 Select the compartment in which the instance will be created.
 
@@ -36,17 +30,13 @@ ComputeandStorage
 
 ![Select ComputeandStorage Compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-instances-compartment-selector.png)
 
----
-
-## **Step 4: Create the Instance**
+**Step 4: Create the Instance**
 
 Click **Create instance**.
 
 ![Create Instance](https://github.com/user-attachments/assets/bbd006bf-f9dd-489a-8a2e-e8411d09b91f)
 
----
-
-## **Step 5: Basic Information**
+**Step 5: Basic Information**
 
 Enter the instance name and confirm the compartment.
 
@@ -61,9 +51,7 @@ Compartment: ComputeandStorage
 
 ![Instance Name and Compartment](https://github.com/user-attachments/assets/e23d1001-86c4-42ff-af68-f09686471aad)
 
----
-
-## **Step 6: Availability Domain**
+**Step 6: Availability Domain**
 
 Select the required **Availability Domain** as per the requirement.
 
@@ -71,9 +59,7 @@ For this lab, **AD 1** is selected.
 
 ![Availability Domain](https://github.com/user-attachments/assets/ca798522-b84b-4f00-b9a7-ee88bfe4a698)
 
----
-
-## **Step 7: Advanced Options – Capacity Type**
+**Step 7: Advanced Options – Capacity Type**
 
 The available capacity types are:
 
@@ -87,9 +73,7 @@ For this lab, **On-demand capacity** is selected.
 
 ![Capacity Type Options](https://github.com/user-attachments/assets/4af70a15-2935-4ef4-9b05-a57c05e3a395)
 
----
-
-## **Step 8: Fault Domain**
+**Step 8: Fault Domain**
 
 The **Fault Domain** can be chosen by Oracle unless there is a specific requirement.
 
@@ -99,11 +83,9 @@ The available Fault Domain options can also be selected manually.
 
 ![Fault Domain Options](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-instance-prof-10.png)
 
----
+**Image and Shape**
 
-# **Image and Shape**
-
-## **Step 9: Select the Image**
+**Step 9: Select the Image**
 
 An **Image** represents the operating system used by the OCI instance.
 
@@ -125,9 +107,7 @@ After selecting the image, click **Select image**.
 
 ![Select Image](https://github.com/user-attachments/assets/55f130fe-e30f-4104-94ce-18c964aed732)
 
----
-
-## **Step 10: Select the Shape**
+**Step 10: Select the Shape**
 
 A **Shape** represents the processor type, memory, and number of CPUs assigned to the instance.
 
@@ -157,9 +137,7 @@ After completing the basic settings, click **Next**.
 
 ![Continue from Basic Information](https://github.com/user-attachments/assets/c79214a4-3f4c-483e-8f9f-b611dfc0ad5a)
 
----
-
-## **Step 11: Security**
+**Step 11: Security**
 
 Review the available security settings.
 
@@ -167,11 +145,9 @@ For this lab, the required settings are kept unchanged and **Next** is selected.
 
 ![Security Settings](https://github.com/user-attachments/assets/c59d2b29-e2d9-4810-bede-81787659b297)
 
----
+**Networking**
 
-# **Networking**
-
-## **Step 12: Select the VCN and Subnet**
+**Step 12: Select the VCN and Subnet**
 
 Under Networking, select the existing **Virtual Cloud Network (VCN)**.
 
@@ -190,18 +166,13 @@ Subnet: public subnet-hub_vcn (regional)
 
 ![VCN and Subnet Selection](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-vcn-subnet-selection.png)
 
-
----
-
-## **Step 13: Private IPv4 Address**
+**Step 13: Private IPv4 Address**
 
 Keep **Automatically assign private IPv4 address** selected.
 
 ![Private IPv4 Address Assignment](https://github.com/user-attachments/assets/e9b0328a-c343-423f-b0f9-390c9be93ec4)
 
----
-
-## **Step 14: Public IPv4 Address**
+**Step 14: Public IPv4 Address**
 
 Keep the required Public IPv4 settings.
 
@@ -209,11 +180,9 @@ For this lab, **Automatically assign public IPv4 address** is enabled.
 
 ![Public IPv4 Address Assignment](https://github.com/user-attachments/assets/f90809e4-14f3-4af6-bee6-2bc6bb8bdd1c)
 
----
+**SSH Keys**
 
-# **SSH Keys**
-
-## **SSH Keys in OCI**
+**SSH Keys in OCI**
 
 **SSH (Secure Shell)** is a secure way to access a Linux server or OCI instance remotely.
 
@@ -222,7 +191,7 @@ Instead of using a password, SSH can use a **key pair**:
 - **Public Key**
 - **Private Key**
 
-### **Simple Lock and Key Example**
+**Simple Lock and Key Example**
 
 ```text
 Public Key  = Lock 🔒
@@ -239,7 +208,7 @@ When access is attempted, SSH checks whether the private key matches the public 
 User 🔑  -------- SSH Secure Connection -------->  Server 🔒
 ```
 
-### **Step 15: Generate the SSH Key Pair**
+**Step 15: Generate the SSH Key Pair**
 
 Select:
 
@@ -257,11 +226,9 @@ After saving the keys, click **Next**.
 
 ![Continue from Networking](https://github.com/user-attachments/assets/17a32ef8-f990-4aba-8f47-ba9ffb6a23c6)
 
----
+**Storage**
 
-# **Storage**
-
-## **Step 16: Review Storage Settings**
+**Step 16: Review Storage Settings**
 
 Keep the storage options unchanged for this lab.
 
@@ -273,27 +240,21 @@ Click **Next**.
 
 ![Storage and Next](https://github.com/user-attachments/assets/ea847a43-f12f-412a-a802-c89e162f54bb)
 
----
+**Review and Create**
 
-# **Review and Create**
-
-## **Step 17: Review the Instance Details**
+**Step 17: Review the Instance Details**
 
 Review the complete instance configuration before creation.
 
 ![Review Instance Configuration](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-instance-prof-30.png)
 
----
-
-## **Step 18: Create the Instance**
+**Step 18: Create the Instance**
 
 Click **Create**.
 
 ![Create Instance](https://github.com/user-attachments/assets/f0ef0e0c-2cff-44a9-8312-8e1d50007ada)
 
----
-
-## **Step 19: Instance Creation Status**
+**Step 19: Instance Creation Status**
 
 After creation, the instance details page shows the server status.
 
@@ -301,9 +262,7 @@ The instance initially appears in **Provisioning** state, and the **Work request
 
 ![Instance Provisioning Status](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/oci-instance-prof-32.png)
 
----
-
-## **Process Flow**
+**Process Flow**
 
 ```text
 Burger Menu
