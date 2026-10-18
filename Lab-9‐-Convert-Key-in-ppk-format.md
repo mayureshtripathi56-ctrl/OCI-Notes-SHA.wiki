@@ -7,10 +7,9 @@ The following illustrated guide explains how to convert an existing SSH private 
   <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/puttygen-pem-to-ppk.png" alt="PEM to PPK Key Conversion Guide using PuTTYgen" width="900">
 </p>
 
-
 SSH private keys can be stored in different file formats. Two common formats used while working with OCI Linux instances are **PEM** and **PPK**.
 
-## **PEM Format**
+**PEM Format**
 
 **PEM = Privacy-Enhanced Mail**
 
@@ -20,7 +19,7 @@ SSH private keys can be stored in different file formats. Two common formats use
 
 > **PEM → commonly used with OpenSSH / Linux / OCI**
 
-## **PPK Format**
+**PPK Format**
 
 **PPK = PuTTY Private Key**
 
@@ -31,7 +30,7 @@ SSH private keys can be stored in different file formats. Two common formats use
 
 > **PPK → commonly used with PuTTY / Windows**
 
-### **In Short**
+**In Short**
 
 ```text
 PEM → OpenSSH / Linux / OCI
@@ -40,15 +39,13 @@ PPK → PuTTY / Windows
 
 ---
 
-# **Convert a Private Key to PPK Format Using PuTTYgen**
+**Convert a Private Key to PPK Format Using PuTTYgen**
 
 PuTTY uses the **PPK** private-key format. When an OCI private key is available in PEM/OpenSSH format, **PuTTYgen** can be used to load the existing key and save it as a `.ppk` file.
 
 > **Important:** This process converts an existing private key. Do **not** click **Generate**, because that creates a new key pair.
 
----
-
-## **Step 1: Open PuTTYgen and Load the Existing Key**
+**Step 1: Open PuTTYgen and Load the Existing Key**
 
 Open **PuTTYgen** and click **Load** under **Load an existing private key file**.
 
@@ -56,7 +53,7 @@ Open **PuTTYgen** and click **Load** under **Load an existing private key file**
 
 ---
 
-## **Step 2: Select the Private Key**
+**Step 2: Select the Private Key**
 
 Browse to the folder where the OCI private key is stored.
 
@@ -73,7 +70,7 @@ The private key may have an extension such as:
 
 ---
 
-## **Step 3: Confirm the Key Import**
+**Step 3: Confirm the Key Import**
 
 After the private key is loaded, PuTTYgen may display a confirmation message.
 
@@ -81,7 +78,7 @@ Click **OK** to continue.
 
 ---
 
-## **Step 4: Save the Private Key**
+**Step 4: Save the Private Key**
 
 After the key is loaded in PuTTYgen, click **Save private key**.
 
@@ -89,7 +86,7 @@ After the key is loaded in PuTTYgen, click **Save private key**.
 
 ---
 
-## **Step 5: Confirm the Warning**
+**Step 5: Confirm the Warning**
 
 If no passphrase has been entered, PuTTYgen displays a warning asking whether the private key should be saved without a passphrase.
 
@@ -101,7 +98,7 @@ Click **Yes** to continue if saving without a passphrase is intended.
 
 ---
 
-## **Step 6: Save the PPK File**
+**Step 6: Save the PPK File**
 
 Choose the required location and enter a suitable file name.
 
@@ -115,10 +112,9 @@ Confirm that the file type is **PuTTY Private Key Files (`*.ppk`)**, and then cl
 
 ![Step 6 - Save PPK file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/putty-step-06-save-ppk-corrected.png)
 
-
 ---
 
-## **Process Flow**
+**Process Flow**
 
 ```text
 OCI Private Key
@@ -142,10 +138,8 @@ Use with PuTTY
 
 ---
 
-## **Key Takeaway**
+**Key Takeaway**
 
 > **PEM/OpenSSH private keys are commonly used with Linux and OCI, while PuTTY on Windows commonly uses the PPK format. PuTTYgen converts the existing private key without creating a new key pair.**
 
 > **Keep private-key files secure and do not share them.**
-
-
