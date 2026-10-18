@@ -1,4 +1,11 @@
-<img width="1206" height="1304" alt="PuTTYgen PEM to PPK Conversion Guide" src="https://github.com/user-attachments/assets/fb45a7a3-47db-49d9-bf4c-4af0debe759d" /># **PEM and PPK Key Formats**
+
+# PEM and PPK Key Formats
+
+The following illustrated guide explains how to convert an existing SSH private key from **PEM format to PPK format** using PuTTYgen.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/puttygen-pem-to-ppk.png" alt="PEM to PPK Key Conversion Guide using PuTTYgen" width="900">
+</p>
 
 
 SSH private keys can be stored in different file formats. Two common formats used while working with OCI Linux instances are **PEM** and **PPK**.
@@ -101,12 +108,13 @@ Choose the required location and enter a suitable file name.
 Example:
 
 ```text
-Private key for Server1.ppk
+PrivatekeyforServer1.ppk
 ```
 
 Confirm that the file type is **PuTTY Private Key Files (`*.ppk`)**, and then click **Save**.
 
-![Step 6 - Save PPK file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/putty-step-06-save-ppk.png)
+![Step 6 - Save PPK file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/putty-step-06-save-ppk-corrected.png)
+
 
 ---
 
