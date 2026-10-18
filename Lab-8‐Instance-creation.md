@@ -34,7 +34,7 @@ For this lab:
 ComputeandStorage
 ```
 
-![Select ComputeandStorage Compartment](https://github.com/user-attachments/assets/3e0ac243-1729-463e-b8d2-6e06b2b1d7ed)
+![Select ComputeandStorage Compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-instances-compartment-selector.png)
 
 ---
 
@@ -183,12 +183,13 @@ For this lab:
 
 ```text
 VCN Compartment: networkcompartment
-VCN: Flipnetwork
+VCN: hub_vcn
 Subnet Compartment: networkcompartment
-Subnet: public subnet-Flipnetwork (regional)
+Subnet: public subnet-hub_vcn (regional)
 ```
 
-![VCN and Subnet Selection](https://github.com/user-attachments/assets/be21fd02-bf9a-44de-8f45-89c948b4c8da)
+![VCN and Subnet Selection](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-vcn-subnet-selection.png)
+
 
 ---
 
