@@ -1,6 +1,7 @@
-# **Key-Based Access to an OCI Instance Using PuTTY**
 
-## Overview
+# Key-Based Access to an OCI Instance Using PuTTY
+
+**Overview**
 
 PuTTY can be used to access an OCI Linux instance remotely through **SSH key-based authentication**.
 
@@ -20,7 +21,7 @@ opc
 
 ---
 
-## **Step 1: Open PuTTY**
+**Step 1: Open PuTTY**
 
 Open the **PuTTY** application.
 
@@ -36,7 +37,7 @@ Keep the default SSH port:
 
 ---
 
-## **Step 2: Get the Public IP from OCI**
+**Step 2: Get the Public IP from OCI**
 
 Open the **Instances** page in the OCI Console.
 
@@ -54,7 +55,7 @@ Public IP: 129.159.169.197
 
 ---
 
-## **Step 3: Enter the Public IP in PuTTY**
+**Step 3: Enter the Public IP in PuTTY**
 
 Enter the instance **Public IP** in the **Host Name (or IP address)** field.
 
@@ -69,7 +70,7 @@ Connection type: SSH
 
 ---
 
-## **Step 4: Open SSH Credentials**
+**Step 4: Open SSH Credentials**
 
 From the left-side PuTTY menu:
 
@@ -91,7 +92,7 @@ The **Private key file for authentication** option is available on this page.
 
 ---
 
-## **Step 5: Select the Private Key**
+**Step 5: Select the Private Key**
 
 Click **Browse** and select the required **PPK private key**.
 
@@ -101,7 +102,7 @@ Once selected, the key path appears in the **Private key file for authentication
 
 ---
 
-## **Step 6: Open the SSH Session**
+**Step 6: Open the SSH Session**
 
 After the Public IP and private key are configured, click **Open**.
 
@@ -109,7 +110,7 @@ After the Public IP and private key are configured, click **Open**.
 
 ---
 
-## **Step 7: Login to the Instance**
+**Step 7: Login to the Instance**
 
 A terminal window opens and asks for the login username.
 
@@ -125,7 +126,7 @@ After successful key authentication, the command prompt is displayed.
 
 ---
 
-## **Process Flow**
+**Process Flow**
 
 ```text
 OCI Instance
@@ -149,6 +150,6 @@ Remote Access to Instance
 
 ---
 
-## **Key Takeaway**
+**Key Takeaway**
 
 > **PuTTY uses the instance Public IP and the PPK private key to establish key-based SSH access to the OCI Linux instance.**
