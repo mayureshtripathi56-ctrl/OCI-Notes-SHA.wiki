@@ -14,12 +14,12 @@ An IPv4 address contains **32 bits**. Consider `10.0.0.0/24`:
 
 The **CIDR prefix determines the size of the network**. A smaller prefix such as `/16` covers more addresses, while a larger prefix such as `/24` covers fewer addresses.
 
-| CIDR example | Subnet mask | Total IP addresses | Typical usable host addresses* |
-|---|---|---:|---:|
-| `10.0.0.0/16` | `255.255.0.0` | 65,536 | 65,534 |
-| `10.0.0.0/24` | `255.255.255.0` | 256 | 254 |
-| `10.0.0.0/25` | `255.255.255.128` | 128 | 126 |
-| `10.0.0.0/26` | `255.255.255.192` | 64 | 62 |
+| CIDR example | Total IP addresses | Typical usable host addresses* |
+|---|---:|---:|
+| `10.0.0.0/16` | 65,536 | 65,534 |
+| `10.0.0.0/24` | 256 | 254 |
+| `10.0.0.0/25` | 128 | 126 |
+| `10.0.0.0/26` | 64 | 62 |
 
 *The usable-host count shown here is for conventional IPv4 subnets. It excludes the network and broadcast addresses. Cloud providers may reserve additional addresses.*
 
