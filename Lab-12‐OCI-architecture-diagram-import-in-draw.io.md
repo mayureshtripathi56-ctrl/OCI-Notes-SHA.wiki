@@ -109,3 +109,6 @@ Drag the required icons onto the drawing canvas, arrange them, and connect them 
 </p>
 
 
+**Note:** draw.io also provides **File → Open Library from → Device** specifically for custom shape-library files (commonly `.xml`). If the **Import from** option does not load the OCI icons as a sidebar library in a different draw.io version, try **Open Library from → Device** and select the compatible library file. Avoid selecting the separate **OCI Architecture Diagram Toolkit** sample-diagram file when the goal is to load the **OCI Library**.
+
+
