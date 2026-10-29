@@ -40,7 +40,7 @@ In this lab, we use two types of OCI block storage: **Boot Volume** and **Block 
 - **Data continuity:** If the server fails or needs to be replaced, the Block Volume can be detached and reattached to another compatible server. Its data remains on the volume, provided the volume itself is intact. A new server can access the existing data after the volume is connected and mounted.
 - **Flexible sizing:** Choose the required volume capacity at creation. Capacity can be **increased later**, but an existing Block Volume **cannot simply be reduced in size**. Assess present and future storage needs carefully.
 - **Separate application storage:** Different applications or teams can be assigned separate Block Volumes to simplify storage allocation and management.
-- **Multiple volumes:** More than one Block Volume can be attached to a server. The notes refer to a **maximum of 32 volumes**, although the applicable limit depends on the instance shape and attachment configuration.
+- **Multiple volumes:** More than one Block Volume can be attached to a server. The maximum cited here is **32 volumes**, although the applicable limit depends on the instance shape and attachment configuration.
 
 > **Note:** A separate Block Volume helps protect data from certain instance failures, but it is **not a substitute for backups**.
 
@@ -55,9 +55,9 @@ In this lab, we use two types of OCI block storage: **Boot Volume** and **Block 
 | Stage | Meaning |
 |---|---|
 | **Create a partition** | Allocate space inside the Block Volume. This lab uses nearly the entire 50 GB disk as a single partition, rather than dividing it into several partitions. |
-| **Create a Physical Volume (PV)** | Prepare the disk partition as an LVM-managed storage unit. |
-| **Create a Volume Group (VG)** | Create a storage pool from one or more Physical Volumes. Combining storage in a VG simplifies management, especially where several volumes support one application. |
-| **Create a Logical Volume (LV)** | Allocate a usable portion of the VG. Logical Volumes can be resized through LVM when necessary. |
+| **Create a Physical Volume (PV)** | Create a storage unit on the prepared disk partition. It provides disk space that LVM can manage for storing application data after a file system is set up. |
+| **Create a Volume Group (VG)** | Combine one or more Physical Volumes into a single pool of storage space. This makes it easier to manage storage for an application instead of handling several separate disks. |
+| **Create a Logical Volume (LV)** | Create a logical partition or allocated storage area from the Volume Group. A file system is created on it for storing data, and it can be resized or moved as needed. |
 | **Format the Logical Volume** | Create a file system on the LV so Linux can organize files and folders. This lab uses **ext4**. |
 | **Mount the Logical Volume** | Attach the file system to a directory under the Linux root directory `/`, making the storage available at a defined path such as `/u01`. |
 
@@ -253,10 +253,10 @@ The details page can also show the **volume OCID**, creation date, backup schedu
 
 **Step 2 — Choose iSCSI attachment.** Under **Attachment type**, OCI provides two options:
 
-- **iSCSI:** As explained in the lab notes, it is compatible with **all operating systems except Windows**. It uses the iSCSI protocol to connect the Block Volume to a server. The connection is established in Linux by executing the **iSCSI commands provided by OCI**.
-- **Paravirtualized:** As explained in the lab notes, it **supports Oracle Linux only**. This restricts its flexibility when the Block Volume needs to be attached to another server using a different operating system.
+- **iSCSI:** It is compatible with **all operating systems except Windows**. It uses the iSCSI protocol to connect the Block Volume to a server. The connection is established in Linux by executing the **iSCSI commands provided by OCI**.
+- **Paravirtualized:** It **supports Oracle Linux only**. This restricts its flexibility when the Block Volume needs to be attached to another server using a different operating system.
 
-**Select iSCSI for this lab.** It is preferred in the recorded procedure because it provides flexibility when detaching the Block Volume from one server and reattaching it to another server running a different supported operating system. The iSCSI connection will be completed through the Linux terminal in the following steps.
+**Select iSCSI for this lab.** It is preferred in this procedure because it provides flexibility when detaching the Block Volume from one server and reattaching it to another server running a different supported operating system. The iSCSI connection will be completed through the Linux terminal in the following steps.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-18-select-iscsi-attachment-type.png" alt="Figure 18: Select iSCSI attachment type" width="850">
@@ -482,9 +482,9 @@ We choose one partition for this lab to use the available volume capacity withou
 pvcreate /dev/sdb1
 ```
 
-This initializes the new partition for Linux **Logical Volume Manager (LVM)**. Successful output confirms that the Physical Volume was created.
+A **Physical Volume** is a storage unit prepared on a disk or disk partition. It provides space that LVM can manage for storing application data after the file system is configured. This command initializes `/dev/sdb1` as the Physical Volume; successful output confirms its creation.
 
-**Note from the screenshot:** `pvcreate/dev/sdb1` fails because there is no space between the command and device path. Use **`pvcreate /dev/sdb1`**.
+**Command correction:** `pvcreate/dev/sdb1` fails because there is no space between the command and device path. Use **`pvcreate /dev/sdb1`**.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-35-pvcreate-physical-volume-successfully-created.png" alt="Figure 35: pvcreate — Physical Volume successfully created" width="850">
@@ -512,7 +512,7 @@ The screenshot identifies **PV Name `/dev/sdb1`** and **PV Size `<50.00 GiB`**. 
 vgcreate vg_u01 /dev/sdb1
 ```
 
-A **Volume Group** is a pool of storage space created from one or more Physical Volumes. This lab creates **`vg_u01`** using one Physical Volume (`/dev/sdb1`). Multiple PVs can be combined into a VG in other storage configurations.
+A **Volume Group** is a combined pool of storage made from one or more Physical Volumes. When several Block Volumes are attached, their Physical Volumes can be managed together in a group rather than maintaining separate storage spaces for the same application. In this lab, **`vg_u01`** contains one Physical Volume: `/dev/sdb1`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-37-vgcreate-create-vg-u01.png" alt="Figure 37: vgcreate — Create vg_u01" width="850">
@@ -556,7 +556,7 @@ The screenshot shows:
 lvcreate -l 12799 -n lv_u01 vg_u01
 ```
 
-The command creates the **Logical Volume `lv_u01`** inside **Volume Group `vg_u01`**, allocating the **12,799 available extents** shown by `vgdisplay`.
+A **Logical Volume** is a logical partition or storage area created from a Volume Group. It can be resized or moved according to storage requirements. Here, the command creates **`lv_u01`** inside **`vg_u01`** and allocates the **12,799 available extents** displayed by `vgdisplay`. A file system will be created on this Logical Volume to store the application files and data.
 
 - **`-l 12799`** — number of extents to allocate.
 - **`-n lv_u01`** — name of the new Logical Volume.
@@ -615,7 +615,7 @@ This creates the **ext4 file system** on the Logical Volume. Linux can now organ
 > **Important:** **Formatting is done only for a new, empty Logical Volume in this exercise.** Running `mkfs.ext4` again on a volume containing data may destroy that data. When reattaching an existing volume to a replacement server, use its existing file system rather than formatting it again.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-43-mkfs-ext4-create-the-ext4-file-system.png" alt="Figure 43: mkfs.ext4 — Create the ext4 file system" width="850">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-43-mkfs-ext4-create-the-ext4-file-system-corrected.png" alt="Figure 43: mkfs.ext4 — Create the ext4 file system" width="850">
 </p>
 
 <p align="center"><em>Figure 43 — mkfs.ext4 — Create the ext4 file system</em></p>
@@ -643,7 +643,7 @@ mount -t ext4 /dev/mapper/vg_u01-lv_u01 /u01
 This attaches the ext4 file system on `lv_u01` to the directory `/u01`. Files written to **`/u01`** are now stored on the Block Volume.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-45-mount-attach-the-lv-to-u01.png" alt="Figure 45: mount — Attach the LV to /u01" width="850">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-45-mount-attach-the-lv-to-u01-corrected.png" alt="Figure 45: mount — Attach the LV to /u01" width="850">
 </p>
 
 <p align="center"><em>Figure 45 — mount — Attach the LV to /u01</em></p>
@@ -712,7 +712,7 @@ mount -a
 This applies eligible mounts configured in `/etc/fstab`. The command often produces no output when it succeeds. Use the next verification step to confirm that the volume is mounted correctly.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-49-mount-a-apply-the-saved-mount-configuration.png" alt="Figure 49: mount -a — Apply the saved mount configuration" width="850">
+  <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-49-mount-a-apply-the-saved-mount-configuration-corrected.png" alt="Figure 49: mount -a — Apply the saved mount configuration" width="850">
 </p>
 
 <p align="center"><em>Figure 49 — mount -a — Apply the saved mount configuration</em></p>
@@ -743,7 +743,7 @@ df -h
 
 Confirm that **`/u01`** is still present. This verifies the persistent mount configuration.
 
-> **Practical note from the lab:** Keep the terminal session open while carrying out and checking the configuration, so you can correct errors if necessary. A real reboot disconnects SSH; reconnect after the instance comes back online.
+> **Practical note:** Keep the terminal session open while carrying out and checking the configuration, so you can correct errors if necessary. A real reboot disconnects SSH; reconnect after the instance comes back online.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-bv-51-oci-compute-instance-reboot-to-confirm-the-persistent-mount.png" alt="Figure 51: OCI Compute instance — Reboot to confirm the persistent mount" width="850">
@@ -755,7 +755,7 @@ Confirm that **`/u01`** is still present. This verifies the persistent mount con
 
 ## Linux Command Reference
 
-The commands below follow this lab and briefly explain their purpose. **The additional requested commands, `sudo su - root` and `lsblk`, are included.**
+The commands below follow this lab and briefly explain their purpose. The list includes `sudo su - root` and `lsblk`.
 
 | Command | Purpose |
 |---|---|
@@ -780,11 +780,11 @@ The commands below follow this lab and briefly explain their purpose. **The addi
 | `vi /etc/fstab` | Edit the file-system table to configure persistent mounting. |
 | `mount -a` | Mount file systems configured in `/etc/fstab` that are eligible for mounting. |
 | `ls -lrt` | List directory contents in long format, sorted by modification time (shown in an additional terminal screenshot). |
-| `sudo iscsiadm -m node -o new ...` | Add/register the iSCSI target details on the Linux server. |
-| `sudo iscsiadm -m node -o update ...` | Configure automatic startup for the registered iSCSI target. |
-| `sudo iscsiadm -m node ... -l` | Log in to the iSCSI target and connect the volume. |
-| `sudo iscsiadm -m node ... -u` | Log out of the iSCSI target when disconnecting. |
-| `sudo iscsiadm -m node -o delete ...` | Remove the iSCSI target record when intentionally disconnecting the volume. |
+| `sudo iscsiadm -m node -o new...` | Add/register the iSCSI target details on the Linux server. |
+| `sudo iscsiadm -m node -o update...` | Configure automatic startup for the registered iSCSI target. |
+| `sudo iscsiadm -m node... -l` | Log in to the iSCSI target and connect the volume. |
+| `sudo iscsiadm -m node... -u` | Log out of the iSCSI target when disconnecting. |
+| `sudo iscsiadm -m node -o delete...` | Remove the iSCSI target record when intentionally disconnecting the volume. |
 
 **iSCSI Disconnect commands (reference only)**
 
