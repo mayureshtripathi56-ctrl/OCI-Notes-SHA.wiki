@@ -2,8 +2,6 @@
 
 This lab demonstrates increasing an **attached block volume from 50 GB to 60 GB** in Oracle Cloud Infrastructure (OCI), followed by expanding the disk partition, LVM physical volume, logical volume and filesystem inside Linux.
 
-**Screenshot order:** Screenshots 01–28 follow the original sequence. The original **Resizing 31** (`resize2fs`) is presented as screenshot **29**, followed by the original **Resizing 30** (final `df -h`) as screenshot **30**. The original Resizing 29 was a duplicate `resize2fs` screenshot and is omitted. This corrects the ordering without changing the operations.
-
 **Two stages:** **A. OCI Console** (increase the provisioned volume capacity) and **B. Linux through PuTTY** (make that capacity usable on `/u01`).
 
 | Item | Value |
@@ -18,7 +16,7 @@ This lab demonstrates increasing an **attached block volume from 50 GB to 60 GB*
 | Logical volume path | `/dev/mapper/vg_u01-lv_u01` |
 | Mount point | `/u01` |
 
-**Before starting:** Back up important data, verify the correct instance and attached volume, and check the disk-to-mount mapping. Use a change window and ensure there is no concurrent storage maintenance. **The disk names and LVM paths in this tutorial are examples specific to this instance; do not run resizing commands against another disk without verifying its identity.** The instance and block volume shown are in the `ComputeandStorage` compartment and in the same availability domain. This example is an **online expansion**, not a detached-volume procedure.
+**Before starting:** Back up important data, verify the correct instance and attached volume, and check the disk-to-mount mapping.**The disk names and LVM paths in this tutorial are examples specific to this instance; do not run resizing commands against another disk without verifying its identity.** The instance and block volume shown are in the `ComputeandStorage` compartment and in the same availability domain. This example is an **online expansion**, not a detached-volume procedure.
 
 **Storage sequence:** `OCI volume → /dev/sdb → /dev/sdb1 → PV → VG → LV → filesystem → /u01`.
 
