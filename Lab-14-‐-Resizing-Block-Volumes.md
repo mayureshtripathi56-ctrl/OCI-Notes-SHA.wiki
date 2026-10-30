@@ -497,12 +497,3 @@ sudo xfs_growfs /u01
 | Logical Volume (LV) | Virtual block device allocated from a VG | `lvextend`; `lvdisplay` |
 | Filesystem | File and directory structure formatted on the LV | `resize2fs` for ext, `xfs_growfs` for XFS; `df -h` |
 
-**Troubleshooting reminders:**
-
-- If the OCI volume is larger but `lsblk` still shows the old disk size, repeat the device-identification and rescan checks; confirm the correct attachment and that OCI provisioning has completed.
-- If the disk is larger but the partition is not, check `parted` and run `growpart` against the correct partition number.
-- If the PV/VG capacity is larger but the LV is not, check `vgdisplay` for free extents and verify the LV path before `lvextend`.
-- If `lsblk` shows a 60G LV but `df -h` still shows 49G, check the filesystem type and perform the appropriate filesystem growth operation.
-- If `growpart` returns `NOCHANGE` after a successful expansion, review the partition size before attempting further changes.
-- Do not confuse `50 GB` / `60 GB` values in the OCI Console with `GiB`-based numbers or the filesystem's usable size. Small differences are expected.
-
