@@ -16,7 +16,7 @@ OCI Cost Analysis helps monitor and understand cloud spending using charts and c
 
 Sign in to the OCI Console and click the **Navigation menu (☰)** at the top-left corner.
 
-![Navigation menu highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-01-navigation-verified.png)
+![Navigation menu highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-01-navigation-targeted.png)
 
 *Navigation menu (☰).*
 
@@ -24,7 +24,7 @@ Sign in to the OCI Console and click the **Navigation menu (☰)** at the top-le
 
 Scroll through the navigation menu and select **Billing & Cost Management**.
 
-![Billing & Cost Management highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-02-billing-verified.png)
+![Billing & Cost Management highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-02-billing-targeted.png)
 
 *Billing & Cost Management highlighted.*
 
@@ -32,7 +32,7 @@ Scroll through the navigation menu and select **Billing & Cost Management**.
 
 Under **Cost Management**, select **Cost Analysis**.
 
-![Cost Analysis link highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-03-cost-analysis-verified.png)
+![Cost Analysis link highlighted](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-03-cost-analysis-targeted.png)
 
 *Cost Analysis link shown in the menu.*
 
@@ -40,7 +40,7 @@ Under **Cost Management**, select **Cost Analysis**.
 
 The page contains a **Reports** dropdown, date range, **Granularity**, **Show**, **Filters**, and **Grouping dimensions**. The results appear as a chart with a details table below it.
 
-![Cost Analysis page and its main controls](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-04-overview-verified.png)
+![Cost Analysis page and its main controls](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-04-overview-targeted.png)
 
 *Cost Analysis page and its main controls.*
 
@@ -48,7 +48,7 @@ The page contains a **Reports** dropdown, date range, **Granularity**, **Show**,
 
 Click the **Reports** dropdown. The visible system reports include **Costs by Service**, **Costs by Service and Description**, **Costs by Service and SKU (Part Number)**, **Costs by Service and Tag**, **Compute Costs by Compartment**, and **Monthly Costs**. For the first example, select **Costs by Service**.
 
-![Available OCI cost reports](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-05-reports-verified.png)
+![Available OCI cost reports](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-05-reports-targeted.png)
 
 *Available OCI cost reports.*
 
@@ -56,7 +56,7 @@ Click the **Reports** dropdown. The visible system reports include **Costs by Se
 
 Choose the **Start date (UTC)** and **End date (UTC)**. Set **Granularity** to **Daily** to view day-wise costs, and **Show** to **Cost** to see expenses. **Add filter** narrows the result. **Grouping dimensions** changes how the report is organised. Click **Apply** after making a selection.
 
-![Start date, end date, granularity, show and grouping controls](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-06-query-controls-verified.png)
+![Start date, end date, granularity, show and grouping controls](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-06-query-controls-targeted.png)
 
 *Start date, end date, granularity, show and grouping controls.*
 
@@ -68,7 +68,7 @@ Choose the **Start date (UTC)** and **End date (UTC)**. Set **Granularity** to *
 
 Open **Grouping dimensions**, choose **Service**, then click **Apply**. This categorises spending by OCI service instead of displaying all services together.
 
-![Service selected in Grouping dimensions](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-07-select-service-verified.png)
+![Service selected in Grouping dimensions](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-07-select-service-targeted.png)
 
 *Service selected in Grouping dimensions.*
 
@@ -76,7 +76,7 @@ Open **Grouping dimensions**, choose **Service**, then click **Apply**. This cat
 
 In the example for **November 1–5, 2026**, the chart shows a charge on **November 3, 2026**. The service legend contains **Compute**, **Block Storage**, **Telemetry**, and **Virtual Cloud Network**.
 
-![Service-level daily cost chart](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-08-service-chart-verified.png)
+![Service-level daily cost chart](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-08-service-chart-targeted.png)
 
 *Service-level daily cost chart.*
 
@@ -94,7 +94,7 @@ Scroll to the details table. It shows the service-wise values for the selected p
 
 For this example, **Compute** accounts for the displayed **SGD 0.07** cost.
 
-![November service-wise cost table](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-09-service-table-verified.png)
+![November service-wise cost table](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-09-service-table-targeted.png)
 
 *November service-wise cost table.*
 
@@ -102,7 +102,7 @@ For this example, **Compute** accounts for the displayed **SGD 0.07** cost.
 
 To review the previous month, set **Start date: October 1, 2026**, **End date: October 31, 2026**, **Granularity: Daily**, and **Show: Cost**, then select **Apply**.
 
-![October date range and reporting options](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-10-oct-settings-verified.png)
+![October date range and reporting options](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-10-oct-settings-targeted.png)
 
 *October date range and reporting options.*
 
@@ -110,7 +110,7 @@ To review the previous month, set **Start date: October 1, 2026**, **End date: O
 
 The October report shows charges on different dates with cost categories in its legend. **Cost to Date** for **October 1–31, 2026** is **SGD 2.75**. The visible coloured segments provide a more detailed service/product breakdown for the selected report settings.
 
-![October 2026 cost chart showing SGD 2.75](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-11-oct-chart-verified.png)
+![October 2026 cost chart showing SGD 2.75](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-11-oct-chart-targeted.png)
 
 *October 2026 cost chart showing SGD 2.75.*
 
@@ -118,7 +118,7 @@ The October report shows charges on different dates with cost categories in its 
 
 The daily breakdown includes **SGD 1.49 on October 22**, **SGD 0.26 on October 23**, and **SGD 0.91 on October 30**. The report total is **SGD 2.75**. Individual displayed figures are rounded; therefore adding only the visible rounded rows may not exactly match the report total.
 
-![October 2026 daily cost details and report total](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-12-oct-table-verified.png)
+![October 2026 daily cost details and report total](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-12-oct-table-targeted.png)
 
 *October 2026 daily cost details and report total.*
 
@@ -130,7 +130,7 @@ The daily breakdown includes **SGD 1.49 on October 22**, **SGD 0.26 on October 2
 
 Open **Grouping dimensions** and choose **Compartment**. This makes it possible to compare spending linked to resources in different compartments.
 
-![Compartment selected in Grouping dimensions](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-13-select-compartment-verified.png)
+![Compartment selected in Grouping dimensions](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-13-select-compartment-targeted.png)
 
 *Compartment selected in Grouping dimensions.*
 
@@ -143,7 +143,7 @@ After selecting **Compartment**, use the additional choices visible on the page:
 
 Select **Apply** to update the report.
 
-![Compartment grouping settings, Display as and Compartment Level](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-14-compartment-options-verified.png)
+![Compartment grouping settings, Display as and Compartment Level](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-14-compartment-options-targeted.png)
 
 *Compartment grouping settings, Display as and Compartment Level.*
 
@@ -151,7 +151,7 @@ Select **Apply** to update the report.
 
 The resulting chart displays **ComputeandStorage** and **networkcompartment** in the legend. In this example, the visible **SGD 0.07** charge on **November 3, 2026** is associated with **ComputeandStorage**; **networkcompartment** has no visible positive bar. This helps identify which compartment is contributing to the cost.
 
-![November cost grouped by compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-15-compartment-chart-verified.png)
+![November cost grouped by compartment](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-15-compartment-chart-targeted.png)
 
 *November cost grouped by compartment.*
 
@@ -163,7 +163,7 @@ The resulting chart displays **ComputeandStorage** and **networkcompartment** in
 
 Open **Grouping dimensions** and locate **Tag** in the dropdown, as highlighted in the screenshot. The screenshot shows the menu open before Tag is selected. Choose **Tag**, then click **Apply**. Cost Analysis groups the result using available tag combinations. Tags are useful for identifying expenses associated with an application or project across multiple compartments.
 
-![Tag option in Grouping dimensions](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-18-select-tag-verified.png)
+![Tag option in Grouping dimensions](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-18-select-tag-targeted.png)
 
 *Tag option outlined in the grouping menu (before selection).*
 
@@ -171,7 +171,7 @@ Open **Grouping dimensions** and locate **Tag** in the dropdown, as highlighted 
 
 The screenshot shows the tag **amazontag / environment / test** and a separate **Others** category. In this example, the **SGD 0.07** November 3 charge is displayed under **Others**, not under the named tag. A visible tag in the legend does not mean that it incurred the charge.
 
-![Tag-level cost chart showing tagged and Other costs](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-16-tag-chart-verified.png)
+![Tag-level cost chart showing tagged and Other costs](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-16-tag-chart-targeted.png)
 
 *Tag-level cost chart showing tagged and Other costs.*
 
@@ -187,7 +187,7 @@ The details table confirms the exact breakdown shown in the screenshot:
 
 This is why selecting the correct tag, or adding a **Tag** filter where available, is important when calculating application costs.
 
-![Tag-level details with SGD 0.07 shown under Others](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-17-tag-table-verified.png)
+![Tag-level details with SGD 0.07 shown under Others](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-17-tag-table-targeted.png)
 
 *Tag-level details with SGD 0.07 shown under Others.*
 
@@ -197,7 +197,7 @@ Suppose **Myntra** runs resources in four compartments: **ComputeandStorage**, *
 
 **Note:** The Myntra illustration explains the concept; the actual OCI tag screenshot above uses `amazontag / environment / test`. These are separate examples.
 
-![Illustrative example of service, compartment and tag cost reporting](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-19-illustrative-example-verified.png)
+![Illustrative example of service, compartment and tag cost reporting](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/oci-cost-19-illustrative-example-targeted.png)
 
 *Illustrative example of service, compartment and tag cost reporting.*
 
