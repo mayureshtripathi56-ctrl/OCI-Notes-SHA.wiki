@@ -312,6 +312,20 @@ It helps check network connectivity and identify network-related problems.
 
 ICMP uses message types and codes instead of TCP or UDP port numbers.
 
+**4. All Protocols**
+
+The **All Protocols** option allows traffic using any supported IP protocol when it matches the other conditions of the Security List rule.
+
+**Example:**
+
+An Egress Rule with:
+- Destination CIDR: `10.0.2.0/24`
+- IP Protocol: All Protocols
+
+This permits outgoing IP traffic of all protocol types to the specified subnet.
+
+**Important:** Allowing all protocols provides broader access and should only be used when necessary.
+
 **Summary**
 
 | Protocol | Main Purpose | Examples |
@@ -319,6 +333,7 @@ ICMP uses message types and codes instead of TCP or UDP port numbers.
 | TCP | Reliable data transmission | SSH, HTTP, HTTPS, RDP |
 | UDP | Low-delay data transmission | DNS, DHCP, Video Calls |
 | ICMP | Network diagnostics and error reporting | Ping, Destination Unreachable |
+| All Protocols | Allows all IP protocol types | Broad network communication |
 
 **Stateful and Stateless Rules**
 
