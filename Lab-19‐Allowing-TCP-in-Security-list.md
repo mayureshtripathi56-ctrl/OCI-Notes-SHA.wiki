@@ -81,6 +81,31 @@ Step-6- Here we find that we are able to successful login
 
 <img width="1318" height="774" alt="own IP 23" src="https://github.com/user-attachments/assets/c5b1a210-238f-4d96-b725-c748a64b4d2c" />
 
+c) Test a port with Telnet ( And compare it wih Ping )
+
+1st Scenario - Ping from bastion server to amazon server where Source CIDR is set to my public IP on port 22 in TCP protocol and  ICMP(Allowed all) settings.
+
+Step 1- Review the ingress rules
+
+<img width="2554" height="674" alt="telnet 1" src="https://github.com/user-attachments/assets/8c1dc735-36ba-40ab-8638-feb04051d035" />
+
+Step-2 Login to bastion server, Get root access by using "SUDO SU - Root", Now use the ping to connect to amazon server
+
+<img width="1316" height="555" alt="telnet 2" src="https://github.com/user-attachments/assets/827e0006-327f-45ec-a5a2-35d8ac041f91" />
+<img width="2605" height="778" alt="telnet 3" src="https://github.com/user-attachments/assets/02462053-a1d0-45af-b251-5fc67dedb985" />
+
+As a result we find that ping is connected.
+
+Step 3- Now connect to amazon server by using Telnet command
+
+<img width="2605" height="778" alt="telnet 3" src="https://github.com/user-attachments/assets/bb4d3ad5-fdc1-488f-87bd-23def8d3a595" />
+
+As a result telnet command fails as it need to be installed in Linux.
+
+Step 4- Install Telnet by using the command mentioned below:-
+
+yum install telnet 
+
 
 
  
