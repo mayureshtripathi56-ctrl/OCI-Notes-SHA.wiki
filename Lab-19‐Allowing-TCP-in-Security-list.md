@@ -223,7 +223,7 @@ telnet 10.0.0.57 22
 
 **Observed result:** The final screenshot still shows **`Connected to 10.0.0.57.`** after the documented removal step. 
 
-**Interpretation:** A stateful public-subnet egress rule permits the bastion to initiate outbound traffic and allows returning packets for tracked connections; it does **not**, by itself, authorize a new inbound TCP/22 connection at the destination. The successful connection after removal should be treated as an observation, not as proof that the public-subnet egress rule bypasses the removed destination ingress rule.
+**Interpretation:** A stateful public-subnet egress rule permits the bastion to initiate outbound traffic and allows returning packets for tracked connections; it does **not**, by itself, authorize a new inbound TCP/22 connection at the destination. 
 
 
 
