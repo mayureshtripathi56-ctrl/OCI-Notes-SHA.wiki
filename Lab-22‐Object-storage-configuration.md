@@ -4,6 +4,33 @@ Oracle Cloud Infrastructure (OCI) Object Storage is a cloud service used to stor
 
 ## 1. Understanding Object Storage
 
+**Structured and unstructured data**
+
+Data stored in the cloud can be described as **structured** or **unstructured**, depending on how its contents are organized.
+
+| Data type | Meaning | Examples |
+| --- | --- | --- |
+| **Structured data** | Data arranged in a defined format, commonly with fields, rows, and columns. This makes it easier to search, filter, and process individual values. | Customer records in a database table, transaction details, a CSV file. |
+| **Unstructured data** | Data that does not follow a fixed table of predefined fields and columns. It is generally stored and handled as a complete file. | Images (`.jpg`, `.png`), PDF documents, videos, and ZIP archives. |
+
+**Simple illustration**
+
+```text
+                           DATA
+                             |
+                  +----------+----------+
+                  |                     |
+            STRUCTURED              UNSTRUCTURED
+            (defined fields)        (no fixed table)
+                  |                     |
+            Database table          Images, PDF, ZIP
+            ID | Name | Cost        Photo.jpg
+            01 | Asha | 1000        Report.pdf
+            02 | Ravi | 1500        Backup.zip
+```
+
+**How this relates to OCI:** Block Volume provides **block-level storage**, which an operating system can organize into files and folders. Object Storage stores data as **objects inside buckets** and is commonly used for images, documents, archives, and backups. **These are storage methods, not strict data-type categories:** a Block Volume can contain unstructured files, and Object Storage can also hold structured data saved as CSV or other files. Merely placing a file inside a folder does not make its contents structured.
+
 **Block Volume and Object Storage are different methods of storing and accessing data.** A block volume is attached to a compute instance and can be formatted with a file system to store files and folders. Object Storage keeps uploaded data as individually named objects in buckets, which applications and users access through OCI interfaces and APIs. Both can hold different file formats; the important distinction is the **storage and access method**, not whether the contents must be structured or unstructured.
 
 | Block Volume | Object Storage |
@@ -15,7 +42,7 @@ Oracle Cloud Infrastructure (OCI) Object Storage is a cloud service used to stor
 
 ![Illustration: OCI Object Storage organization](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/diagram-object-storage-concepts.png)
 
-### Cost comparison shown in the OCI Cost Estimator
+**Cost comparison shown in the OCI Cost Estimator**
 
 The supplied screenshots compare **200 GB** of storage using the estimator settings illustrated below. The estimates are examples in **Indian rupees (INR)**, not fixed rates for every account or region.
 
@@ -48,7 +75,7 @@ The Block Volume example uses the **Balanced** performance level. The Object Sto
 
 ![Archive 200 GB monthly estimate](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage5.png)
 
-### Object Storage tiers
+**Object Storage tiers**
 
 OCI provides three main storage tiers for objects:
 
@@ -66,25 +93,25 @@ OCI provides three main storage tiers for objects:
 
 A **bucket** is a logical container inside Object Storage where objects are uploaded and maintained. In this lab, the bucket is created in the `ComputeandStorage` compartment and is named **`sample-bucket`**.
 
-### Step 1 — Open the OCI navigation menu
+**Step 1 — Open the OCI navigation menu**
 
 Sign in to the OCI Console, check the desired region, and select the navigation menu (the three horizontal lines at the top-left corner).
 
 ![Open the OCI navigation menu](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage6.png)
 
-### Step 2 — Navigate to Object Storage
+**Step 2 — Navigate to Object Storage**
 
 In the navigation menu, choose **Storage**, and under **Object Storage & Archive Storage**, select **Buckets**.
 
 ![Navigation menu: Storage to Buckets](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage7.png)
 
-### Step 3 — Select the compartment and start creating a bucket
+**Step 3 — Select the compartment and start creating a bucket**
 
 On the **Buckets** page, confirm that the applied compartment filter is **`ComputeandStorage`**. Click **Create bucket**. The compartment is the OCI resource grouping in which this bucket is created.
 
 ![Compartment filter and Create bucket button](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage8.png)
 
-### Step 4 — Enter the bucket's basic settings
+**Step 4 — Enter the bucket's basic settings**
 
 The **Create bucket** form appears. Enter the required values:
 
@@ -109,7 +136,7 @@ A tenancy receives a system-generated **Object Storage namespace** (for example,
 
 ![Bucket creation configuration options](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage10.png)
 
-### Step 5 — Review the optional bucket settings
+**Step 5 — Review the optional bucket settings**
 
 **A. Enable auto-tiering**
 
@@ -156,7 +183,7 @@ Tags help identify, organize, and track resources for administration and cost an
 
 ![Example of a defined tag on the bucket form](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/create-bucket-9.png)
 
-### Step 6 — Create the bucket
+**Step 6 — Create the bucket**
 
 After verifying the values, click **Create bucket**. The final configuration screenshot for this lab shows `sample-bucket`, **Namespace** scope, **Standard** tier, and both **Auto-tiering** and **Object versioning** enabled. Other settings can be enabled or left at their defaults as appropriate.
 
@@ -164,7 +191,7 @@ After verifying the values, click **Create bucket**. The final configuration scr
 
 ![Final sample-bucket creation settings](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/create-bucket-8.png)
 
-### Step 7 — Verify the newly created bucket
+**Step 7 — Verify the newly created bucket**
 
 After creation, the **Buckets** page displays `sample-bucket` with the **Standard** default storage tier and **Private** visibility. Open the bucket name to view its details.
 
@@ -186,19 +213,19 @@ The feature section confirms that **Object versioning** is enabled in this lab.
 
 In OCI Object Storage, the uploaded files are referred to as **objects**. Files of many formats can be uploaded, subject to the service's limits and the user's permissions.
 
-### Step 1 — Open the Objects tab
+**Step 1 — Open the Objects tab**
 
 Inside `sample-bucket`, click **Objects**.
 
 ![Navigate to the Objects tab](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage15.png)
 
-### Step 2 — Select Upload objects
+**Step 2 — Select Upload objects**
 
 The Objects page initially shows **No items to display** because the bucket is empty. Click **Upload objects**.
 
 ![Upload objects in the empty bucket](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage16.png)
 
-### Step 3 — Select a file and the storage tier
+**Step 3 — Select a file and the storage tier**
 
 In the upload form, select **Standard** as the storage tier for this demonstration. The **Object name prefix** can be left blank, and **Additional checksum** remains **None**. Under **Choose Files from your Computer**, select the file to upload. The lab uses:
 
@@ -208,19 +235,19 @@ This is a PNG image, but the same upload method applies to other supported files
 
 ![Select upload settings and file](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage17.png)
 
-### Step 4 — Click Next
+**Step 4 — Click Next**
 
 After the selected file appears in the upload list, click **Next**.
 
 ![Proceed to upload review](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage18.png)
 
-### Step 5 — Review and upload
+**Step 5 — Review and upload**
 
 Verify the file name and size in **Review and upload files**, then click **Upload objects**.
 
 ![Confirm the file upload](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage19.png)
 
-### Step 6 — Confirm completion and close
+**Step 6 — Confirm completion and close**
 
 Wait until the transfer status reaches **100%** and shows **Done**. Click **Close**.
 
@@ -238,19 +265,19 @@ A **pre-authenticated request (PAR)** provides a time-limited URL through which 
 
 ![Diagram: sharing an object through a PAR](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/diagram-preauthenticated-request.png)
 
-### Step 1 — Navigate to Management
+**Step 1 — Navigate to Management**
 
 Inside `sample-bucket`, select the **Management** tab.
 
 ![Open Management in the bucket](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage22.png)
 
-### Step 2 — Create a pre-authenticated request
+**Step 2 — Create a pre-authenticated request**
 
 Under **Pre-authenticated requests**, click **Create pre-authenticated request**.
 
 ![Create a pre-authenticated request](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage23.png)
 
-### Step 3 — Configure the request
+**Step 3 — Configure the request**
 
 Complete the fields for an **object-level read-only** link:
 
@@ -277,7 +304,7 @@ The target options are **Bucket**, **Object**, and **Objects with prefix**. For 
 
 ![Create the object-specific PAR](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage28.png)
 
-### Step 4 — Copy the newly generated URL
+**Step 4 — Copy the newly generated URL**
 
 After creation, OCI displays **Pre-authenticated request details**. Select **Copy** to save the URL securely. The Console warning states that the URL **will not be shown again** in this dialog, so copy it at the time of creation. OCI may also recommend a dedicated endpoint; the lab's displayed endpoint illustrates the same PAR concept.
 
@@ -285,7 +312,7 @@ After creation, OCI displays **Pre-authenticated request details**. Select **Cop
 
 ![PAR URL and Close button](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage30.png)
 
-### Step 5 — Test the link in a browser
+**Step 5 — Test the link in a browser**
 
 Paste the copied URL into a browser to test the specified **read** access. For a PNG object, the browser can display the image if the URL, access type, and expiry are valid. The screenshot shows the uploaded diagram opening through the link without requiring the recipient to sign in to OCI.
 
@@ -297,7 +324,7 @@ Paste the copied URL into a browser to test the specified **read** access. For a
 
 ![The PNG file viewed through the PAR URL](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage29.png)
 
-### Step 6 — Check the request status
+**Step 6 — Check the request status**
 
 Return to **Management → Pre-authenticated requests**. The created request should appear with its **Active** status, **Object** target, **Permit object reads** access type, and expiry date and time. The screenshot confirms the request was created; it does not mean the URL will remain valid beyond its configured expiry.
 
@@ -309,7 +336,7 @@ Three relevant bucket-management features are **Lifecycle policies**, **Retentio
 
 ![Diagram: lifecycle, retention, and replication](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/diagram-object-storage-policies.png)
 
-### 5.1 Lifecycle policy rules
+**5.1 Lifecycle policy rules**
 
 A lifecycle policy automates how objects are managed after a defined period. For example, OCI can move eligible objects to **Archive** or **Infrequent Access**, delete objects or previous versions, or remove incomplete multipart uploads. This can help control storage costs. An organization's retention needs should determine when data can be archived or deleted.
 
@@ -346,7 +373,7 @@ The configured **Number of days** is the trigger interval for the chosen rule, b
 
 **Note:** The screenshots demonstrate the create-rule form and button. They do not include a later rule-list confirmation, so successful policy activation is not established by these two images alone. OCI must be authorized through IAM service policies for lifecycle actions to run.
 
-### 5.2 Retention rules
+**5.2 Retention rules**
 
 A **retention rule** prevents protected objects or their metadata from being modified, overwritten, or deleted during the applicable retention period. It is useful when records must be preserved for an agreed duration or indefinitely.
 
@@ -389,7 +416,7 @@ OCI does not allow an active retention rule on a bucket with **versioning enable
 
 ![Created retention rule shown as Unlocked](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage41.png)
 
-### 5.3 Replication policy
+**5.3 Replication policy**
 
 A **replication policy** automatically copies objects added to a **source bucket** to a configured **destination bucket**. It can be used to maintain a secondary copy for resilience or other organizational requirements. The destination is managed by the replication process, and storing the extra copy can result in additional storage charges. Replication is not automatically the most appropriate choice for every workload.
 
@@ -416,7 +443,7 @@ This is an example of a service authorization statement, **not a guarantee that 
 
 ![Replication policy form and IAM warning](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage43.png)
 
-## 6. Summary
+**6. Summary**
 
 | Feature | Main purpose | Lab example |
 | --- | --- | --- |
@@ -428,5 +455,8 @@ This is an example of a service authorization statement, **not a guarantee that 
 | **Pre-authenticated request** | Share only permitted objects for a limited time | Read-only PAR for a PNG file |
 | **Lifecycle rule** | Automate tier changes or deletion | Move latest versions to Archive after 30 days |
 | **Retention rule** | Prevent changes/deletion for a retention period | Time-bound rule, 30 days, unlocked |
-| **Replication policy** | Maintain copies in a destination bucket | Configuration form demonstrated |
+| **Replication policy** | Maintain copies in a destination bucket | Configuration form demonstrated; |
+
+
+---
 
