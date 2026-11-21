@@ -371,7 +371,13 @@ The configured **Number of days** is the trigger interval for the chosen rule, b
 
 ![Final lifecycle rule settings](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage35.png)
 
-**Note:** The screenshots demonstrate the create-rule form and button. They do not include a later rule-list confirmation, so successful policy activation is not established by these two images alone. OCI must be authorized through IAM service policies for lifecycle actions to run.
+**Step 5 — Confirm policy statements and create the lifecycle rule.** After the required IAM policy statements are added, OCI displays **“Policies added successfully.”** The console also notes that new policies may take some time to become effective. Click **Create rule** to complete the configuration.
+
+![IAM policies added successfully and Create rule button](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage44.png)
+
+**Step 6 — Verify the newly created lifecycle rule.** Under **Policies → Lifecycle policy rules**, the rule `lifecycle-rule-sample-bucket` is shown as **Enabled**. Its target is **Latest Version of Objects**, its action is **Move to Archive after 30 days**, and no object-name filter is specified, so it applies to eligible objects in the bucket. This confirms that the lifecycle rule was created; objects move when they meet the configured condition.
+
+![Lifecycle rule created successfully and shown as Enabled](https://raw.githubusercontent.com/mayureshtripathi56-ctrl/OCI-Notes-SHA/main/images/objstorage45.png)
 
 **5.2 Retention rules**
 
@@ -455,8 +461,5 @@ This is an example of a service authorization statement, **not a guarantee that 
 | **Pre-authenticated request** | Share only permitted objects for a limited time | Read-only PAR for a PNG file |
 | **Lifecycle rule** | Automate tier changes or deletion | Move latest versions to Archive after 30 days |
 | **Retention rule** | Prevent changes/deletion for a retention period | Time-bound rule, 30 days, unlocked |
-| **Replication policy** | Maintain copies in a destination bucket | Configuration form demonstrated; |
-
-
----
+| **Replication policy** | Maintain copies in a destination bucket | Configuration form demonstrated; completion not shown |
 
