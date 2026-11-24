@@ -335,5 +335,4 @@ This alternative is for comparison and is **not shown as performed** in the scre
 
 **Troubleshooting summary:** `oci: command not found` means the executable is unavailable; `Could not find config file` means authentication settings are not present for the current Linux user; a mismatched fingerprint or unregistered public key can prevent API authentication; and an IAM policy denial prevents authorized object creation even if a key is valid. An active retention policy may restrict overwriting or deleting objects, but it does not inherently prevent uploading a new object with a distinct name.
 
-**Security note for publication:** A successful lab configuration does not make a general-purpose root account and an unencrypted private key a preferred production design. Use sample identities in public documentation and never publish a private API signing key, private-key passphrase, session token, or an access-bearing Object Storage pre-authenticated-request URL. Public signing keys and OCIDs are identifiers rather than private signing secrets, but avoid sharing unnecessary account details in public repositories.
 
