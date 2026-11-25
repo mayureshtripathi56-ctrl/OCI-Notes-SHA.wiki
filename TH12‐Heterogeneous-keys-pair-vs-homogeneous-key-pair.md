@@ -51,12 +51,6 @@ flowchart LR
 * **Fast Data Encryption (Envelope Encryption):** Services like OCI Object Storage use an **AES** key to quickly encrypt large files, while an **RSA** or **ECDSA** key protects that AES key.
 * **Future-Proof Web Traffic (Hybrid TLS):** Modern load balancers can pair a standard key (**ECDSA**) with a quantum-resistant key (**ML-KEM**) so data stays safe even against future supercomputers.
 
-```bash
-# Get OCI's RSA wrapping key to safely import a different type of key into OCI Vault
-oci kms management wrapping-key get \
-  --endpoint https://<vault-management-endpoint>
-```
-
 ---
 
 ## Quick Comparison
